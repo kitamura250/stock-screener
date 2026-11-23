@@ -414,4 +414,19 @@ def send_gmail(today_str, exit_inst_hits, exit_only_hits, trend_inst_hits, chart
     msg["To"] = to_email
 
     alt = MIMEMultipart("alternative")
-    alt.attach(MIMEText(text
+    alt.attach(MIMEText(text_body, "plain", "utf-8"))
+    alt.attach(MIMEText(html_body, "html", "utf-8"))
+    msg.attach(alt)
+
+    img = MIMEImage(chart_bytes, _subtype="png")
+    img.add_header("Content-ID", "<summary_chart>")
+    img.add_header("Content-Disposition", "inline", filename="summary_chart.png")
+    msg.attach(img)
+
+    with smtplib.SMTP_SSL("smtp.gmail.com", 465) as server:
+        server.login(gmail_user, gmail_pass)
+        server.send_message(msg)
+    print("Gmail sent successfully with Japanese Red-Zone chart!")
+
+if __name__ == "__main__":
+    run_screening()
