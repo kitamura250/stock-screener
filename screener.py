@@ -1,4 +1,5 @@
 import os
+import re
 import smtplib
 import urllib.request
 from email.mime.text import MIMEText
@@ -13,10 +14,27 @@ GMAIL_APP_PASS = os.environ.get("GMAIL_APP_PASS")
 TO_EMAIL = os.environ.get("TO_EMAIL", GMAIL_USER)
 
 def get_tse_stock_list():
-    url = "https://www.jpx.co.jp/markets/statistics-equities/misc/tvdivq0000001vg2-att/data_j.xls"
-    file_path = "data_j.xls"
-    urllib.request.urlretrieve(url, file_path)
+    """JPX公式サイトのページから最新のExcelリンクを自動検出して取得する"""
+    headers = {"User-Agent": "Mozilla/5.0"}
+    page_url = "https://www.jpx.co.jp/markets/statistics-equities/misc/01.html"
     
+    req = urllib.request.Request(page_url, headers=headers)
+    html = urllib.request.urlopen(req).read().decode("utf-8", errors="ignore")
+    
+    # ページ内の .xls または .xlsx のリンクを自動検索
+    match = re.search(r'href="([^"]+\.xlsx?)"', html)
+    if match:
+        xls_path = match.group(1)
+        xls_url = xls_path if xls_path.startswith("http") else "https://www.jpx.co.jp" + xls_path
+    else:
+        xls_url = "https://www.jpx.co.jp/markets/statistics-equities/misc/tvdivq0000001vg2-att/data_j.xls"
+
+    print(f"銘柄一覧ダウンロードURL: {xls_url}")
+    file_path = "data_j.xls"
+    req_xls = urllib.request.Request(xls_url, headers=headers)
+    with urllib.request.urlopen(req_xls) as res, open(file_path, "wb") as f:
+        f.write(res.read())
+
     df = pd.read_excel(file_path)
     target_markets = [
         "プライム（内国株式）",
@@ -125,6 +143,7 @@ def main():
     print("1. 東証銘柄リストを取得中...")
     stock_df = get_tse_stock_list()
     tickers = stock_df["ticker"].tolist()
+    print(f"取得完了: {len(tickers)}銘柄")
 
     print("2. 株価データを一括ダウンロード＆解析中...")
     chunk_size = 500
