@@ -13,6 +13,14 @@ import requests
 import matplotlib
 matplotlib.use("Agg")
 import matplotlib.pyplot as plt
+from matplotlib import font_manager
+
+# 日本語フォント設定（Noto Sans CJK JP）
+jp_fonts = [f.fname for f in font_manager.fontManager.ttflist if "Noto Sans CJK" in f.name or "NotoSansCJK" in f.name]
+if jp_fonts:
+    font_prop = font_manager.FontProperties(fname=jp_fonts[0])
+    plt.rcParams["font.family"] = font_prop.get_name()
+plt.rcParams["axes.unicode_minus"] = False
 
 # ==========================================
 # 1. 設定エリア
@@ -89,7 +97,7 @@ def calc_signal_series(df):
     return s1 + s2 + s3 + s4 + s5 + s6 + s7 + s8 + s9 + s10
 
 # ==========================================
-# 4. グラフ画像生成処理（レッドゾーン赤色表示付き）
+# 4. グラフ画像生成処理（完全日本語＆レッドゾーン赤色表示）
 # ==========================================
 def create_summary_chart(today_str, exit_inst_hits, exit_only_hits, trend_inst_hits):
     chart_candidates = exit_inst_hits if len(exit_inst_hits) > 0 else exit_only_hits
@@ -97,23 +105,23 @@ def create_summary_chart(today_str, exit_inst_hits, exit_only_hits, trend_inst_h
     has_subcharts = len(featured_stocks) > 0
 
     if has_subcharts:
-        fig = plt.figure(figsize=(12, 8.8), dpi=130)
-        gs = fig.add_gridspec(3, 2, height_ratios=[1.1, 1.0, 1.0], hspace=0.45, wspace=0.25)
+        fig = plt.figure(figsize=(12, 9.0), dpi=130)
+        gs = fig.add_gridspec(3, 2, height_ratios=[1.1, 1.0, 1.0], hspace=0.48, wspace=0.28)
     else:
         fig = plt.figure(figsize=(12, 4.6), dpi=130)
-        gs = fig.add_gridspec(1, 2, wspace=0.25)
+        gs = fig.add_gridspec(1, 2, wspace=0.28)
 
     fig.patch.set_facecolor("#ffffff")
 
     # --- 上段左：カテゴリー別ヒット件数 ---
     ax1 = fig.add_subplot(gs[0, 0])
-    labels = ["Exit + Inst\n(Main)", "Signal Exit\n(<=15d)", "Uptrend + Inst\n(Ref)"]
+    labels = ["本命\n(離脱＋機関買い)", "シグナル抜け\n(15日以内)", "完全上昇\n(参考＋機関買い)"]
     counts = [len(exit_inst_hits), len(exit_only_hits), len(trend_inst_hits)]
     colors = ["#d93025", "#e8710a", "#188038"]
 
-    bars = ax1.bar(labels, counts, color=colors, width=0.48)
-    ax1.set_title("Screening Hit Counts (" + today_str + ")", fontsize=11, fontweight="bold", pad=10)
-    ax1.set_ylabel("Stocks", fontsize=9)
+    bars = ax1.bar(labels, counts, color=colors, width=0.46)
+    ax1.set_title("本日の抽出銘柄数サマリー (" + today_str + ")", fontsize=11, fontweight="bold", pad=10)
+    ax1.set_ylabel("銘柄数", fontsize=9.5)
     ax1.grid(axis="y", linestyle="--", alpha=0.4)
     ax1.set_ylim(0, max(counts + [5]) * 1.25)
 
@@ -121,7 +129,7 @@ def create_summary_chart(today_str, exit_inst_hits, exit_only_hits, trend_inst_h
         ax1.text(
             bar.get_x() + bar.get_width() / 2,
             bar.get_height() + (max(counts + [5]) * 0.03),
-            str(cnt),
+            str(cnt) + "銘柄",
             ha="center",
             va="bottom",
             fontsize=10,
@@ -134,27 +142,28 @@ def create_summary_chart(today_str, exit_inst_hits, exit_only_hits, trend_inst_h
 
     if top_stocks:
         top_stocks = list(reversed(top_stocks))
-        y_labels = [s["code"] + " (+" + str(s["exit_days"]) + "d)" for s in top_stocks]
+        y_labels = [s["code"] + " " + s["name"][:6] + " (離脱" + str(s["exit_days"]) + "日)" for s in top_stocks]
         turnovers = [s["turnover"] for s in top_stocks]
         bar_colors = ["#d93025" if s["inst_buying"] else "#f28b82" for s in top_stocks]
 
         hbars = ax2.barh(y_labels, turnovers, color=bar_colors, height=0.6)
-        ax2.set_title("Top Turnover in Signal-Exit (Oku JPY)", fontsize=11, fontweight="bold", pad=10)
-        ax2.set_xlabel("Turnover (100M JPY)", fontsize=9)
+        ax2.set_title("シグナル抜け銘柄 売買代金トップ10（億円）", fontsize=11, fontweight="bold", pad=10)
+        ax2.set_xlabel("売買代金（億円）", fontsize=9.5)
         ax2.grid(axis="x", linestyle="--", alpha=0.4)
-        ax2.set_xlim(0, max(turnovers) * 1.25)
+        ax2.set_xlim(0, max(turnovers) * 1.28)
+        ax2.tick_params(axis="y", labelsize=8.5)
 
         for bar, val, s in zip(hbars, turnovers, top_stocks):
             ax2.text(
                 bar.get_width() + (max(turnovers) * 0.02),
                 bar.get_y() + bar.get_height() / 2,
-                str(val) + "B (" + str(s["vol_ratio"]) + "x)",
+                str(val) + "億 (" + str(s["vol_ratio"]) + "倍)",
                 va="center",
                 ha="left",
                 fontsize=8.5
             )
     else:
-        ax2.text(0.5, 0.5, "No Signal-Exit Stocks Today", ha="center", va="center", fontsize=11, color="#666666")
+        ax2.text(0.5, 0.5, "本日のシグナル抜け銘柄はありません", ha="center", va="center", fontsize=11, color="#666666")
         ax2.set_axis_off()
 
     # --- 中・下段：上位4銘柄の株価推移＆レッドゾーン（赤色背景）チャート ---
@@ -182,25 +191,28 @@ def create_summary_chart(today_str, exit_inst_hits, exit_only_hits, trend_inst_h
             if in_red:
                 ax.axvspan(start_x - 0.5, len(hist_sig) - 0.5, color="#ff0000", alpha=0.18, lw=0)
 
-            ax.plot(x_vals, hist_close, color="#202124", linewidth=1.8, label="Close")
-            ax.plot(x_vals, hist_ma20, color="#1a73e8", linewidth=1.1, linestyle="--", label="20MA")
+            # 凡例用のダミー赤帯
+            ax.axvspan(-1, -1, color="#ff0000", alpha=0.22, label="レッドゾーン(警戒)")
+            ax.plot(x_vals, hist_close, color="#202124", linewidth=1.8, label="終値")
+            ax.plot(x_vals, hist_ma20, color="#1a73e8", linewidth=1.1, linestyle="--", label="20日線")
 
             exit_idx = len(hist_close) - 1 - (s["exit_days"] - 1)
             if 0 <= exit_idx < len(hist_close):
-                ax.scatter([exit_idx], [hist_close[exit_idx]], color="#d93025", s=45, zorder=5, label="RedZone Exit")
+                ax.scatter([exit_idx], [hist_close[exit_idx]], color="#d93025", s=45, zorder=5, label="離脱日")
 
             title_str = (
-                "[" + s["code"] + "] Exit +" + str(s["exit_days"]) + "d | "
-                "Sig:" + str(s["sig"]) + "/10 | Vol:" + str(s["vol_ratio"]) + "x"
+                "[" + s["code"] + "] " + s["name"][:8] + " | 離脱" + str(s["exit_days"]) + "日目 | "
+                "警戒:" + str(s["sig"]) + "/10 | 出来高:" + str(s["vol_ratio"]) + "倍"
             )
-            ax.set_title(title_str, fontsize=10, fontweight="bold", color="#b31412")
+            ax.set_title(title_str, fontsize=9.8, fontweight="bold", color="#b31412")
+            ax.set_xlim(-0.5, len(hist_close) - 0.5)
             ax.grid(True, linestyle=":", alpha=0.4)
 
             tick_indices = [0, len(dates) // 3, (len(dates) * 2) // 3, len(dates) - 1]
             ax.set_xticks(tick_indices)
             ax.set_xticklabels([dates[ti] for ti in tick_indices], fontsize=8)
             ax.tick_params(axis="y", labelsize=8)
-            ax.legend(loc="upper left", fontsize=7.5, framealpha=0.8)
+            ax.legend(loc="upper left", fontsize=7.5, framealpha=0.85)
 
     buf = io.BytesIO()
     plt.savefig(buf, format="png", bbox_inches="tight")
@@ -402,19 +414,4 @@ def send_gmail(today_str, exit_inst_hits, exit_only_hits, trend_inst_hits, chart
     msg["To"] = to_email
 
     alt = MIMEMultipart("alternative")
-    alt.attach(MIMEText(text_body, "plain", "utf-8"))
-    alt.attach(MIMEText(html_body, "html", "utf-8"))
-    msg.attach(alt)
-
-    img = MIMEImage(chart_bytes, _subtype="png")
-    img.add_header("Content-ID", "<summary_chart>")
-    img.add_header("Content-Disposition", "inline", filename="summary_chart.png")
-    msg.attach(img)
-
-    with smtplib.SMTP_SSL("smtp.gmail.com", 465) as server:
-        server.login(gmail_user, gmail_pass)
-        server.send_message(msg)
-    print("Gmail sent successfully with Red-Zone chart!")
-
-if __name__ == "__main__":
-    run_screening()
+    alt.attach(MIMEText(text
