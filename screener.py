@@ -25,29 +25,28 @@ def get_all_tse_tickers():
     headers = {
         "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36"
     }
-    
+
     page_res = requests.get(page_url, headers=headers, timeout=30)
     page_res.raise_for_status()
     page_res.encoding = page_res.apparent_encoding
-    
+
     match = re.search(r'href=["\']([^"\']*data_j\.xlsx?)["\']', page_res.text)
     if not match:
-        raise RuntimeError("JPXのページからdata_j.xlsのリンクが見つかりませんでした。")
-        
+        raise RuntimeError("JPX link not found")
+
     excel_url = urljoin(page_url, match.group(1))
-    print(f"銘柄一覧ダウンロードURL: {excel_url}")
-    
+    print("URL:", excel_url)
+
     res = requests.get(excel_url, headers=headers, timeout=30)
     res.raise_for_status()
     df = pd.read_excel(io.BytesIO(res.content))
-    print(f"Excel読み込み成功: 全{len(df)}行")
-    
+
     market_col = [c for c in df.columns if "市場" in str(c)][0]
     code_col = [c for c in df.columns if "コード" in str(c)][0]
     name_col = [c for c in df.columns if "銘柄名" in str(c)][0]
-    
+
     df_stocks = df[df[market_col].astype(str).str.contains("内国株式", na=False)].copy()
-    
+
     ticker_map = {}
     for _, row in df_stocks.iterrows():
         raw_code = str(row[code_col]).strip().replace(".0", "")
@@ -55,10 +54,10 @@ def get_all_tse_tickers():
         name = str(row[name_col]).strip()
         market = str(row[market_col]).replace("（内国株式）", "")
         ticker_map[f"{code}.T"] = {"code": code, "name": name, "market": market}
-        
+
     if len(ticker_map) == 0:
-        raise RuntimeError("内国株式の銘柄が0件でした。")
-        
+        raise RuntimeError("0 tickers found")
+
     return ticker_map
 
 # ==========================================
@@ -90,20 +89,20 @@ def calc_signal_series(df):
 # 4. 全銘柄スクリーニング実行
 # ==========================================
 def run_screening():
-    print("JPXから東証全銘柄リストを取得中...")
+    print("Fetching TSE tickers...")
     ticker_map = get_all_tse_tickers()
     tickers = list(ticker_map.keys())
-    print(f"対象銘柄数: {len(tickers)}銘柄")
+    print("Total tickers:", len(tickers))
 
     chunk_size = 500
-    exit_inst_hits = []   # ① 本命：レッドゾーン離脱 ＋ 機関買い
-    exit_only_hits = []   # ② 新設：レッドゾーン離脱一覧（機関買い有無問わず）
-    trend_inst_hits = []  # ③ 参考：完全上昇トレンド（シグナル0〜2）＋ 機関買い
+    exit_inst_hits = []
+    exit_only_hits = []
+    trend_inst_hits = []
 
     for i in range(0, len(tickers), chunk_size):
         chunk = tickers[i:i + chunk_size]
-        print(f"データ解析中: {i+1} 〜 {min(i+chunk_size, len(tickers))}件目")
-        
+        print(f"Scanning {i+1} to {min(i+chunk_size, len(tickers))}")
+
         data = yf.download(
             chunk,
             period="8mo",
@@ -128,21 +127,16 @@ def run_screening():
                 low_price = float(today["Low"])
                 volume = float(today["Volume"])
 
-                # 流動性フィルター（売買代金10億円未満はスキップ）
                 turnover_oku = (close_price * volume) / 1e8
                 if turnover_oku < MIN_TURNOVER_OKU:
                     continue
 
-                # 10項目の警戒シグナル計算
                 sig_series = calc_signal_series(df)
                 current_sig = int(sig_series.iloc[-1])
-                is_red_zone = current_sig >= RED_ZONE_THRESHOLD
 
-                # 現在レッドゾーン滞在中の銘柄は除外
-                if is_red_zone:
+                if current_sig >= RED_ZONE_THRESHOLD:
                     continue
 
-                # 過去30営業日以内のレッドゾーン離脱日数をカウント
                 days_since_exit = None
                 recent_sigs = sig_series.iloc[-31:-1]
                 for offset, val in enumerate(reversed(recent_sigs.values), start=1):
@@ -150,7 +144,6 @@ def run_screening():
                         days_since_exit = offset
                         break
 
-                # 出来高急増・陽線高値引け（機関買い判定）
                 avg_vol_20 = df["Volume"].iloc[-21:-1].mean()
                 vol_ratio = (volume / avg_vol_20) if avg_vol_20 > 0 else 0.0
                 day_range = high_price - low_price
@@ -175,26 +168,21 @@ def run_screening():
                     "inst_buying": has_inst_buying
                 }
 
-                # レッドゾーン離脱後（15営業日以内）の判定
                 if days_since_exit is not None and days_since_exit <= MAX_EXIT_DAYS:
                     exit_only_hits.append(record)
                     if has_inst_buying:
                         exit_inst_hits.append(record)
-                # 離脱銘柄以外で、完全上昇トレンド＋機関買い
                 elif has_inst_buying and current_sig <= 2:
                     trend_inst_hits.append(record)
 
             except Exception:
                 continue
 
-    # ソート順の調整
-    # 本命＆参考：出来高倍率が高い順
     exit_inst_hits.sort(key=lambda x: x["vol_ratio"], reverse=True)
     trend_inst_hits.sort(key=lambda x: x["vol_ratio"], reverse=True)
-    # シグナル抜け一覧：離脱したばかり（日数が少ない）順 → 同じ日数なら売買代金が大きい順
     exit_only_hits.sort(key=lambda x: (x["exit_days"], -x["turnover"]))
 
-    print(f"解析完了: 本命={len(exit_inst_hits)}件, シグナル抜け一覧={len(exit_only_hits)}件, 参考={len(trend_inst_hits)}件")
+    print(f"Done: inst={len(exit_inst_hits)}, exit={len(exit_only_hits)}, trend={len(trend_inst_hits)}")
     send_gmail(exit_inst_hits, exit_only_hits, trend_inst_hits)
 
 # ==========================================
@@ -204,7 +192,76 @@ def send_gmail(exit_inst_hits, exit_only_hits, trend_inst_hits):
     gmail_user = os.environ["GMAIL_USER"]
     gmail_pass = os.environ["GMAIL_APP_PASSWORD"]
     to_email = os.environ.get("TO_EMAIL") or gmail_user
-    
+
     jst = timezone(timedelta(hours=9))
     today_str = datetime.now(jst).strftime("%Y/%m/%d")
-    subject = f"【
+    subject = "【東証全銘柄】シグナル抜け・機関買いレポート (" + today_str + ")"
+
+    lines = []
+    lines.append("東証全銘柄スクリーニング結果 (" + today_str + ")")
+    lines.append("共通条件: 売買代金 " + str(MIN_TURNOVER_OKU) + "億円以上")
+    lines.append("=" * 55)
+    lines.append("")
+    lines.append("★【本命】レッドゾーン離脱 ＋ 機関買い (" + str(len(exit_inst_hits)) + "銘柄)")
+    lines.append("")
+
+    if not exit_inst_hits:
+        lines.append("該当銘柄はありませんでした。")
+    else:
+        for s in exit_inst_hits:
+            row = (
+                "・[" + s["code"] + "] " + s["name"] + " (" + s["market"] + ") | "
+                "終値:" + str(s["close"]) + "円 | "
+                "離脱後" + str(s["exit_days"]) + "日目 (現シグナル:" + str(s["sig"]) + "/10) | "
+                "売買代金:" + str(s["turnover"]) + "億 | 出来高:" + str(s["vol_ratio"]) + "倍"
+            )
+            lines.append(row)
+
+    lines.append("")
+    lines.append("=" * 55)
+    lines.append("")
+    lines.append("◎【シグナル抜け一覧】離脱後 " + str(MAX_EXIT_DAYS) + "日以内 (全" + str(len(exit_only_hits)) + "銘柄)")
+    lines.append("")
+
+    if not exit_only_hits:
+        lines.append("該当銘柄はありませんでした。")
+    else:
+        for s in exit_only_hits:
+            mark = " ★機関買い" if s["inst_buying"] else ""
+            row = (
+                "・[" + s["code"] + "] " + s["name"] + " (" + s["market"] + ") | "
+                "離脱後" + str(s["exit_days"]) + "日目 (現シグナル:" + str(s["sig"]) + "/10) | "
+                "終値:" + str(s["close"]) + "円 | 売買代金:" + str(s["turnover"]) + "億 | 出来高:" + str(s["vol_ratio"]) + "倍" + mark
+            )
+            lines.append(row)
+
+    lines.append("")
+    lines.append("=" * 55)
+    lines.append("")
+    lines.append("◆【参考】完全上昇トレンド(0〜2) ＋ 機関買い (" + str(len(trend_inst_hits)) + "銘柄)")
+    lines.append("")
+
+    if not trend_inst_hits:
+        lines.append("該当銘柄はありませんでした。")
+    else:
+        for s in trend_inst_hits[:30]:
+            row = (
+                "・[" + s["code"] + "] " + s["name"] + " (" + s["market"] + ") | "
+                "終値:" + str(s["close"]) + "円 | シグナル:" + str(s["sig"]) + "/10 | "
+                "売買代金:" + str(s["turnover"]) + "億 | 出来高:" + str(s["vol_ratio"]) + "倍"
+            )
+            lines.append(row)
+
+    body = "\n".join(lines)
+    msg = MIMEText(body, "plain", "utf-8")
+    msg["Subject"] = subject
+    msg["From"] = gmail_user
+    msg["To"] = to_email
+
+    with smtplib.SMTP_SSL("smtp.gmail.com", 465) as server:
+        server.login(gmail_user, gmail_pass)
+        server.send_message(msg)
+    print("Gmail sent successfully!")
+
+if __name__ == "__main__":
+    run_screening()
