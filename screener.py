@@ -1,11 +1,13 @@
 import os
+import re
+import io
 import smtplib
+from urllib.parse import urljoin
 from email.mime.text import MIMEText
 from datetime import datetime, timedelta, timezone
 import pandas as pd
 import yfinance as yf
 import requests
-import io
 
 # ==========================================
 # 1. 設定エリア（ここだけで条件や監視銘柄を調整可能）
@@ -19,11 +21,25 @@ MAX_EXIT_DAYS = 15          # レッドゾーン離脱後、何営業日以内�
 WATCH_CODES = ["7203", "6758", "6857", "8035", "5803"]  # トヨタ, ソニーG, アドバンテスト, 東エレク, フジクラ
 
 # ==========================================
-# 2. JPX公式サイトから東証全銘柄リストを自動取得
+# 2. JPX公式サイトから東証全銘柄リストを自動取得（URL自動探索版）
 # ==========================================
 def get_all_tse_tickers():
-    url = "https://www.jpx.co.jp/markets/statistics-equities/misc/tvdivq0000001vg2-att/data_j.xls"
-    res = requests.get(url, timeout=30)
+    page_url = "https://www.jpx.co.jp/markets/statistics-equities/misc/01.html"
+    headers = {"User-Agent": "Mozilla/5.0"}
+    
+    # 配布ページのHTMLを取得し、data_j.xls（または.xlsx）の最新リンクを抽出
+    page_res = requests.get(page_url, headers=headers, timeout=30)
+    page_res.raise_for_status()
+    
+    match = re.search(r'href=["\']([^"\']*data_j\.xlsx?)["\']', page_res.text)
+    if match:
+        excel_url = urljoin(page_url, match.group(1))
+    else:
+        # 万が一HTMLから見つからない場合の予備URL
+        excel_url = "https://www.jpx.co.jp/markets/statistics-equities/misc/tvdivq0000001vg2-att/data_j.xls"
+
+    print(f"銘柄一覧ダウンロードURL: {excel_url}")
+    res = requests.get(excel_url, headers=headers, timeout=30)
     res.raise_for_status()
     df = pd.read_excel(io.BytesIO(res.content))
     
@@ -36,7 +52,9 @@ def get_all_tse_tickers():
     
     ticker_map = {}
     for _, row in df_stocks.iterrows():
-        code = str(row["コード"]).strip()
+        # コードが数値（7203.0など）として読み込まれた場合も4桁文字列に整形
+        raw_code = str(row["コード"]).strip().replace(".0", "")
+        code = raw_code.zfill(4) if raw_code.isdigit() else raw_code
         name = str(row["銘柄名"]).strip()
         market = str(row["市場・商品区分"]).replace("（内国株式）", "")
         ticker_map[f"{code}.T"] = {"code": code, "name": name, "market": market}
@@ -234,11 +252,3 @@ def send_gmail(exit_hits, trend_hits, watch_results):
     msg["Subject"] = subject
     msg["From"] = gmail_user
     msg["To"] = gmail_user
-
-    with smtplib.SMTP_SSL("smtp.gmail.com", 465) as server:
-        server.login(gmail_user, gmail_pass)
-        server.send_message(msg)
-    print("Gmail送信完了")
-
-if __name__ == "__main__":
-    run_screening()
