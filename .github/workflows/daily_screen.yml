@@ -4,17 +4,17 @@ on:
   schedule:
     # 平日（月〜金）の日本時間 16:30 に実行（UTC 07:30）
     - cron: '30 7 * * 1-5'
-  workflow_dispatch: # 手動テスト実行ボタンを有効化
+  workflow_dispatch:
 
 jobs:
   screen:
     runs-on: ubuntu-latest
     steps:
       - name: Checkout repository
-        uses: actions/checkout@v4
+        uses: actions/checkout@v6
 
       - name: Set up Python
-        uses: actions/setup-python@v5
+        uses: actions/setup-python@v6
         with:
           python-version: '3.11'
 
@@ -22,7 +22,7 @@ jobs:
         run: |
           pip install yfinance pandas numpy requests openpyxl xlrd
 
-- name: Run stock screener
+      - name: Run stock screener
         env:
           GMAIL_USER: ${{ secrets.GMAIL_USER }}
           GMAIL_APP_PASSWORD: ${{ secrets.GMAIL_APP_PASS }}
