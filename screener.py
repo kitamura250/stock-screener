@@ -15,10 +15,7 @@ import requests
 RED_ZONE_THRESHOLD = 5      # 10項目中何個以上でレッドゾーン（警戒圏）とするか
 MIN_TURNOVER_OKU = 10.0     # 最低売買代金（億円）
 VOLUME_SURGE_RATIO = 1.5    # 出来高急増倍率（前日までの20日平均比）
-MAX_EXIT_DAYS = 15          # レッドゾーン離脱後、何営業日以内を対象とするか
-
-# 定点観測銘柄（条件合致に関わらず毎日末尾に表示）
-WATCH_CODES = ["7203", "6758", "6857", "8035", "5803"]
+MAX_EXIT_DAYS = 15          # レッドゾーン離脱後、何営業日以内を一覧に載せるか
 
 # ==========================================
 # 2. JPX公式サイトから東証全銘柄リストを自動取得
@@ -99,9 +96,9 @@ def run_screening():
     print(f"対象銘柄数: {len(tickers)}銘柄")
 
     chunk_size = 500
-    exit_hits = []
-    trend_hits = []
-    watch_results = []
+    exit_inst_hits = []   # ① 本命：レッドゾーン離脱 ＋ 機関買い
+    exit_only_hits = []   # ② 新設：レッドゾーン離脱一覧（機関買い有無問わず）
+    trend_inst_hits = []  # ③ 参考：完全上昇トレンド（シグナル0〜2）＋ 機関買い
 
     for i in range(0, len(tickers), chunk_size):
         chunk = tickers[i:i + chunk_size]
@@ -124,9 +121,6 @@ def run_screening():
                 if len(df) < 105:
                     continue
 
-                info = ticker_map[ticker]
-                is_watch = info["code"] in WATCH_CODES
-
                 today = df.iloc[-1]
                 close_price = float(today["Close"])
                 open_price = float(today["Open"])
@@ -134,132 +128,83 @@ def run_screening():
                 low_price = float(today["Low"])
                 volume = float(today["Volume"])
 
+                # 流動性フィルター（売買代金10億円未満はスキップ）
                 turnover_oku = (close_price * volume) / 1e8
+                if turnover_oku < MIN_TURNOVER_OKU:
+                    continue
+
+                # 10項目の警戒シグナル計算
+                sig_series = calc_signal_series(df)
+                current_sig = int(sig_series.iloc[-1])
+                is_red_zone = current_sig >= RED_ZONE_THRESHOLD
+
+                # 現在レッドゾーン滞在中の銘柄は除外
+                if is_red_zone:
+                    continue
+
+                # 過去30営業日以内のレッドゾーン離脱日数をカウント
+                days_since_exit = None
+                recent_sigs = sig_series.iloc[-31:-1]
+                for offset, val in enumerate(reversed(recent_sigs.values), start=1):
+                    if val >= RED_ZONE_THRESHOLD:
+                        days_since_exit = offset
+                        break
+
+                # 出来高急増・陽線高値引け（機関買い判定）
                 avg_vol_20 = df["Volume"].iloc[-21:-1].mean()
                 vol_ratio = (volume / avg_vol_20) if avg_vol_20 > 0 else 0.0
-
                 day_range = high_price - low_price
                 close_pos = (close_price - low_price) / day_range if day_range > 0 else 0.5
                 is_bullish_close = (close_price >= open_price) and (close_pos >= 0.6)
 
                 has_inst_buying = (
-                    turnover_oku >= MIN_TURNOVER_OKU and
                     vol_ratio >= VOLUME_SURGE_RATIO and
                     is_bullish_close
                 )
 
-                if not is_watch and not has_inst_buying:
-                    continue
-
-                sig_series = calc_signal_series(df)
-                current_sig = int(sig_series.iloc[-1])
-                is_red_zone = current_sig >= RED_ZONE_THRESHOLD
-
-                days_since_exit = None
-                if not is_red_zone:
-                    recent_sigs = sig_series.iloc[-31:-1]
-                    for offset, val in enumerate(reversed(recent_sigs.values), start=1):
-                        if val >= RED_ZONE_THRESHOLD:
-                            days_since_exit = offset
-                            break
-
+                info = ticker_map[ticker]
                 record = {
                     "code": info["code"],
                     "name": info["name"],
                     "market": info["market"],
-                    "date": df.index[-1].strftime("%Y-%m-%d"),
                     "close": int(round(close_price)),
                     "sig": current_sig,
-                    "is_red_zone": is_red_zone,
                     "exit_days": days_since_exit,
                     "turnover": round(turnover_oku, 1),
                     "vol_ratio": round(vol_ratio, 2),
                     "inst_buying": has_inst_buying
                 }
 
-                if is_watch:
-                    watch_results.append(record)
-
-                if has_inst_buying and not is_red_zone:
-                    if days_since_exit is not None and days_since_exit <= MAX_EXIT_DAYS:
-                        exit_hits.append(record)
-                    elif current_sig <= 2:
-                        trend_hits.append(record)
+                # レッドゾーン離脱後（15営業日以内）の判定
+                if days_since_exit is not None and days_since_exit <= MAX_EXIT_DAYS:
+                    exit_only_hits.append(record)
+                    if has_inst_buying:
+                        exit_inst_hits.append(record)
+                # 離脱銘柄以外で、完全上昇トレンド＋機関買い
+                elif has_inst_buying and current_sig <= 2:
+                    trend_inst_hits.append(record)
 
             except Exception:
                 continue
 
-    exit_hits.sort(key=lambda x: x["vol_ratio"], reverse=True)
-    trend_hits.sort(key=lambda x: x["vol_ratio"], reverse=True)
-    watch_results.sort(key=lambda x: WATCH_CODES.index(x["code"]))
+    # ソート順の調整
+    # 本命＆参考：出来高倍率が高い順
+    exit_inst_hits.sort(key=lambda x: x["vol_ratio"], reverse=True)
+    trend_inst_hits.sort(key=lambda x: x["vol_ratio"], reverse=True)
+    # シグナル抜け一覧：離脱したばかり（日数が少ない）順 → 同じ日数なら売買代金が大きい順
+    exit_only_hits.sort(key=lambda x: (x["exit_days"], -x["turnover"]))
 
-    print(f"解析完了: 本命={len(exit_hits)}件, 参考={len(trend_hits)}件, 定点観測={len(watch_results)}件")
-    send_gmail(exit_hits, trend_hits, watch_results)
+    print(f"解析完了: 本命={len(exit_inst_hits)}件, シグナル抜け一覧={len(exit_only_hits)}件, 参考={len(trend_inst_hits)}件")
+    send_gmail(exit_inst_hits, exit_only_hits, trend_inst_hits)
 
 # ==========================================
-# 5. Gmail送信処理（TO_EMAIL対応）
+# 5. Gmail送信処理
 # ==========================================
-def send_gmail(exit_hits, trend_hits, watch_results):
+def send_gmail(exit_inst_hits, exit_only_hits, trend_inst_hits):
     gmail_user = os.environ["GMAIL_USER"]
     gmail_pass = os.environ["GMAIL_APP_PASSWORD"]
     to_email = os.environ.get("TO_EMAIL") or gmail_user
     
-    print(f"Gmail送信開始: From={gmail_user} -> To={to_email}")
-    
     jst = timezone(timedelta(hours=9))
     today_str = datetime.now(jst).strftime("%Y/%m/%d")
-    subject = f"【東証全銘柄スキャン】警戒シグナル抜け・機関買いレポート（{today_str}）"
-
-    lines = [
-        f"東証全銘柄（プライム・スタンダード・グロース）の自動スクリーニング結果です。",
-        f"■ 共通フィルター：売買代金 {MIN_TURNOVER_OKU}億円以上 ／ 出来高20日平均 {VOLUME_SURGE_RATIO}倍以上 ／ 陽線高値引け",
-        "=" * 60,
-        f"\n★【本命】レッドゾーン離脱後の反発＋機関買い（{len(exit_hits)}銘柄）\n"
-    ]
-
-    if not exit_hits:
-        lines.append("本日、該当銘柄はありませんでした。\n")
-    else:
-        for s in exit_hits:
-            lines.append(
-                f"・[{s['code']}] {s['name']} ({s['market']}) | 終値:{s['close']}円 | "
-                f"離脱後 {s['exit_days']}日目 (現シグナル:{s['sig']}/10) | "
-                f"売買代金:{s['turnover']}億 | 出来高:{s['vol_ratio']}倍"
-            )
-
-    lines.append("\n" + "=" * 60)
-    lines.append(f"\n◆【参考】完全上昇トレンド（シグナル0〜2個）＋機関買い（{len(trend_hits)}銘柄）\n")
-
-    if not trend_hits:
-        lines.append("本日、該当銘柄はありませんでした。\n")
-    else:
-        for s in trend_hits[:30]:
-            lines.append(
-                f"・[{s['code']}] {s['name']} ({s['market']}) | 終値:{s['close']}円 | "
-                f"シグナル:{s['sig']}/10 | 売買代金:{s['turnover']}億 | 出来高:{s['vol_ratio']}倍"
-            )
-
-    lines.append("\n" + "=" * 60)
-    lines.append("\n■【定点観測】指定銘柄の最新ステータス\n")
-    for s in watch_results:
-        zone = "警戒中" if s["is_red_zone"] else "安全圏"
-        exit_txt = "レッドゾーン滞在中" if s["is_red_zone"] else (f"離脱後{s['exit_days']}日目" if s["exit_days"] else "離脱歴なし")
-        inst_txt = "★機関買い" if s["inst_buying"] else "-"
-        lines.append(
-            f"・[{s['code']}] {s['name']} | {zone} (シグナル:{s['sig']}/10, {exit_txt}) | "
-            f"終値:{s['close']}円 | 出来高:{s['vol_ratio']}倍 | {inst_txt}"
-        )
-
-    body = "\n".join(lines)
-    msg = MIMEText(body, "plain", "utf-8")
-    msg["Subject"] = subject
-    msg["From"] = gmail_user
-    msg["To"] = to_email
-
-    with smtplib.SMTP_SSL("smtp.gmail.com", 465) as server:
-        server.login(gmail_user, gmail_pass)
-        server.send_message(msg)
-    print("Gmail送信完了！")
-
-if __name__ == "__main__":
-    run_screening()
+    subject = f"【
