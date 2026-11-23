@@ -22,8 +22,9 @@ jobs:
         run: |
           pip install yfinance pandas numpy requests openpyxl xlrd
 
-      - name: Run stock screener
+- name: Run stock screener
         env:
           GMAIL_USER: ${{ secrets.GMAIL_USER }}
-          GMAIL_APP_PASSWORD: ${{ secrets.GMAIL_APP_PASSWORD }}
+          GMAIL_APP_PASSWORD: ${{ secrets.GMAIL_APP_PASS }}
+          TO_EMAIL: ${{ secrets.TO_EMAIL }}
         run: python screener.py
