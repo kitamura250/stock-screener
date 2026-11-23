@@ -1,34 +1,29 @@
-name: Daily TSE Stock Screener
+name: Daily TSE Stock Screening
 
 on:
   schedule:
+    # 平日（月〜金）の日本時間 16:30 に実行（UTC 07:30）
     - cron: '30 7 * * 1-5'
-  workflow_dispatch:
+  workflow_dispatch: # 手動テスト実行ボタンを有効化
 
 jobs:
-  run-screener:
+  screen:
     runs-on: ubuntu-latest
     steps:
-      - name: リポジトリのチェックアウト
+      - name: Checkout repository
         uses: actions/checkout@v4
 
-      - name: Pythonのセットアップ
+      - name: Set up Python
         uses: actions/setup-python@v5
         with:
           python-version: '3.11'
 
-      - name: 日本語フォントのインストール
+      - name: Install dependencies
         run: |
-          sudo apt-get update
-          sudo apt-get install -y fonts-noto-cjk
+          pip install yfinance pandas numpy requests openpyxl xlrd
 
-      - name: 必要ライブラリのインストール
-        run: |
-          pip install pandas numpy yfinance openpyxl xlrd matplotlib
-
-      - name: スクリーニング実行＆グラフ付きメール通知
+      - name: Run stock screener
         env:
           GMAIL_USER: ${{ secrets.GMAIL_USER }}
-          GMAIL_APP_PASS: ${{ secrets.GMAIL_APP_PASS }}
-          TO_EMAIL: ${{ secrets.TO_EMAIL }}
+          GMAIL_APP_PASSWORD: ${{ secrets.GMAIL_APP_PASSWORD }}
         run: python screener.py
