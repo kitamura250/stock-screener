@@ -2,7 +2,7 @@ name: Daily TSE Stock Screening
 
 on:
   schedule:
-    - cron: '30 7 * * 1-5'
+    - cron: '43 7 * * 1-5'
   workflow_dispatch:
 
 jobs:
