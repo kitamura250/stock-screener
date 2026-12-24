@@ -345,4 +345,160 @@ def run_screening():
 
                 ma20_series = df["Close"].rolling(20).mean()
                 sub_df = df.iloc[-45:]
-                sub_ma20
+                sub_ma20 = ma20_series.iloc[-45:]
+                sub_sig = sig_series.iloc[-45:]
+
+                record = {
+                    "code": info["code"],
+                    "name": info["name"],
+                    "market": info["market"],
+                    "close": int(round(close_price)),
+                    "sig": current_sig,
+                    "exit_days": days_since_exit,
+                    "turnover": round(turnover_oku, 1),
+                    "vol_ratio": round(vol_ratio, 2),
+                    "inst_buying": has_inst_buying,
+                    "hist_dates": [d.strftime("%m/%d") for d in sub_df.index],
+                    "hist_close": [float(v) for v in sub_df["Close"].values],
+                    "hist_ma20": [float(v) for v in sub_ma20.values],
+                    "hist_sig": [int(v) for v in sub_sig.values]
+                }
+
+                if days_since_exit is not None and days_since_exit <= MAX_EXIT_DAYS:
+                    exit_only_hits.append(record)
+                    if has_inst_buying:
+                        exit_inst_hits.append(record)
+                elif has_inst_buying and current_sig <= 2:
+                    trend_inst_hits.append(record)
+
+            except Exception:
+                continue
+
+    exit_inst_hits.sort(key=lambda x: x["vol_ratio"], reverse=True)
+    trend_inst_hits.sort(key=lambda x: x["vol_ratio"], reverse=True)
+    exit_only_hits.sort(key=lambda x: (x["exit_days"], -x["turnover"]))
+    pre_break_hits.sort(key=lambda x: (x["trigger_pct"], -x["turnover"]))
+
+    jst = timezone(timedelta(hours=9))
+    today_str = datetime.now(jst).strftime("%Y/%m/%d")
+    chart_bytes = create_summary_chart(today_str, exit_inst_hits, exit_only_hits, trend_inst_hits, pre_break_hits)
+
+    send_gmail(today_str, exit_inst_hits, exit_only_hits, trend_inst_hits, pre_break_hits, chart_bytes)
+
+# ==========================================
+# 6. Gmail送信処理（グラフ画像付きHTMLメール）
+# ==========================================
+def send_gmail(today_str, exit_inst_hits, exit_only_hits, trend_inst_hits, pre_break_hits, chart_bytes):
+    gmail_user = os.environ["GMAIL_USER"]
+    gmail_pass = os.environ["GMAIL_APP_PASSWORD"]
+    to_email = os.environ.get("TO_EMAIL") or gmail_user
+
+    subject = "【東証全銘柄】シグナル抜け・明日予備軍レポート (" + today_str + ")"
+
+    lines = []
+    lines.append("東証全銘柄スクリーニング結果 (" + today_str + ")")
+    lines.append("共通条件: 売買代金 " + str(MIN_TURNOVER_OKU) + "億円以上 / 赤背景=レッドゾーン(シグナル5以上)")
+    lines.append("=" * 55)
+    lines.append("")
+    lines.append("★【本命】レッドゾーン離脱 ＋ 機関買い (" + str(len(exit_inst_hits)) + "銘柄)")
+    lines.append("")
+
+    if not exit_inst_hits:
+        lines.append("該当銘柄はありませんでした。")
+    else:
+        for s in exit_inst_hits:
+            row = (
+                "・[" + s["code"] + "] " + s["name"] + " (" + s["market"] + ") | "
+                "終値:" + str(s["close"]) + "円 | "
+                "離脱後" + str(s["exit_days"]) + "日目 (現シグナル:" + str(s["sig"]) + "/10) | "
+                "売買代金:" + str(s["turnover"]) + "億 | 出来高:" + str(s["vol_ratio"]) + "倍"
+            )
+            lines.append(row)
+
+    lines.append("")
+    lines.append("=" * 55)
+    lines.append("")
+    lines.append("◇【明日注目】レッドゾーン離脱 予備軍（+" + str(PRE_BREAK_MAX_PCT) + "%以内で抜け） (" + str(len(pre_break_hits)) + "銘柄)")
+    lines.append("※現在レッドゾーン（警戒5以上）ですが、明日この価格を超えると4以下に離脱予定")
+    lines.append("")
+
+    if not pre_break_hits:
+        lines.append("該当銘柄はありませんでした。")
+    else:
+        for s in pre_break_hits[:40]:
+            row = (
+                "・[" + s["code"] + "] " + s["name"] + " (" + s["market"] + ") | "
+                "現在:" + str(s["close"]) + "円 → 目安:" + str(s["trigger_price"]) + "円 (+" + str(s["trigger_pct"]) + "%) | "
+                "シグナル:" + str(s["sig"]) + "→" + str(s["next_sig"]) + " | "
+                "代金:" + str(s["turnover"]) + "億 | 出来高:" + str(s["vol_ratio"]) + "倍"
+            )
+            lines.append(row)
+
+    lines.append("")
+    lines.append("=" * 55)
+    lines.append("")
+    lines.append("◎【シグナル抜け一覧】離脱後 " + str(MAX_EXIT_DAYS) + "日以内 (全" + str(len(exit_only_hits)) + "銘柄)")
+    lines.append("")
+
+    if not exit_only_hits:
+        lines.append("該当銘柄はありませんでした。")
+    else:
+        for s in exit_only_hits:
+            mark = " ★機関買い" if s["inst_buying"] else ""
+            row = (
+                "・[" + s["code"] + "] " + s["name"] + " (" + s["market"] + ") | "
+                "離脱後" + str(s["exit_days"]) + "日目 (現シグナル:" + str(s["sig"]) + "/10) | "
+                "終値:" + str(s["close"]) + "円 | 売買代金:" + str(s["turnover"]) + "億 | 出来高:" + str(s["vol_ratio"]) + "倍" + mark
+            )
+            lines.append(row)
+
+    lines.append("")
+    lines.append("=" * 55)
+    lines.append("")
+    lines.append("◆【参考】完全上昇トレンド(0〜2) ＋ 機関買い (" + str(len(trend_inst_hits)) + "銘柄)")
+    lines.append("")
+
+    if not trend_inst_hits:
+        lines.append("該当銘柄はありませんでした。")
+    else:
+        for s in trend_inst_hits[:30]:
+            row = (
+                "・[" + s["code"] + "] " + s["name"] + " (" + s["market"] + ") | "
+                "終値:" + str(s["close"]) + "円 | シグナル:" + str(s["sig"]) + "/10 | "
+                "売買代金:" + str(s["turnover"]) + "億 | 出来高:" + str(s["vol_ratio"]) + "倍"
+            )
+            lines.append(row)
+
+    text_body = "\n".join(lines)
+    html_body = (
+        "<html><body style='font-family: sans-serif; line-height: 1.5;'>"
+        "<div style='margin-bottom: 16px;'>"
+        "<img src='cid:summary_chart' style='max-width: 100%; height: auto; border: 1px solid #ddd; border-radius: 6px;'>"
+        "</div>"
+        "<pre style='font-family: monospace; font-size: 13px; white-space: pre-wrap;'>"
+        + text_body +
+        "</pre></body></html>"
+    )
+
+    msg = MIMEMultipart("related")
+    msg["Subject"] = subject
+    msg["From"] = gmail_user
+    msg["To"] = to_email
+
+    alt = MIMEMultipart("alternative")
+    alt.attach(MIMEText(text_body, "plain", "utf-8"))
+    alt.attach(MIMEText(html_body, "html", "utf-8"))
+    msg.attach(alt)
+
+    img = MIMEImage(chart_bytes, _subtype="png")
+    img.add_header("Content-ID", "<summary_chart>")
+    img.add_header("Content-Disposition", "inline", filename="summary_chart.png")
+    msg.attach(img)
+
+    with smtplib.SMTP_SSL("smtp.gmail.com", 465) as server:
+        server.login(gmail_user, gmail_pass)
+        server.send_message(msg)
+    print("Gmail sent successfully with Japanese Red-Zone chart!")
+
+if __name__ == "__main__":
+    run_screening()
