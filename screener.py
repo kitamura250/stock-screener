@@ -1,7 +1,9 @@
 import os
 import re
 import io
+import html
 import smtplib
+from collections import Counter
 from urllib.parse import urljoin
 from email.mime.multipart import MIMEMultipart
 from email.mime.text import MIMEText
@@ -32,7 +34,7 @@ MAX_EXIT_DAYS = 15          # レッドゾーン離脱後、何営業日以内�
 PRE_BREAK_MAX_PCT = 3.0     # 予備軍: 現在値から何%以内の上昇で離脱するかを対象とするか
 
 # ==========================================
-# 2. JPX公式サイトから東証全銘柄リストを自動取得
+# 2. JPX公式サイトから東証全銘柄リスト＋33業種区分を自動取得
 # ==========================================
 def get_all_tse_tickers():
     page_url = "https://www.jpx.co.jp/markets/statistics-equities/misc/01.html"
@@ -57,6 +59,14 @@ def get_all_tse_tickers():
     code_col = [c for c in df.columns if "コード" in str(c)][0]
     name_col = [c for c in df.columns if "銘柄名" in str(c)][0]
 
+    # 33業種区分の列を特定（33業種コードと誤認しないよう除外）
+    sector_cols = [c for c in df.columns if "33業種区分" in str(c)]
+    if not sector_cols:
+        sector_cols = [c for c in df.columns if "33業種" in str(c) and "コード" not in str(c)]
+    if not sector_cols:
+        sector_cols = [c for c in df.columns if "業種" in str(c) and "コード" not in str(c)]
+    sector_col = sector_cols[0] if sector_cols else None
+
     df_stocks = df[df[market_col].astype(str).str.contains("内国株式", na=False)].copy()
 
     ticker_map = {}
@@ -65,7 +75,16 @@ def get_all_tse_tickers():
         code = raw_code.zfill(4) if raw_code.isdigit() else raw_code
         name = str(row[name_col]).strip()
         market = str(row[market_col]).replace("（内国株式）", "")
-        ticker_map[f"{code}.T"] = {"code": code, "name": name, "market": market}
+
+        raw_sector = str(row[sector_col]).strip() if sector_col is not None else ""
+        sector = "その他" if raw_sector in ("", "nan", "None", "-") else raw_sector
+
+        ticker_map[f"{code}.T"] = {
+            "code": code,
+            "name": name,
+            "market": market,
+            "sector": sector,
+        }
 
     if len(ticker_map) == 0:
         raise RuntimeError("0 tickers found")
@@ -106,7 +125,6 @@ def calc_next_day_trigger(df, current_price, max_pct=PRE_BREAK_MAX_PCT):
     警戒シグナルが RED_ZONE_THRESHOLD 未満（離脱）になる最小の価格と上昇率を返す。
     該当しなければ None を返す。
     """
-    # 0.5%刻みで上昇率をシミュレーション
     steps = [p * 0.5 for p in range(0, int(max_pct * 2) + 1)]
     last_date = df.index[-1]
     next_date = last_date + timedelta(days=1)
@@ -134,7 +152,7 @@ def calc_next_day_trigger(df, current_price, max_pct=PRE_BREAK_MAX_PCT):
 # ==========================================
 # 4. グラフ画像生成処理（完全日本語＆レッドゾーン赤色表示）
 # ==========================================
-def create_summary_chart(today_str, exit_inst_hits, exit_only_hits, trend_inst_hits, pre_break_hits):
+def create_summary_chart(today_str, exit_inst_hits, exit_only_hits, trend_inst_hits, pre_break_hits, new_red_hits):
     chart_candidates = exit_inst_hits if len(exit_inst_hits) > 0 else exit_only_hits
     featured_stocks = chart_candidates[:4]
     has_subcharts = len(featured_stocks) > 0
@@ -150,15 +168,16 @@ def create_summary_chart(today_str, exit_inst_hits, exit_only_hits, trend_inst_h
 
     # --- 上段左：カテゴリー別ヒット件数 ---
     ax1 = fig.add_subplot(gs[0, 0])
-    labels = ["本命\n(離脱＋機関)", "離脱済み\n(15日以内)", "明日予備軍\n(離脱直前)", "完全上昇\n(参考＋機関)"]
-    counts = [len(exit_inst_hits), len(exit_only_hits), len(pre_break_hits), len(trend_inst_hits)]
-    colors = ["#d93025", "#e8710a", "#1a73e8", "#188038"]
+    labels = ["本命\n(離脱＋機関)", "離脱済み\n(15日以内)", "明日予備軍\n(離脱直前)", "新規警戒入り\n(4以下→5+)", "完全上昇\n(参考＋機関)"]
+    counts = [len(exit_inst_hits), len(exit_only_hits), len(pre_break_hits), len(new_red_hits), len(trend_inst_hits)]
+    colors = ["#d93025", "#e8710a", "#1a73e8", "#7b1fa2", "#188038"]
 
-    bars = ax1.bar(labels, counts, color=colors, width=0.52)
+    bars = ax1.bar(labels, counts, color=colors, width=0.55)
     ax1.set_title("本日の抽出銘柄数サマリー (" + today_str + ")", fontsize=11, fontweight="bold", pad=10)
     ax1.set_ylabel("銘柄数", fontsize=9.5)
     ax1.grid(axis="y", linestyle="--", alpha=0.4)
     ax1.set_ylim(0, max(counts + [5]) * 1.25)
+    ax1.tick_params(axis="x", labelsize=8.5)
 
     for bar, cnt in zip(bars, counts):
         ax1.text(
@@ -167,7 +186,7 @@ def create_summary_chart(today_str, exit_inst_hits, exit_only_hits, trend_inst_h
             str(cnt) + "銘柄",
             ha="center",
             va="bottom",
-            fontsize=9.5,
+            fontsize=9.0,
             fontweight="bold"
         )
 
@@ -177,7 +196,7 @@ def create_summary_chart(today_str, exit_inst_hits, exit_only_hits, trend_inst_h
 
     if top_stocks:
         top_stocks = list(reversed(top_stocks))
-        y_labels = [s["code"] + " " + s["name"][:6] + " (離脱" + str(s["exit_days"]) + "日)" for s in top_stocks]
+        y_labels = [s["code"] + " " + s["name"][:6] + " (" + s["sector"][:4] + ")" for s in top_stocks]
         turnovers = [s["turnover"] for s in top_stocks]
         bar_colors = ["#d93025" if s["inst_buying"] else "#f28b82" for s in top_stocks]
 
@@ -235,10 +254,10 @@ def create_summary_chart(today_str, exit_inst_hits, exit_only_hits, trend_inst_h
                 ax.scatter([exit_idx], [hist_close[exit_idx]], color="#d93025", s=45, zorder=5, label="離脱日")
 
             title_str = (
-                "[" + s["code"] + "] " + s["name"][:8] + " | 離脱" + str(s["exit_days"]) + "日目 | "
-                "警戒:" + str(s["sig"]) + "/10 | 出来高:" + str(s["vol_ratio"]) + "倍"
+                "[" + s["code"] + "] " + s["name"][:7] + " (" + s["sector"][:4] + ") | 離脱"
+                + str(s["exit_days"]) + "日 | 出来高:" + str(s["vol_ratio"]) + "倍"
             )
-            ax.set_title(title_str, fontsize=9.8, fontweight="bold", color="#b31412")
+            ax.set_title(title_str, fontsize=9.5, fontweight="bold", color="#b31412")
             ax.set_xlim(-0.5, len(hist_close) - 0.5)
             ax.grid(True, linestyle=":", alpha=0.4)
 
@@ -268,6 +287,7 @@ def run_screening():
     exit_only_hits = []
     trend_inst_hits = []
     pre_break_hits = []
+    new_red_hits = []
 
     for i in range(0, len(tickers), chunk_size):
         chunk = tickers[i:i + chunk_size]
@@ -296,6 +316,8 @@ def run_screening():
                 high_price = float(today["High"])
                 low_price = float(today["Low"])
                 volume = float(today["Volume"])
+                prev_close = float(df["Close"].iloc[-2])
+                pct_change = ((close_price - prev_close) / prev_close * 100.0) if prev_close > 0 else 0.0
 
                 turnover_oku = (close_price * volume) / 1e8
                 if turnover_oku < MIN_TURNOVER_OKU:
@@ -303,19 +325,37 @@ def run_screening():
 
                 sig_series = calc_signal_series(df)
                 current_sig = int(sig_series.iloc[-1])
+                prev_sig = int(sig_series.iloc[-2])
 
                 avg_vol_20 = df["Volume"].iloc[-21:-1].mean()
                 vol_ratio = (volume / avg_vol_20) if avg_vol_20 > 0 else 0.0
                 info = ticker_map[ticker]
 
-                # --- 新規：現在レッドゾーンにいて「明日抜ける可能性がある予備軍」 ---
+                # --- 現在レッドゾーン（シグナル5以上）にいる銘柄 ---
                 if current_sig >= RED_ZONE_THRESHOLD:
+                    # 1) 新規レッドゾーン入り（前日4以下 → 本日5以上）
+                    if prev_sig < RED_ZONE_THRESHOLD:
+                        new_red_hits.append({
+                            "code": info["code"],
+                            "name": info["name"],
+                            "market": info["market"],
+                            "sector": info["sector"],
+                            "close": int(round(close_price)),
+                            "pct_change": round(pct_change, 1),
+                            "prev_sig": prev_sig,
+                            "sig": current_sig,
+                            "turnover": round(turnover_oku, 1),
+                            "vol_ratio": round(vol_ratio, 2),
+                        })
+
+                    # 2) 明日抜ける可能性がある予備軍
                     trigger = calc_next_day_trigger(df, close_price, PRE_BREAK_MAX_PCT)
                     if trigger is not None:
                         pre_break_hits.append({
                             "code": info["code"],
                             "name": info["name"],
                             "market": info["market"],
+                            "sector": info["sector"],
                             "close": int(round(close_price)),
                             "sig": current_sig,
                             "next_sig": trigger["next_sig"],
@@ -326,7 +366,7 @@ def run_screening():
                         })
                     continue
 
-                # --- 既存：すでにレッドゾーン離脱済みの銘柄 ---
+                # --- すでにレッドゾーン離脱済みの銘柄 ---
                 days_since_exit = None
                 recent_sigs = sig_series.iloc[-31:-1]
                 for offset, val in enumerate(reversed(recent_sigs.values), start=1):
@@ -352,6 +392,7 @@ def run_screening():
                     "code": info["code"],
                     "name": info["name"],
                     "market": info["market"],
+                    "sector": info["sector"],
                     "close": int(round(close_price)),
                     "sig": current_sig,
                     "exit_days": days_since_exit,
@@ -378,27 +419,73 @@ def run_screening():
     trend_inst_hits.sort(key=lambda x: x["vol_ratio"], reverse=True)
     exit_only_hits.sort(key=lambda x: (x["exit_days"], -x["turnover"]))
     pre_break_hits.sort(key=lambda x: (x["trigger_pct"], -x["turnover"]))
+    new_red_hits.sort(key=lambda x: (-x["turnover"], -x["vol_ratio"]))
 
     jst = timezone(timedelta(hours=9))
     today_str = datetime.now(jst).strftime("%Y/%m/%d")
-    chart_bytes = create_summary_chart(today_str, exit_inst_hits, exit_only_hits, trend_inst_hits, pre_break_hits)
+    chart_bytes = create_summary_chart(
+        today_str, exit_inst_hits, exit_only_hits, trend_inst_hits, pre_break_hits, new_red_hits
+    )
 
-    send_gmail(today_str, exit_inst_hits, exit_only_hits, trend_inst_hits, pre_break_hits, chart_bytes)
+    send_gmail(today_str, exit_inst_hits, exit_only_hits, trend_inst_hits, pre_break_hits, new_red_hits, chart_bytes)
 
 # ==========================================
 # 6. Gmail送信処理（グラフ画像付きHTMLメール）
 # ==========================================
-def send_gmail(today_str, exit_inst_hits, exit_only_hits, trend_inst_hits, pre_break_hits, chart_bytes):
+def send_gmail(today_str, exit_inst_hits, exit_only_hits, trend_inst_hits, pre_break_hits, new_red_hits, chart_bytes):
     gmail_user = os.environ["GMAIL_USER"]
     gmail_pass = os.environ["GMAIL_APP_PASSWORD"]
     to_email = os.environ.get("TO_EMAIL") or gmail_user
 
-    subject = "【東証全銘柄】シグナル抜け・明日予備軍レポート (" + today_str + ")"
+    subject = "【東証全銘柄】シグナル抜け・予備軍・新規警戒レポート (" + today_str + ")"
+
+    # セクター別件数の集計
+    exit_sector_counts = Counter(s["sector"] for s in exit_only_hits)
+    inst_sector_counts = Counter(s["sector"] for s in exit_inst_hits)
+    pre_sector_counts = Counter(s["sector"] for s in pre_break_hits)
+    new_red_sector_counts = Counter(s["sector"] for s in new_red_hits)
 
     lines = []
     lines.append("東証全銘柄スクリーニング結果 (" + today_str + ")")
     lines.append("共通条件: 売買代金 " + str(MIN_TURNOVER_OKU) + "億円以上 / 赤背景=レッドゾーン(シグナル5以上)")
-    lines.append("=" * 55)
+    lines.append("=" * 60)
+    lines.append("")
+    lines.append("■【セクター別】本日のシグナル抜け件数ランキング（離脱" + str(MAX_EXIT_DAYS) + "日以内）")
+    lines.append("")
+
+    if not exit_sector_counts:
+        lines.append("該当銘柄はありませんでした。")
+    else:
+        for rank, (sec, cnt) in enumerate(exit_sector_counts.most_common(), start=1):
+            inst_cnt = inst_sector_counts.get(sec, 0)
+            pre_cnt = pre_sector_counts.get(sec, 0)
+            red_cnt = new_red_sector_counts.get(sec, 0)
+            lines.append(
+                f"・{rank:>2}位 {sec}: {cnt}銘柄 (本命:{inst_cnt} / 予備軍:{pre_cnt} / 新規警戒:{red_cnt})"
+            )
+
+    if pre_sector_counts:
+        top_pre = " / ".join(f"{sec}({cnt})" for sec, cnt in pre_sector_counts.most_common(5))
+        lines.append("")
+        lines.append("  ※明日予備軍が多い業種TOP5: " + top_pre)
+
+    lines.append("")
+    lines.append("-" * 60)
+    lines.append("")
+    lines.append("▼【セクター別】新規レッドゾーン入り件数ランキング（前日4以下 → 本日5以上 / 全" + str(len(new_red_hits)) + "銘柄）")
+    lines.append("")
+
+    if not new_red_sector_counts:
+        lines.append("本日、新規でレッドゾーン入りした銘柄はありませんでした。")
+    else:
+        for rank, (sec, cnt) in enumerate(new_red_sector_counts.most_common(), start=1):
+            exit_cnt = exit_sector_counts.get(sec, 0)
+            lines.append(
+                f"・{rank:>2}位 {sec}: {cnt}銘柄 (同業種の離脱済み:{exit_cnt})"
+            )
+
+    lines.append("")
+    lines.append("=" * 60)
     lines.append("")
     lines.append("★【本命】レッドゾーン離脱 ＋ 機関買い (" + str(len(exit_inst_hits)) + "銘柄)")
     lines.append("")
@@ -408,7 +495,7 @@ def send_gmail(today_str, exit_inst_hits, exit_only_hits, trend_inst_hits, pre_b
     else:
         for s in exit_inst_hits:
             row = (
-                "・[" + s["code"] + "] " + s["name"] + " (" + s["market"] + ") | "
+                "・[" + s["code"] + "] " + s["name"] + " (" + s["market"] + " / " + s["sector"] + ") | "
                 "終値:" + str(s["close"]) + "円 | "
                 "離脱後" + str(s["exit_days"]) + "日目 (現シグナル:" + str(s["sig"]) + "/10) | "
                 "売買代金:" + str(s["turnover"]) + "億 | 出来高:" + str(s["vol_ratio"]) + "倍"
@@ -416,7 +503,7 @@ def send_gmail(today_str, exit_inst_hits, exit_only_hits, trend_inst_hits, pre_b
             lines.append(row)
 
     lines.append("")
-    lines.append("=" * 55)
+    lines.append("=" * 60)
     lines.append("")
     lines.append("◇【明日注目】レッドゾーン離脱 予備軍（+" + str(PRE_BREAK_MAX_PCT) + "%以内で抜け） (" + str(len(pre_break_hits)) + "銘柄)")
     lines.append("※現在レッドゾーン（警戒5以上）ですが、明日この価格を超えると4以下に離脱予定")
@@ -427,7 +514,7 @@ def send_gmail(today_str, exit_inst_hits, exit_only_hits, trend_inst_hits, pre_b
     else:
         for s in pre_break_hits[:40]:
             row = (
-                "・[" + s["code"] + "] " + s["name"] + " (" + s["market"] + ") | "
+                "・[" + s["code"] + "] " + s["name"] + " (" + s["market"] + " / " + s["sector"] + ") | "
                 "現在:" + str(s["close"]) + "円 → 目安:" + str(s["trigger_price"]) + "円 (+" + str(s["trigger_pct"]) + "%) | "
                 "シグナル:" + str(s["sig"]) + "→" + str(s["next_sig"]) + " | "
                 "代金:" + str(s["turnover"]) + "億 | 出来高:" + str(s["vol_ratio"]) + "倍"
@@ -435,7 +522,25 @@ def send_gmail(today_str, exit_inst_hits, exit_only_hits, trend_inst_hits, pre_b
             lines.append(row)
 
     lines.append("")
-    lines.append("=" * 55)
+    lines.append("=" * 60)
+    lines.append("")
+    lines.append("▼【警戒アラート】新規レッドゾーン入り銘柄（前日4以下 → 本日5以上 / 全" + str(len(new_red_hits)) + "銘柄・売買代金上位40件）")
+    lines.append("")
+
+    if not new_red_hits:
+        lines.append("該当銘柄はありませんでした。")
+    else:
+        for s in new_red_hits[:40]:
+            row = (
+                f"・[{s['code']}] {s['name']} ({s['market']} / {s['sector']}) | "
+                f"終値:{s['close']}円 ({s['pct_change']:+.1f}%) | "
+                f"シグナル:{s['prev_sig']}→{s['sig']} | "
+                f"代金:{s['turnover']}億 | 出来高:{s['vol_ratio']}倍"
+            )
+            lines.append(row)
+
+    lines.append("")
+    lines.append("=" * 60)
     lines.append("")
     lines.append("◎【シグナル抜け一覧】離脱後 " + str(MAX_EXIT_DAYS) + "日以内 (全" + str(len(exit_only_hits)) + "銘柄)")
     lines.append("")
@@ -446,14 +551,14 @@ def send_gmail(today_str, exit_inst_hits, exit_only_hits, trend_inst_hits, pre_b
         for s in exit_only_hits:
             mark = " ★機関買い" if s["inst_buying"] else ""
             row = (
-                "・[" + s["code"] + "] " + s["name"] + " (" + s["market"] + ") | "
+                "・[" + s["code"] + "] " + s["name"] + " (" + s["market"] + " / " + s["sector"] + ") | "
                 "離脱後" + str(s["exit_days"]) + "日目 (現シグナル:" + str(s["sig"]) + "/10) | "
                 "終値:" + str(s["close"]) + "円 | 売買代金:" + str(s["turnover"]) + "億 | 出来高:" + str(s["vol_ratio"]) + "倍" + mark
             )
             lines.append(row)
 
     lines.append("")
-    lines.append("=" * 55)
+    lines.append("=" * 60)
     lines.append("")
     lines.append("◆【参考】完全上昇トレンド(0〜2) ＋ 機関買い (" + str(len(trend_inst_hits)) + "銘柄)")
     lines.append("")
@@ -463,7 +568,7 @@ def send_gmail(today_str, exit_inst_hits, exit_only_hits, trend_inst_hits, pre_b
     else:
         for s in trend_inst_hits[:30]:
             row = (
-                "・[" + s["code"] + "] " + s["name"] + " (" + s["market"] + ") | "
+                "・[" + s["code"] + "] " + s["name"] + " (" + s["market"] + " / " + s["sector"] + ") | "
                 "終値:" + str(s["close"]) + "円 | シグナル:" + str(s["sig"]) + "/10 | "
                 "売買代金:" + str(s["turnover"]) + "億 | 出来高:" + str(s["vol_ratio"]) + "倍"
             )
@@ -476,7 +581,7 @@ def send_gmail(today_str, exit_inst_hits, exit_only_hits, trend_inst_hits, pre_b
         "<img src='cid:summary_chart' style='max-width: 100%; height: auto; border: 1px solid #ddd; border-radius: 6px;'>"
         "</div>"
         "<pre style='font-family: monospace; font-size: 13px; white-space: pre-wrap;'>"
-        + text_body +
+        + html.escape(text_body) +
         "</pre></body></html>"
     )
 
@@ -498,7 +603,7 @@ def send_gmail(today_str, exit_inst_hits, exit_only_hits, trend_inst_hits, pre_b
     with smtplib.SMTP_SSL("smtp.gmail.com", 465) as server:
         server.login(gmail_user, gmail_pass)
         server.send_message(msg)
-    print("Gmail sent successfully with Japanese Red-Zone chart!")
+    print("Gmail sent successfully with Sector Ranking & New Red-Zone Alerts!")
 
 if __name__ == "__main__":
     run_screening()
