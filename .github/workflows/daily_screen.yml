@@ -2,7 +2,7 @@ name: Daily TSE Stock Screening
 
 on:
   schedule:
-    - cron: '43 7 * * 1-5'
+    - cron: '43 7 * * 1-5' # 日本時間 16:43（月〜金）
   workflow_dispatch:
 
 jobs:
