@@ -15,17 +15,6 @@ from datetime import datetime, timedelta, timezone
 import pandas as pd
 import yfinance as yf
 import requests
-import matplotlib
-matplotlib.use("Agg")
-import matplotlib.pyplot as plt
-from matplotlib import font_manager
-
-# 日本語フォント設定（Noto Sans CJK JP）
-jp_fonts = [f.fname for f in font_manager.fontManager.ttflist if "Noto Sans CJK" in f.name or "NotoSansCJK" in f.name]
-if jp_fonts:
-    font_prop = font_manager.FontProperties(fname=jp_fonts[0])
-    plt.rcParams["font.family"] = font_prop.get_name()
-plt.rcParams["axes.unicode_minus"] = False
 
 # ==========================================
 # 1. 設定エリア
@@ -35,7 +24,10 @@ MIN_TURNOVER_OKU = 10.0     # 最低売買代金（億円）
 VOLUME_SURGE_RATIO = 1.5    # 出来高急増倍率（前日までの20日平均比）
 MAX_EXIT_DAYS = 15          # レッドゾーン離脱後、何営業日以内を一覧に載せるか
 PRE_BREAK_MAX_PCT = 3.0     # 予備軍: 現在値から何%以内の上昇で離脱するかを対象とするか
-SEND_EMAIL = False          # TrueでGmailレポート送信、FalseでJSON出力のみ
+
+# 環境変数 SEND_EMAIL で制御（daily_screen.yml 側と連動。未指定時は False）
+SEND_EMAIL = os.environ.get("SEND_EMAIL", "false").strip().lower() in ("1", "true", "yes", "on")
+
 DATA_DIR = Path("data")
 SIGNALS_JSON = DATA_DIR / "signals.json"
 SECTOR_THEME_MAP_PATHS = [DATA_DIR / "sector_theme_map.json", Path("sector_theme_map.json")]
@@ -87,8 +79,10 @@ def calc_days_in_red(sig_series):
     return days
 
 
-def build_history_fields(df, ma20_series, ma60_series, sig_series, tail_n=CHART_TAIL_DAYS):
-    """チャート描画用の直近時系列フィールドを生成"""
+def build_history_fields(df, sig_series, tail_n=CHART_TAIL_DAYS):
+    """チャート描画用の直近時系列フィールドを生成（必要な銘柄のみ移動平均を算出）"""
+    ma20_series = df["Close"].rolling(20).mean()
+    ma60_series = df["Close"].rolling(60).mean()
     sub_df = df.iloc[-tail_n:]
     sub_ma20 = ma20_series.iloc[-tail_n:]
     sub_ma60 = ma60_series.iloc[-tail_n:]
@@ -222,9 +216,21 @@ def calc_next_day_trigger(df, current_price, max_pct=PRE_BREAK_MAX_PCT):
 
 
 # ==========================================
-# 4. グラフ画像生成処理（完全日本語＆レッドゾーン赤色表示）
+# 4. グラフ画像生成処理（メール送信時のみ matplotlib を遅延読込）
 # ==========================================
 def create_summary_chart(today_str, exit_inst_hits, exit_only_hits, trend_inst_hits, pre_break_hits, new_red_hits):
+    import matplotlib
+    matplotlib.use("Agg")
+    import matplotlib.pyplot as plt
+    from matplotlib import font_manager
+
+    # 日本語フォント設定（Noto Sans CJK JP）
+    jp_fonts = [f.fname for f in font_manager.fontManager.ttflist if "Noto Sans CJK" in f.name or "NotoSansCJK" in f.name]
+    if jp_fonts:
+        font_prop = font_manager.FontProperties(fname=jp_fonts[0])
+        plt.rcParams["font.family"] = font_prop.get_name()
+    plt.rcParams["axes.unicode_minus"] = False
+
     chart_candidates = exit_inst_hits if len(exit_inst_hits) > 0 else exit_only_hits
     featured_stocks = chart_candidates[:4]
     has_subcharts = len(featured_stocks) > 0
@@ -625,7 +631,7 @@ def run_screening():
 
         for ticker in chunk:
             try:
-                if ticker not in data or data[ticker].dropna().empty:
+                if ticker not in data:
                     continue
                 df = data[ticker].dropna()
                 if len(df) < 105:
@@ -670,9 +676,6 @@ def run_screening():
                     else []
                 )
 
-                ma20_series = df["Close"].rolling(20).mean()
-                ma60_series = df["Close"].rolling(60).mean()
-
                 # --- 現在レッドゾーン（シグナル5以上）にいる銘柄 ---
                 if current_sig >= RED_ZONE_THRESHOLD:
                     active_red_total += 1
@@ -685,7 +688,7 @@ def run_screening():
 
                     if is_new_red or trigger is not None:
                         days_in_red = calc_days_in_red(sig_series)
-                        hist_fields = build_history_fields(df, ma20_series, ma60_series, sig_series)
+                        hist_fields = build_history_fields(df, sig_series)
 
                         # 1) 新規レッドゾーン入り（前日4以下 → 本日5以上）
                         if is_new_red:
@@ -744,7 +747,12 @@ def run_screening():
                     is_bullish_close
                 )
 
-                hist_fields = build_history_fields(df, ma20_series, ma60_series, sig_series)
+                is_recent_exit = days_since_exit is not None and days_since_exit <= MAX_EXIT_DAYS
+                is_trend_inst = (not is_recent_exit) and has_inst_buying and current_sig <= 2
+                if not (is_recent_exit or is_trend_inst):
+                    continue
+
+                hist_fields = build_history_fields(df, sig_series)
 
                 record = {
                     "code": info["code"],
@@ -763,11 +771,11 @@ def run_screening():
                     **hist_fields,
                 }
 
-                if days_since_exit is not None and days_since_exit <= MAX_EXIT_DAYS:
+                if is_recent_exit:
                     exit_only_hits.append(record)
                     if has_inst_buying:
                         exit_inst_hits.append(record)
-                elif has_inst_buying and current_sig <= 2:
+                else:
                     trend_inst_hits.append(record)
 
             except Exception:
@@ -805,7 +813,7 @@ def run_screening():
 
         send_gmail(today_str, exit_inst_hits, exit_only_hits, trend_inst_hits, pre_break_hits, new_red_hits, chart_bytes)
     else:
-        print("[INFO] SEND_EMAIL=False のため、グラフ生成とメール送信をスキップしました。")
+        print("[INFO] SEND_EMAIL=false のため、フォント/matplotlib読込・グラフ生成・メール送信をスキップしました。")
 
 
 # ==========================================
