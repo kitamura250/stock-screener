@@ -3,7 +3,7 @@
   "fund_code": "2083",
   "fund_name": "NF・日本成長株アクティブETF",
   "source_url": "https://inav.ice.com/pcf-download/2083.csv",
-  "generated_at": "2026-12-28T21:47:21+09:00",
+  "generated_at": "2026-12-28T21:50:49+09:00",
   "latest_date": "2026-12-28",
   "snapshot_count": 1,
   "single_snapshot": true,
@@ -22,8 +22,11 @@
     {
       "code": "3064",
       "name": "MonotaRO",
-      "sector": "未分類",
-      "themes": [],
+      "sector": "小売業",
+      "themes": [
+        "IT・DX・通信",
+        "内需・小売・外食"
+      ],
       "shares": 105800,
       "price": 2349.5,
       "market_value": 248577100.0,
@@ -33,8 +36,10 @@
     {
       "code": "285A",
       "name": "キオクシアHD",
-      "sector": "未分類",
-      "themes": [],
+      "sector": "電気機器",
+      "themes": [
+        "半導体・AIインフラ"
+      ],
       "shares": 24800,
       "price": 8847.0,
       "market_value": 219405600.0,
@@ -44,8 +49,11 @@
     {
       "code": "7203",
       "name": "トヨタ自動車",
-      "sector": "未分類",
-      "themes": [],
+      "sector": "輸送用機器",
+      "themes": [
+        "自動車・モビリティ",
+        "グローバルブランド・消費"
+      ],
       "shares": 52300,
       "price": 3540.0,
       "market_value": 185142000.0,
@@ -55,8 +63,11 @@
     {
       "code": "6758",
       "name": "ソニーグループ",
-      "sector": "未分類",
-      "themes": [],
+      "sector": "電気機器",
+      "themes": [
+        "グローバルブランド・消費",
+        "半導体・AIインフラ"
+      ],
       "shares": 33300,
       "price": 4261.0,
       "market_value": 141891300.0,
@@ -66,8 +77,10 @@
     {
       "code": "7936",
       "name": "アシックス",
-      "sector": "未分類",
-      "themes": [],
+      "sector": "その他製品",
+      "themes": [
+        "グローバルブランド・消費"
+      ],
       "shares": 33100,
       "price": 3908.0,
       "market_value": 129354800.0,
@@ -77,8 +90,10 @@
     {
       "code": "7202",
       "name": "いすゞ自動車",
-      "sector": "未分類",
-      "themes": [],
+      "sector": "輸送用機器",
+      "themes": [
+        "自動車・モビリティ"
+      ],
       "shares": 57000,
       "price": 2218.0,
       "market_value": 126426000.0,
@@ -88,8 +103,11 @@
     {
       "code": "6861",
       "name": "キーエンス",
-      "sector": "未分類",
-      "themes": [],
+      "sector": "電気機器",
+      "themes": [
+        "防衛・重工・FA",
+        "半導体・AIインフラ"
+      ],
       "shares": 8100,
       "price": 15480.0,
       "market_value": 125388000.0,
@@ -99,8 +117,10 @@
     {
       "code": "4568",
       "name": "第一三共",
-      "sector": "未分類",
-      "themes": [],
+      "sector": "医薬品",
+      "themes": [
+        "医療・ヘルスケア"
+      ],
       "shares": 40800,
       "price": 3025.0,
       "market_value": 123420000.0,
@@ -110,8 +130,11 @@
     {
       "code": "6702",
       "name": "富士通",
-      "sector": "未分類",
-      "themes": [],
+      "sector": "電気機器",
+      "themes": [
+        "IT・DX・通信",
+        "半導体・AIインフラ"
+      ],
       "shares": 28900,
       "price": 4195.0,
       "market_value": 121235500.0,
@@ -121,8 +144,10 @@
     {
       "code": "1812",
       "name": "鹿島建設",
-      "sector": "未分類",
-      "themes": [],
+      "sector": "建設業",
+      "themes": [
+        "建設・インフラ・不動産"
+      ],
       "shares": 23800,
       "price": 5030.0,
       "market_value": 119714000.0,
@@ -132,8 +157,10 @@
     {
       "code": "4519",
       "name": "中外製薬",
-      "sector": "未分類",
-      "themes": [],
+      "sector": "医薬品",
+      "themes": [
+        "医療・ヘルスケア"
+      ],
       "shares": 14600,
       "price": 7273.0,
       "market_value": 106185800.0,
@@ -143,8 +170,10 @@
     {
       "code": "4543",
       "name": "テルモ",
-      "sector": "未分類",
-      "themes": [],
+      "sector": "精密機器",
+      "themes": [
+        "医療・ヘルスケア"
+      ],
       "shares": 37800,
       "price": 2777.5,
       "market_value": 104989500.0,
@@ -154,8 +183,10 @@
     {
       "code": "8830",
       "name": "住友不動産",
-      "sector": "未分類",
-      "themes": [],
+      "sector": "不動産業",
+      "themes": [
+        "建設・インフラ・不動産"
+      ],
       "shares": 26500,
       "price": 3682.0,
       "market_value": 97573000.0,
@@ -165,8 +196,11 @@
     {
       "code": "7741",
       "name": "HOYA",
-      "sector": "未分類",
-      "themes": [],
+      "sector": "精密機器",
+      "themes": [
+        "半導体・AIインフラ",
+        "医療・ヘルスケア"
+      ],
       "shares": 3600,
       "price": 24925.0,
       "market_value": 89730000.0,
@@ -176,8 +210,11 @@
     {
       "code": "6501",
       "name": "日立製作所",
-      "sector": "未分類",
-      "themes": [],
+      "sector": "電気機器",
+      "themes": [
+        "電力・蓄電池・データセンター",
+        "IT・DX・通信"
+      ],
       "shares": 14800,
       "price": 5897.0,
       "market_value": 87275600.0,
@@ -189,8 +226,11 @@
     {
       "code": "3064",
       "name": "MonotaRO",
-      "sector": "未分類",
-      "themes": [],
+      "sector": "小売業",
+      "themes": [
+        "IT・DX・通信",
+        "内需・小売・外食"
+      ],
       "shares": 105800,
       "price": 2349.5,
       "market_value": 248577100.0,
@@ -199,8 +239,10 @@
     {
       "code": "285A",
       "name": "キオクシアHD",
-      "sector": "未分類",
-      "themes": [],
+      "sector": "電気機器",
+      "themes": [
+        "半導体・AIインフラ"
+      ],
       "shares": 24800,
       "price": 8847.0,
       "market_value": 219405600.0,
@@ -209,8 +251,11 @@
     {
       "code": "7203",
       "name": "トヨタ自動車",
-      "sector": "未分類",
-      "themes": [],
+      "sector": "輸送用機器",
+      "themes": [
+        "自動車・モビリティ",
+        "グローバルブランド・消費"
+      ],
       "shares": 52300,
       "price": 3540.0,
       "market_value": 185142000.0,
@@ -219,8 +264,11 @@
     {
       "code": "6758",
       "name": "ソニーグループ",
-      "sector": "未分類",
-      "themes": [],
+      "sector": "電気機器",
+      "themes": [
+        "グローバルブランド・消費",
+        "半導体・AIインフラ"
+      ],
       "shares": 33300,
       "price": 4261.0,
       "market_value": 141891300.0,
@@ -229,8 +277,10 @@
     {
       "code": "7936",
       "name": "アシックス",
-      "sector": "未分類",
-      "themes": [],
+      "sector": "その他製品",
+      "themes": [
+        "グローバルブランド・消費"
+      ],
       "shares": 33100,
       "price": 3908.0,
       "market_value": 129354800.0,
@@ -239,8 +289,10 @@
     {
       "code": "7202",
       "name": "いすゞ自動車",
-      "sector": "未分類",
-      "themes": [],
+      "sector": "輸送用機器",
+      "themes": [
+        "自動車・モビリティ"
+      ],
       "shares": 57000,
       "price": 2218.0,
       "market_value": 126426000.0,
@@ -249,8 +301,11 @@
     {
       "code": "6861",
       "name": "キーエンス",
-      "sector": "未分類",
-      "themes": [],
+      "sector": "電気機器",
+      "themes": [
+        "防衛・重工・FA",
+        "半導体・AIインフラ"
+      ],
       "shares": 8100,
       "price": 15480.0,
       "market_value": 125388000.0,
@@ -259,8 +314,10 @@
     {
       "code": "4568",
       "name": "第一三共",
-      "sector": "未分類",
-      "themes": [],
+      "sector": "医薬品",
+      "themes": [
+        "医療・ヘルスケア"
+      ],
       "shares": 40800,
       "price": 3025.0,
       "market_value": 123420000.0,
@@ -269,8 +326,11 @@
     {
       "code": "6702",
       "name": "富士通",
-      "sector": "未分類",
-      "themes": [],
+      "sector": "電気機器",
+      "themes": [
+        "IT・DX・通信",
+        "半導体・AIインフラ"
+      ],
       "shares": 28900,
       "price": 4195.0,
       "market_value": 121235500.0,
@@ -279,8 +339,10 @@
     {
       "code": "1812",
       "name": "鹿島建設",
-      "sector": "未分類",
-      "themes": [],
+      "sector": "建設業",
+      "themes": [
+        "建設・インフラ・不動産"
+      ],
       "shares": 23800,
       "price": 5030.0,
       "market_value": 119714000.0,
@@ -289,8 +351,10 @@
     {
       "code": "4519",
       "name": "中外製薬",
-      "sector": "未分類",
-      "themes": [],
+      "sector": "医薬品",
+      "themes": [
+        "医療・ヘルスケア"
+      ],
       "shares": 14600,
       "price": 7273.0,
       "market_value": 106185800.0,
@@ -299,8 +363,10 @@
     {
       "code": "4543",
       "name": "テルモ",
-      "sector": "未分類",
-      "themes": [],
+      "sector": "精密機器",
+      "themes": [
+        "医療・ヘルスケア"
+      ],
       "shares": 37800,
       "price": 2777.5,
       "market_value": 104989500.0,
@@ -309,8 +375,10 @@
     {
       "code": "8830",
       "name": "住友不動産",
-      "sector": "未分類",
-      "themes": [],
+      "sector": "不動産業",
+      "themes": [
+        "建設・インフラ・不動産"
+      ],
       "shares": 26500,
       "price": 3682.0,
       "market_value": 97573000.0,
@@ -319,8 +387,11 @@
     {
       "code": "7741",
       "name": "HOYA",
-      "sector": "未分類",
-      "themes": [],
+      "sector": "精密機器",
+      "themes": [
+        "半導体・AIインフラ",
+        "医療・ヘルスケア"
+      ],
       "shares": 3600,
       "price": 24925.0,
       "market_value": 89730000.0,
@@ -329,8 +400,11 @@
     {
       "code": "6501",
       "name": "日立製作所",
-      "sector": "未分類",
-      "themes": [],
+      "sector": "電気機器",
+      "themes": [
+        "電力・蓄電池・データセンター",
+        "IT・DX・通信"
+      ],
       "shares": 14800,
       "price": 5897.0,
       "market_value": 87275600.0,
@@ -339,8 +413,10 @@
     {
       "code": "1605",
       "name": "INPEX",
-      "sector": "未分類",
-      "themes": [],
+      "sector": "鉱業",
+      "themes": [
+        "素材・化学・資源"
+      ],
       "shares": 24400,
       "price": 3386.0,
       "market_value": 82618400.0,
@@ -349,8 +425,10 @@
     {
       "code": "6954",
       "name": "ファナック",
-      "sector": "未分類",
-      "themes": [],
+      "sector": "電気機器",
+      "themes": [
+        "防衛・重工・FA"
+      ],
       "shares": 12600,
       "price": 6118.0,
       "market_value": 77086800.0,
@@ -359,8 +437,11 @@
     {
       "code": "6005",
       "name": "三浦工業",
-      "sector": "未分類",
-      "themes": [],
+      "sector": "機械",
+      "themes": [
+        "防衛・重工・FA",
+        "電力・蓄電池・データセンター"
+      ],
       "shares": 25300,
       "price": 2913.5,
       "market_value": 73711550.0,
@@ -369,8 +450,11 @@
     {
       "code": "5423",
       "name": "東京製鐵",
-      "sector": "未分類",
-      "themes": [],
+      "sector": "鉄鋼",
+      "themes": [
+        "素材・化学・資源",
+        "建設・インフラ・不動産"
+      ],
       "shares": 43800,
       "price": 1682.0,
       "market_value": 73671600.0,
@@ -379,8 +463,11 @@
     {
       "code": "5101",
       "name": "横浜ゴム",
-      "sector": "未分類",
-      "themes": [],
+      "sector": "ゴム製品",
+      "themes": [
+        "自動車・モビリティ",
+        "グローバルブランド・消費"
+      ],
       "shares": 9100,
       "price": 7683.0,
       "market_value": 69915300.0,
@@ -389,8 +476,11 @@
     {
       "code": "4403",
       "name": "日油",
-      "sector": "未分類",
-      "themes": [],
+      "sector": "化学",
+      "themes": [
+        "素材・化学・資源",
+        "防衛・重工・FA"
+      ],
       "shares": 25700,
       "price": 2671.5,
       "market_value": 68657550.0,
@@ -399,8 +489,10 @@
     {
       "code": "4507",
       "name": "塩野義製薬",
-      "sector": "未分類",
-      "themes": [],
+      "sector": "医薬品",
+      "themes": [
+        "医療・ヘルスケア"
+      ],
       "shares": 20500,
       "price": 3321.0,
       "market_value": 68080500.0,
@@ -409,8 +501,10 @@
     {
       "code": "2726",
       "name": "パルグループHD",
-      "sector": "未分類",
-      "themes": [],
+      "sector": "小売業",
+      "themes": [
+        "内需・小売・外食"
+      ],
       "shares": 48800,
       "price": 1360.0,
       "market_value": 66368000.0,
@@ -419,8 +513,11 @@
     {
       "code": "7550",
       "name": "ゼンショーHD",
-      "sector": "未分類",
-      "themes": [],
+      "sector": "小売業",
+      "themes": [
+        "内需・小売・外食",
+        "グローバルブランド・消費"
+      ],
       "shares": 5100,
       "price": 11735.0,
       "market_value": 59848500.0,
@@ -429,8 +526,11 @@
     {
       "code": "9830",
       "name": "トラスコ中山",
-      "sector": "未分類",
-      "themes": [],
+      "sector": "卸売業",
+      "themes": [
+        "防衛・重工・FA",
+        "内需・小売・外食"
+      ],
       "shares": 23300,
       "price": 2443.0,
       "market_value": 56921900.0,
@@ -439,8 +539,11 @@
     {
       "code": "5631",
       "name": "日本製鋼所",
-      "sector": "未分類",
-      "themes": [],
+      "sector": "機械",
+      "themes": [
+        "防衛・重工・FA",
+        "電力・蓄電池・データセンター"
+      ],
       "shares": 10300,
       "price": 5421.0,
       "market_value": 55836300.0,
@@ -449,8 +552,10 @@
     {
       "code": "6961",
       "name": "エンプラス",
-      "sector": "未分類",
-      "themes": [],
+      "sector": "電気機器",
+      "themes": [
+        "半導体・AIインフラ"
+      ],
       "shares": 5900,
       "price": 9280.0,
       "market_value": 54752000.0,
@@ -459,8 +564,11 @@
     {
       "code": "4919",
       "name": "ミルボン",
-      "sector": "未分類",
-      "themes": [],
+      "sector": "化学",
+      "themes": [
+        "グローバルブランド・消費",
+        "内需・小売・外食"
+      ],
       "shares": 14200,
       "price": 3780.0,
       "market_value": 53676000.0,
@@ -469,8 +577,10 @@
     {
       "code": "7730",
       "name": "マニー",
-      "sector": "未分類",
-      "themes": [],
+      "sector": "精密機器",
+      "themes": [
+        "医療・ヘルスケア"
+      ],
       "shares": 33900,
       "price": 1563.0,
       "market_value": 52985700.0,
@@ -479,8 +589,11 @@
     {
       "code": "1944",
       "name": "きんでん",
-      "sector": "未分類",
-      "themes": [],
+      "sector": "建設業",
+      "themes": [
+        "電力・蓄電池・データセンター",
+        "建設・インフラ・不動産"
+      ],
       "shares": 7500,
       "price": 6736.0,
       "market_value": 50520000.0,
@@ -489,8 +602,11 @@
     {
       "code": "3891",
       "name": "ニッポン高度紙工業",
-      "sector": "未分類",
-      "themes": [],
+      "sector": "パルプ・紙",
+      "themes": [
+        "電力・蓄電池・データセンター",
+        "素材・化学・資源"
+      ],
       "shares": 8600,
       "price": 5680.0,
       "market_value": 48848000.0,
@@ -499,8 +615,10 @@
     {
       "code": "3038",
       "name": "神戸物産",
-      "sector": "未分類",
-      "themes": [],
+      "sector": "卸売業",
+      "themes": [
+        "内需・小売・外食"
+      ],
       "shares": 17100,
       "price": 2736.0,
       "market_value": 46785600.0,
@@ -509,8 +627,10 @@
     {
       "code": "4684",
       "name": "オービック",
-      "sector": "未分類",
-      "themes": [],
+      "sector": "情報・通信業",
+      "themes": [
+        "IT・DX・通信"
+      ],
       "shares": 6400,
       "price": 6916.0,
       "market_value": 44262400.0,
@@ -519,8 +639,11 @@
     {
       "code": "6098",
       "name": "リクルートHD",
-      "sector": "未分類",
-      "themes": [],
+      "sector": "サービス業",
+      "themes": [
+        "IT・DX・通信",
+        "グローバルブランド・消費"
+      ],
       "shares": 2600,
       "price": 16365.0,
       "market_value": 42549000.0,
@@ -529,8 +652,10 @@
     {
       "code": "8053",
       "name": "住友商事",
-      "sector": "未分類",
-      "themes": [],
+      "sector": "卸売業",
+      "themes": [
+        "金融・商社"
+      ],
       "shares": 25300,
       "price": 1661.5,
       "market_value": 42035950.0,
@@ -539,8 +664,11 @@
     {
       "code": "6367",
       "name": "ダイキン工業",
-      "sector": "未分類",
-      "themes": [],
+      "sector": "機械",
+      "themes": [
+        "電力・蓄電池・データセンター",
+        "グローバルブランド・消費"
+      ],
       "shares": 1700,
       "price": 23435.0,
       "market_value": 39839500.0,
@@ -549,8 +677,11 @@
     {
       "code": "3563",
       "name": "FOOD & LIFE COMPANIES",
-      "sector": "未分類",
-      "themes": [],
+      "sector": "小売業",
+      "themes": [
+        "内需・小売・外食",
+        "グローバルブランド・消費"
+      ],
       "shares": 7800,
       "price": 4733.0,
       "market_value": 36917400.0,
@@ -559,8 +690,11 @@
     {
       "code": "3774",
       "name": "インターネットイニシアティブ",
-      "sector": "未分類",
-      "themes": [],
+      "sector": "情報・通信業",
+      "themes": [
+        "IT・DX・通信",
+        "電力・蓄電池・データセンター"
+      ],
       "shares": 8300,
       "price": 4300.0,
       "market_value": 35690000.0,
@@ -569,8 +703,10 @@
     {
       "code": "8766",
       "name": "東京海上HD",
-      "sector": "未分類",
-      "themes": [],
+      "sector": "保険業",
+      "themes": [
+        "金融・商社"
+      ],
       "shares": 42400,
       "price": 582.9,
       "market_value": 24714960.0,
@@ -579,8 +715,10 @@
     {
       "code": "1925",
       "name": "大和ハウス工業",
-      "sector": "未分類",
-      "themes": [],
+      "sector": "建設業",
+      "themes": [
+        "建設・インフラ・不動産"
+      ],
       "shares": 9200,
       "price": 2354.0,
       "market_value": 21656800.0,
@@ -589,8 +727,11 @@
     {
       "code": "6480",
       "name": "日本トムソン",
-      "sector": "未分類",
-      "themes": [],
+      "sector": "機械",
+      "themes": [
+        "半導体・AIインフラ",
+        "防衛・重工・FA"
+      ],
       "shares": 12200,
       "price": 1767.0,
       "market_value": 21557400.0,
@@ -599,8 +740,10 @@
     {
       "code": "5076",
       "name": "インフロニアHD",
-      "sector": "未分類",
-      "themes": [],
+      "sector": "建設業",
+      "themes": [
+        "建設・インフラ・不動産"
+      ],
       "shares": 8300,
       "price": 2427.0,
       "market_value": 20144100.0,
@@ -609,8 +752,11 @@
     {
       "code": "4661",
       "name": "オリエンタルランド",
-      "sector": "未分類",
-      "themes": [],
+      "sector": "サービス業",
+      "themes": [
+        "内需・小売・外食",
+        "グローバルブランド・消費"
+      ],
       "shares": 5400,
       "price": 3505.0,
       "market_value": 18927000.0,
@@ -619,8 +765,11 @@
     {
       "code": "4063",
       "name": "信越化学工業",
-      "sector": "未分類",
-      "themes": [],
+      "sector": "化学",
+      "themes": [
+        "半導体・AIインフラ",
+        "素材・化学・資源"
+      ],
       "shares": 3300,
       "price": 5483.0,
       "market_value": 18093900.0,
@@ -629,8 +778,11 @@
     {
       "code": "8111",
       "name": "ゴールドウイン",
-      "sector": "未分類",
-      "themes": [],
+      "sector": "繊維製品",
+      "themes": [
+        "グローバルブランド・消費",
+        "内需・小売・外食"
+      ],
       "shares": 8800,
       "price": 2031.5,
       "market_value": 17877200.0,
@@ -639,8 +791,11 @@
     {
       "code": "6845",
       "name": "アズビル",
-      "sector": "未分類",
-      "themes": [],
+      "sector": "電気機器",
+      "themes": [
+        "防衛・重工・FA",
+        "電力・蓄電池・データセンター"
+      ],
       "shares": 10000,
       "price": 1681.0,
       "market_value": 16810000.0,
@@ -649,8 +804,10 @@
     {
       "code": "6088",
       "name": "シグマクシスHD",
-      "sector": "未分類",
-      "themes": [],
+      "sector": "サービス業",
+      "themes": [
+        "IT・DX・通信"
+      ],
       "shares": 24000,
       "price": 666.0,
       "market_value": 15984000.0,
@@ -659,8 +816,10 @@
     {
       "code": "8750",
       "name": "第一生命HD",
-      "sector": "未分類",
-      "themes": [],
+      "sector": "保険業",
+      "themes": [
+        "金融・商社"
+      ],
       "shares": 9000,
       "price": 1771.5,
       "market_value": 15943500.0,
@@ -669,8 +828,10 @@
     {
       "code": "8306",
       "name": "三菱UFJ FG",
-      "sector": "未分類",
-      "themes": [],
+      "sector": "銀行業",
+      "themes": [
+        "金融・商社"
+      ],
       "shares": 5000,
       "price": 3040.0,
       "market_value": 15200000.0,
@@ -679,8 +840,11 @@
     {
       "code": "4022",
       "name": "ラサ工業",
-      "sector": "未分類",
-      "themes": [],
+      "sector": "化学",
+      "themes": [
+        "半導体・AIインフラ",
+        "素材・化学・資源"
+      ],
       "shares": 8700,
       "price": 1532.0,
       "market_value": 13328400.0,
@@ -689,8 +853,11 @@
     {
       "code": "6134",
       "name": "FUJI",
-      "sector": "未分類",
-      "themes": [],
+      "sector": "機械",
+      "themes": [
+        "半導体・AIインフラ",
+        "防衛・重工・FA"
+      ],
       "shares": 2500,
       "price": 5279.0,
       "market_value": 13197500.0,
@@ -699,8 +866,11 @@
     {
       "code": "4666",
       "name": "パーク２４",
-      "sector": "未分類",
-      "themes": [],
+      "sector": "不動産業",
+      "themes": [
+        "内需・小売・外食",
+        "自動車・モビリティ"
+      ],
       "shares": 6800,
       "price": 1861.5,
       "market_value": 12658200.0,
@@ -709,8 +879,10 @@
     {
       "code": "6055",
       "name": "ジャパンマテリアル",
-      "sector": "未分類",
-      "themes": [],
+      "sector": "サービス業",
+      "themes": [
+        "半導体・AIインフラ"
+      ],
       "shares": 7200,
       "price": 1730.0,
       "market_value": 12456000.0,
@@ -719,8 +891,11 @@
     {
       "code": "5991",
       "name": "日本発条",
-      "sector": "未分類",
-      "themes": [],
+      "sector": "金属製品",
+      "themes": [
+        "自動車・モビリティ",
+        "半導体・AIインフラ"
+      ],
       "shares": 4100,
       "price": 2924.0,
       "market_value": 11988400.0,
@@ -729,8 +904,11 @@
     {
       "code": "6504",
       "name": "富士電機",
-      "sector": "未分類",
-      "themes": [],
+      "sector": "電気機器",
+      "themes": [
+        "電力・蓄電池・データセンター",
+        "半導体・AIインフラ"
+      ],
       "shares": 900,
       "price": 12420.0,
       "market_value": 11178000.0,
@@ -739,8 +917,11 @@
     {
       "code": "6301",
       "name": "コマツ",
-      "sector": "未分類",
-      "themes": [],
+      "sector": "機械",
+      "themes": [
+        "防衛・重工・FA",
+        "グローバルブランド・消費"
+      ],
       "shares": 1800,
       "price": 6135.0,
       "market_value": 11043000.0,
@@ -749,8 +930,11 @@
     {
       "code": "6981",
       "name": "村田製作所",
-      "sector": "未分類",
-      "themes": [],
+      "sector": "電気機器",
+      "themes": [
+        "半導体・AIインフラ",
+        "自動車・モビリティ"
+      ],
       "shares": 1800,
       "price": 5219.0,
       "market_value": 9394200.0,
@@ -759,8 +943,11 @@
     {
       "code": "8015",
       "name": "豊田通商",
-      "sector": "未分類",
-      "themes": [],
+      "sector": "卸売業",
+      "themes": [
+        "金融・商社",
+        "自動車・モビリティ"
+      ],
       "shares": 1300,
       "price": 6224.0,
       "market_value": 8091200.0,
@@ -769,8 +956,10 @@
     {
       "code": "4686",
       "name": "ジャストシステム",
-      "sector": "未分類",
-      "themes": [],
+      "sector": "情報・通信業",
+      "themes": [
+        "IT・DX・通信"
+      ],
       "shares": 1600,
       "price": 5020.0,
       "market_value": 8032000.0,
@@ -779,8 +968,11 @@
     {
       "code": "5334",
       "name": "日本特殊陶業",
-      "sector": "未分類",
-      "themes": [],
+      "sector": "ガラス・土石製品",
+      "themes": [
+        "自動車・モビリティ",
+        "半導体・AIインフラ"
+      ],
       "shares": 2000,
       "price": 3903.0,
       "market_value": 7806000.0,
@@ -789,8 +981,11 @@
     {
       "code": "8001",
       "name": "伊藤忠商事",
-      "sector": "未分類",
-      "themes": [],
+      "sector": "卸売業",
+      "themes": [
+        "金融・商社",
+        "内需・小売・外食"
+      ],
       "shares": 3300,
       "price": 2330.5,
       "market_value": 7690650.0,
@@ -799,8 +994,11 @@
     {
       "code": "9983",
       "name": "ファーストリテイリング",
-      "sector": "未分類",
-      "themes": [],
+      "sector": "小売業",
+      "themes": [
+        "グローバルブランド・消費",
+        "内需・小売・外食"
+      ],
       "shares": 100,
       "price": 76420.0,
       "market_value": 7642000.0,
@@ -809,8 +1007,11 @@
     {
       "code": "6762",
       "name": "TDK",
-      "sector": "未分類",
-      "themes": [],
+      "sector": "電気機器",
+      "themes": [
+        "半導体・AIインフラ",
+        "電力・蓄電池・データセンター"
+      ],
       "shares": 1800,
       "price": 2621.0,
       "market_value": 4717800.0,
@@ -819,8 +1020,11 @@
     {
       "code": "6361",
       "name": "荏原製作所",
-      "sector": "未分類",
-      "themes": [],
+      "sector": "機械",
+      "themes": [
+        "半導体・AIインフラ",
+        "建設・インフラ・不動産"
+      ],
       "shares": 1200,
       "price": 3661.0,
       "market_value": 4393200.0,
@@ -829,8 +1033,11 @@
     {
       "code": "7532",
       "name": "パン・パシフィックHD",
-      "sector": "未分類",
-      "themes": [],
+      "sector": "小売業",
+      "themes": [
+        "内需・小売・外食",
+        "グローバルブランド・消費"
+      ],
       "shares": 5600,
       "price": 741.6,
       "market_value": 4152960.0,
@@ -839,8 +1046,11 @@
     {
       "code": "2875",
       "name": "東洋水産",
-      "sector": "未分類",
-      "themes": [],
+      "sector": "食料品",
+      "themes": [
+        "内需・小売・外食",
+        "グローバルブランド・消費"
+      ],
       "shares": 300,
       "price": 10985.0,
       "market_value": 3295500.0,
@@ -849,8 +1059,11 @@
     {
       "code": "9984",
       "name": "ソフトバンクグループ",
-      "sector": "未分類",
-      "themes": [],
+      "sector": "情報・通信業",
+      "themes": [
+        "半導体・AIインフラ",
+        "IT・DX・通信"
+      ],
       "shares": 600,
       "price": 4439.0,
       "market_value": 2663400.0,
@@ -859,8 +1072,10 @@
     {
       "code": "6857",
       "name": "アドバンテスト",
-      "sector": "未分類",
-      "themes": [],
+      "sector": "電気機器",
+      "themes": [
+        "半導体・AIインフラ"
+      ],
       "shares": 100,
       "price": 26625.0,
       "market_value": 2662500.0,
@@ -869,8 +1084,10 @@
     {
       "code": "8035",
       "name": "東京エレクトロン",
-      "sector": "未分類",
-      "themes": [],
+      "sector": "電気機器",
+      "themes": [
+        "半導体・AIインフラ"
+      ],
       "shares": 100,
       "price": 8022.0,
       "market_value": 802200.0,
@@ -899,8 +1116,10 @@
         {
           "code": "1605",
           "name": "INPEX",
-          "sector": "未分類",
-          "themes": [],
+          "sector": "鉱業",
+          "themes": [
+            "素材・化学・資源"
+          ],
           "prev_shares": 24400,
           "curr_shares": 24400,
           "share_diff": 0,
@@ -913,8 +1132,10 @@
         {
           "code": "1812",
           "name": "鹿島建設",
-          "sector": "未分類",
-          "themes": [],
+          "sector": "建設業",
+          "themes": [
+            "建設・インフラ・不動産"
+          ],
           "prev_shares": 23800,
           "curr_shares": 23800,
           "share_diff": 0,
@@ -927,8 +1148,10 @@
         {
           "code": "1925",
           "name": "大和ハウス工業",
-          "sector": "未分類",
-          "themes": [],
+          "sector": "建設業",
+          "themes": [
+            "建設・インフラ・不動産"
+          ],
           "prev_shares": 9200,
           "curr_shares": 9200,
           "share_diff": 0,
@@ -941,8 +1164,11 @@
         {
           "code": "1944",
           "name": "きんでん",
-          "sector": "未分類",
-          "themes": [],
+          "sector": "建設業",
+          "themes": [
+            "電力・蓄電池・データセンター",
+            "建設・インフラ・不動産"
+          ],
           "prev_shares": 7500,
           "curr_shares": 7500,
           "share_diff": 0,
@@ -955,8 +1181,10 @@
         {
           "code": "2726",
           "name": "パルグループHD",
-          "sector": "未分類",
-          "themes": [],
+          "sector": "小売業",
+          "themes": [
+            "内需・小売・外食"
+          ],
           "prev_shares": 48800,
           "curr_shares": 48800,
           "share_diff": 0,
@@ -969,8 +1197,10 @@
         {
           "code": "285A",
           "name": "キオクシアHD",
-          "sector": "未分類",
-          "themes": [],
+          "sector": "電気機器",
+          "themes": [
+            "半導体・AIインフラ"
+          ],
           "prev_shares": 24800,
           "curr_shares": 24800,
           "share_diff": 0,
@@ -983,8 +1213,11 @@
         {
           "code": "2875",
           "name": "東洋水産",
-          "sector": "未分類",
-          "themes": [],
+          "sector": "食料品",
+          "themes": [
+            "内需・小売・外食",
+            "グローバルブランド・消費"
+          ],
           "prev_shares": 300,
           "curr_shares": 300,
           "share_diff": 0,
@@ -997,8 +1230,10 @@
         {
           "code": "3038",
           "name": "神戸物産",
-          "sector": "未分類",
-          "themes": [],
+          "sector": "卸売業",
+          "themes": [
+            "内需・小売・外食"
+          ],
           "prev_shares": 17100,
           "curr_shares": 17100,
           "share_diff": 0,
@@ -1011,8 +1246,11 @@
         {
           "code": "3064",
           "name": "MonotaRO",
-          "sector": "未分類",
-          "themes": [],
+          "sector": "小売業",
+          "themes": [
+            "IT・DX・通信",
+            "内需・小売・外食"
+          ],
           "prev_shares": 105800,
           "curr_shares": 105800,
           "share_diff": 0,
@@ -1025,8 +1263,11 @@
         {
           "code": "3563",
           "name": "FOOD & LIFE COMPANIES",
-          "sector": "未分類",
-          "themes": [],
+          "sector": "小売業",
+          "themes": [
+            "内需・小売・外食",
+            "グローバルブランド・消費"
+          ],
           "prev_shares": 7800,
           "curr_shares": 7800,
           "share_diff": 0,
@@ -1039,8 +1280,11 @@
         {
           "code": "3774",
           "name": "インターネットイニシアティブ",
-          "sector": "未分類",
-          "themes": [],
+          "sector": "情報・通信業",
+          "themes": [
+            "IT・DX・通信",
+            "電力・蓄電池・データセンター"
+          ],
           "prev_shares": 8300,
           "curr_shares": 8300,
           "share_diff": 0,
@@ -1053,8 +1297,11 @@
         {
           "code": "3891",
           "name": "ニッポン高度紙工業",
-          "sector": "未分類",
-          "themes": [],
+          "sector": "パルプ・紙",
+          "themes": [
+            "電力・蓄電池・データセンター",
+            "素材・化学・資源"
+          ],
           "prev_shares": 8600,
           "curr_shares": 8600,
           "share_diff": 0,
@@ -1067,8 +1314,11 @@
         {
           "code": "4022",
           "name": "ラサ工業",
-          "sector": "未分類",
-          "themes": [],
+          "sector": "化学",
+          "themes": [
+            "半導体・AIインフラ",
+            "素材・化学・資源"
+          ],
           "prev_shares": 8700,
           "curr_shares": 8700,
           "share_diff": 0,
@@ -1081,8 +1331,11 @@
         {
           "code": "4063",
           "name": "信越化学工業",
-          "sector": "未分類",
-          "themes": [],
+          "sector": "化学",
+          "themes": [
+            "半導体・AIインフラ",
+            "素材・化学・資源"
+          ],
           "prev_shares": 3300,
           "curr_shares": 3300,
           "share_diff": 0,
@@ -1095,8 +1348,11 @@
         {
           "code": "4403",
           "name": "日油",
-          "sector": "未分類",
-          "themes": [],
+          "sector": "化学",
+          "themes": [
+            "素材・化学・資源",
+            "防衛・重工・FA"
+          ],
           "prev_shares": 25700,
           "curr_shares": 25700,
           "share_diff": 0,
@@ -1109,8 +1365,10 @@
         {
           "code": "4507",
           "name": "塩野義製薬",
-          "sector": "未分類",
-          "themes": [],
+          "sector": "医薬品",
+          "themes": [
+            "医療・ヘルスケア"
+          ],
           "prev_shares": 20500,
           "curr_shares": 20500,
           "share_diff": 0,
@@ -1123,8 +1381,10 @@
         {
           "code": "4519",
           "name": "中外製薬",
-          "sector": "未分類",
-          "themes": [],
+          "sector": "医薬品",
+          "themes": [
+            "医療・ヘルスケア"
+          ],
           "prev_shares": 14600,
           "curr_shares": 14600,
           "share_diff": 0,
@@ -1137,8 +1397,10 @@
         {
           "code": "4543",
           "name": "テルモ",
-          "sector": "未分類",
-          "themes": [],
+          "sector": "精密機器",
+          "themes": [
+            "医療・ヘルスケア"
+          ],
           "prev_shares": 37800,
           "curr_shares": 37800,
           "share_diff": 0,
@@ -1151,8 +1413,10 @@
         {
           "code": "4568",
           "name": "第一三共",
-          "sector": "未分類",
-          "themes": [],
+          "sector": "医薬品",
+          "themes": [
+            "医療・ヘルスケア"
+          ],
           "prev_shares": 40800,
           "curr_shares": 40800,
           "share_diff": 0,
@@ -1165,8 +1429,11 @@
         {
           "code": "4661",
           "name": "オリエンタルランド",
-          "sector": "未分類",
-          "themes": [],
+          "sector": "サービス業",
+          "themes": [
+            "内需・小売・外食",
+            "グローバルブランド・消費"
+          ],
           "prev_shares": 5400,
           "curr_shares": 5400,
           "share_diff": 0,
@@ -1179,8 +1446,11 @@
         {
           "code": "4666",
           "name": "パーク２４",
-          "sector": "未分類",
-          "themes": [],
+          "sector": "不動産業",
+          "themes": [
+            "内需・小売・外食",
+            "自動車・モビリティ"
+          ],
           "prev_shares": 6800,
           "curr_shares": 6800,
           "share_diff": 0,
@@ -1193,8 +1463,10 @@
         {
           "code": "4684",
           "name": "オービック",
-          "sector": "未分類",
-          "themes": [],
+          "sector": "情報・通信業",
+          "themes": [
+            "IT・DX・通信"
+          ],
           "prev_shares": 6400,
           "curr_shares": 6400,
           "share_diff": 0,
@@ -1207,8 +1479,10 @@
         {
           "code": "4686",
           "name": "ジャストシステム",
-          "sector": "未分類",
-          "themes": [],
+          "sector": "情報・通信業",
+          "themes": [
+            "IT・DX・通信"
+          ],
           "prev_shares": 1600,
           "curr_shares": 1600,
           "share_diff": 0,
@@ -1221,8 +1495,11 @@
         {
           "code": "4919",
           "name": "ミルボン",
-          "sector": "未分類",
-          "themes": [],
+          "sector": "化学",
+          "themes": [
+            "グローバルブランド・消費",
+            "内需・小売・外食"
+          ],
           "prev_shares": 14200,
           "curr_shares": 14200,
           "share_diff": 0,
@@ -1235,8 +1512,10 @@
         {
           "code": "5076",
           "name": "インフロニアHD",
-          "sector": "未分類",
-          "themes": [],
+          "sector": "建設業",
+          "themes": [
+            "建設・インフラ・不動産"
+          ],
           "prev_shares": 8300,
           "curr_shares": 8300,
           "share_diff": 0,
@@ -1249,8 +1528,11 @@
         {
           "code": "5101",
           "name": "横浜ゴム",
-          "sector": "未分類",
-          "themes": [],
+          "sector": "ゴム製品",
+          "themes": [
+            "自動車・モビリティ",
+            "グローバルブランド・消費"
+          ],
           "prev_shares": 9100,
           "curr_shares": 9100,
           "share_diff": 0,
@@ -1263,8 +1545,11 @@
         {
           "code": "5334",
           "name": "日本特殊陶業",
-          "sector": "未分類",
-          "themes": [],
+          "sector": "ガラス・土石製品",
+          "themes": [
+            "自動車・モビリティ",
+            "半導体・AIインフラ"
+          ],
           "prev_shares": 2000,
           "curr_shares": 2000,
           "share_diff": 0,
@@ -1277,8 +1562,11 @@
         {
           "code": "5423",
           "name": "東京製鐵",
-          "sector": "未分類",
-          "themes": [],
+          "sector": "鉄鋼",
+          "themes": [
+            "素材・化学・資源",
+            "建設・インフラ・不動産"
+          ],
           "prev_shares": 43800,
           "curr_shares": 43800,
           "share_diff": 0,
@@ -1291,8 +1579,11 @@
         {
           "code": "5631",
           "name": "日本製鋼所",
-          "sector": "未分類",
-          "themes": [],
+          "sector": "機械",
+          "themes": [
+            "防衛・重工・FA",
+            "電力・蓄電池・データセンター"
+          ],
           "prev_shares": 10300,
           "curr_shares": 10300,
           "share_diff": 0,
@@ -1305,8 +1596,11 @@
         {
           "code": "5991",
           "name": "日本発条",
-          "sector": "未分類",
-          "themes": [],
+          "sector": "金属製品",
+          "themes": [
+            "自動車・モビリティ",
+            "半導体・AIインフラ"
+          ],
           "prev_shares": 4100,
           "curr_shares": 4100,
           "share_diff": 0,
@@ -1319,8 +1613,11 @@
         {
           "code": "6005",
           "name": "三浦工業",
-          "sector": "未分類",
-          "themes": [],
+          "sector": "機械",
+          "themes": [
+            "防衛・重工・FA",
+            "電力・蓄電池・データセンター"
+          ],
           "prev_shares": 25300,
           "curr_shares": 25300,
           "share_diff": 0,
@@ -1333,8 +1630,10 @@
         {
           "code": "6055",
           "name": "ジャパンマテリアル",
-          "sector": "未分類",
-          "themes": [],
+          "sector": "サービス業",
+          "themes": [
+            "半導体・AIインフラ"
+          ],
           "prev_shares": 7200,
           "curr_shares": 7200,
           "share_diff": 0,
@@ -1347,8 +1646,10 @@
         {
           "code": "6088",
           "name": "シグマクシスHD",
-          "sector": "未分類",
-          "themes": [],
+          "sector": "サービス業",
+          "themes": [
+            "IT・DX・通信"
+          ],
           "prev_shares": 24000,
           "curr_shares": 24000,
           "share_diff": 0,
@@ -1361,8 +1662,11 @@
         {
           "code": "6098",
           "name": "リクルートHD",
-          "sector": "未分類",
-          "themes": [],
+          "sector": "サービス業",
+          "themes": [
+            "IT・DX・通信",
+            "グローバルブランド・消費"
+          ],
           "prev_shares": 2600,
           "curr_shares": 2600,
           "share_diff": 0,
@@ -1375,8 +1679,11 @@
         {
           "code": "6134",
           "name": "FUJI",
-          "sector": "未分類",
-          "themes": [],
+          "sector": "機械",
+          "themes": [
+            "半導体・AIインフラ",
+            "防衛・重工・FA"
+          ],
           "prev_shares": 2500,
           "curr_shares": 2500,
           "share_diff": 0,
@@ -1389,8 +1696,11 @@
         {
           "code": "6301",
           "name": "コマツ",
-          "sector": "未分類",
-          "themes": [],
+          "sector": "機械",
+          "themes": [
+            "防衛・重工・FA",
+            "グローバルブランド・消費"
+          ],
           "prev_shares": 1800,
           "curr_shares": 1800,
           "share_diff": 0,
@@ -1403,8 +1713,11 @@
         {
           "code": "6361",
           "name": "荏原製作所",
-          "sector": "未分類",
-          "themes": [],
+          "sector": "機械",
+          "themes": [
+            "半導体・AIインフラ",
+            "建設・インフラ・不動産"
+          ],
           "prev_shares": 1200,
           "curr_shares": 1200,
           "share_diff": 0,
@@ -1417,8 +1730,11 @@
         {
           "code": "6367",
           "name": "ダイキン工業",
-          "sector": "未分類",
-          "themes": [],
+          "sector": "機械",
+          "themes": [
+            "電力・蓄電池・データセンター",
+            "グローバルブランド・消費"
+          ],
           "prev_shares": 1700,
           "curr_shares": 1700,
           "share_diff": 0,
@@ -1431,8 +1747,11 @@
         {
           "code": "6480",
           "name": "日本トムソン",
-          "sector": "未分類",
-          "themes": [],
+          "sector": "機械",
+          "themes": [
+            "半導体・AIインフラ",
+            "防衛・重工・FA"
+          ],
           "prev_shares": 12200,
           "curr_shares": 12200,
           "share_diff": 0,
@@ -1445,8 +1764,11 @@
         {
           "code": "6501",
           "name": "日立製作所",
-          "sector": "未分類",
-          "themes": [],
+          "sector": "電気機器",
+          "themes": [
+            "電力・蓄電池・データセンター",
+            "IT・DX・通信"
+          ],
           "prev_shares": 14800,
           "curr_shares": 14800,
           "share_diff": 0,
@@ -1459,8 +1781,11 @@
         {
           "code": "6504",
           "name": "富士電機",
-          "sector": "未分類",
-          "themes": [],
+          "sector": "電気機器",
+          "themes": [
+            "電力・蓄電池・データセンター",
+            "半導体・AIインフラ"
+          ],
           "prev_shares": 900,
           "curr_shares": 900,
           "share_diff": 0,
@@ -1473,8 +1798,11 @@
         {
           "code": "6702",
           "name": "富士通",
-          "sector": "未分類",
-          "themes": [],
+          "sector": "電気機器",
+          "themes": [
+            "IT・DX・通信",
+            "半導体・AIインフラ"
+          ],
           "prev_shares": 28900,
           "curr_shares": 28900,
           "share_diff": 0,
@@ -1487,8 +1815,11 @@
         {
           "code": "6758",
           "name": "ソニーグループ",
-          "sector": "未分類",
-          "themes": [],
+          "sector": "電気機器",
+          "themes": [
+            "グローバルブランド・消費",
+            "半導体・AIインフラ"
+          ],
           "prev_shares": 33300,
           "curr_shares": 33300,
           "share_diff": 0,
@@ -1501,8 +1832,11 @@
         {
           "code": "6762",
           "name": "TDK",
-          "sector": "未分類",
-          "themes": [],
+          "sector": "電気機器",
+          "themes": [
+            "半導体・AIインフラ",
+            "電力・蓄電池・データセンター"
+          ],
           "prev_shares": 1800,
           "curr_shares": 1800,
           "share_diff": 0,
@@ -1515,8 +1849,11 @@
         {
           "code": "6845",
           "name": "アズビル",
-          "sector": "未分類",
-          "themes": [],
+          "sector": "電気機器",
+          "themes": [
+            "防衛・重工・FA",
+            "電力・蓄電池・データセンター"
+          ],
           "prev_shares": 10000,
           "curr_shares": 10000,
           "share_diff": 0,
@@ -1529,8 +1866,10 @@
         {
           "code": "6857",
           "name": "アドバンテスト",
-          "sector": "未分類",
-          "themes": [],
+          "sector": "電気機器",
+          "themes": [
+            "半導体・AIインフラ"
+          ],
           "prev_shares": 100,
           "curr_shares": 100,
           "share_diff": 0,
@@ -1543,8 +1882,11 @@
         {
           "code": "6861",
           "name": "キーエンス",
-          "sector": "未分類",
-          "themes": [],
+          "sector": "電気機器",
+          "themes": [
+            "防衛・重工・FA",
+            "半導体・AIインフラ"
+          ],
           "prev_shares": 8100,
           "curr_shares": 8100,
           "share_diff": 0,
@@ -1557,8 +1899,10 @@
         {
           "code": "6954",
           "name": "ファナック",
-          "sector": "未分類",
-          "themes": [],
+          "sector": "電気機器",
+          "themes": [
+            "防衛・重工・FA"
+          ],
           "prev_shares": 12600,
           "curr_shares": 12600,
           "share_diff": 0,
@@ -1571,8 +1915,10 @@
         {
           "code": "6961",
           "name": "エンプラス",
-          "sector": "未分類",
-          "themes": [],
+          "sector": "電気機器",
+          "themes": [
+            "半導体・AIインフラ"
+          ],
           "prev_shares": 5900,
           "curr_shares": 5900,
           "share_diff": 0,
@@ -1585,8 +1931,11 @@
         {
           "code": "6981",
           "name": "村田製作所",
-          "sector": "未分類",
-          "themes": [],
+          "sector": "電気機器",
+          "themes": [
+            "半導体・AIインフラ",
+            "自動車・モビリティ"
+          ],
           "prev_shares": 1800,
           "curr_shares": 1800,
           "share_diff": 0,
@@ -1599,8 +1948,10 @@
         {
           "code": "7202",
           "name": "いすゞ自動車",
-          "sector": "未分類",
-          "themes": [],
+          "sector": "輸送用機器",
+          "themes": [
+            "自動車・モビリティ"
+          ],
           "prev_shares": 57000,
           "curr_shares": 57000,
           "share_diff": 0,
@@ -1613,8 +1964,11 @@
         {
           "code": "7203",
           "name": "トヨタ自動車",
-          "sector": "未分類",
-          "themes": [],
+          "sector": "輸送用機器",
+          "themes": [
+            "自動車・モビリティ",
+            "グローバルブランド・消費"
+          ],
           "prev_shares": 52300,
           "curr_shares": 52300,
           "share_diff": 0,
@@ -1627,8 +1981,11 @@
         {
           "code": "7532",
           "name": "パン・パシフィックHD",
-          "sector": "未分類",
-          "themes": [],
+          "sector": "小売業",
+          "themes": [
+            "内需・小売・外食",
+            "グローバルブランド・消費"
+          ],
           "prev_shares": 5600,
           "curr_shares": 5600,
           "share_diff": 0,
@@ -1641,8 +1998,11 @@
         {
           "code": "7550",
           "name": "ゼンショーHD",
-          "sector": "未分類",
-          "themes": [],
+          "sector": "小売業",
+          "themes": [
+            "内需・小売・外食",
+            "グローバルブランド・消費"
+          ],
           "prev_shares": 5100,
           "curr_shares": 5100,
           "share_diff": 0,
@@ -1655,8 +2015,10 @@
         {
           "code": "7730",
           "name": "マニー",
-          "sector": "未分類",
-          "themes": [],
+          "sector": "精密機器",
+          "themes": [
+            "医療・ヘルスケア"
+          ],
           "prev_shares": 33900,
           "curr_shares": 33900,
           "share_diff": 0,
@@ -1669,8 +2031,11 @@
         {
           "code": "7741",
           "name": "HOYA",
-          "sector": "未分類",
-          "themes": [],
+          "sector": "精密機器",
+          "themes": [
+            "半導体・AIインフラ",
+            "医療・ヘルスケア"
+          ],
           "prev_shares": 3600,
           "curr_shares": 3600,
           "share_diff": 0,
@@ -1683,8 +2048,10 @@
         {
           "code": "7936",
           "name": "アシックス",
-          "sector": "未分類",
-          "themes": [],
+          "sector": "その他製品",
+          "themes": [
+            "グローバルブランド・消費"
+          ],
           "prev_shares": 33100,
           "curr_shares": 33100,
           "share_diff": 0,
@@ -1697,8 +2064,11 @@
         {
           "code": "8001",
           "name": "伊藤忠商事",
-          "sector": "未分類",
-          "themes": [],
+          "sector": "卸売業",
+          "themes": [
+            "金融・商社",
+            "内需・小売・外食"
+          ],
           "prev_shares": 3300,
           "curr_shares": 3300,
           "share_diff": 0,
@@ -1711,8 +2081,11 @@
         {
           "code": "8015",
           "name": "豊田通商",
-          "sector": "未分類",
-          "themes": [],
+          "sector": "卸売業",
+          "themes": [
+            "金融・商社",
+            "自動車・モビリティ"
+          ],
           "prev_shares": 1300,
           "curr_shares": 1300,
           "share_diff": 0,
@@ -1725,8 +2098,10 @@
         {
           "code": "8035",
           "name": "東京エレクトロン",
-          "sector": "未分類",
-          "themes": [],
+          "sector": "電気機器",
+          "themes": [
+            "半導体・AIインフラ"
+          ],
           "prev_shares": 100,
           "curr_shares": 100,
           "share_diff": 0,
@@ -1739,8 +2114,10 @@
         {
           "code": "8053",
           "name": "住友商事",
-          "sector": "未分類",
-          "themes": [],
+          "sector": "卸売業",
+          "themes": [
+            "金融・商社"
+          ],
           "prev_shares": 25300,
           "curr_shares": 25300,
           "share_diff": 0,
@@ -1753,8 +2130,11 @@
         {
           "code": "8111",
           "name": "ゴールドウイン",
-          "sector": "未分類",
-          "themes": [],
+          "sector": "繊維製品",
+          "themes": [
+            "グローバルブランド・消費",
+            "内需・小売・外食"
+          ],
           "prev_shares": 8800,
           "curr_shares": 8800,
           "share_diff": 0,
@@ -1767,8 +2147,10 @@
         {
           "code": "8306",
           "name": "三菱UFJ FG",
-          "sector": "未分類",
-          "themes": [],
+          "sector": "銀行業",
+          "themes": [
+            "金融・商社"
+          ],
           "prev_shares": 5000,
           "curr_shares": 5000,
           "share_diff": 0,
@@ -1781,8 +2163,10 @@
         {
           "code": "8750",
           "name": "第一生命HD",
-          "sector": "未分類",
-          "themes": [],
+          "sector": "保険業",
+          "themes": [
+            "金融・商社"
+          ],
           "prev_shares": 9000,
           "curr_shares": 9000,
           "share_diff": 0,
@@ -1795,8 +2179,10 @@
         {
           "code": "8766",
           "name": "東京海上HD",
-          "sector": "未分類",
-          "themes": [],
+          "sector": "保険業",
+          "themes": [
+            "金融・商社"
+          ],
           "prev_shares": 42400,
           "curr_shares": 42400,
           "share_diff": 0,
@@ -1809,8 +2195,10 @@
         {
           "code": "8830",
           "name": "住友不動産",
-          "sector": "未分類",
-          "themes": [],
+          "sector": "不動産業",
+          "themes": [
+            "建設・インフラ・不動産"
+          ],
           "prev_shares": 26500,
           "curr_shares": 26500,
           "share_diff": 0,
@@ -1823,8 +2211,11 @@
         {
           "code": "9830",
           "name": "トラスコ中山",
-          "sector": "未分類",
-          "themes": [],
+          "sector": "卸売業",
+          "themes": [
+            "防衛・重工・FA",
+            "内需・小売・外食"
+          ],
           "prev_shares": 23300,
           "curr_shares": 23300,
           "share_diff": 0,
@@ -1837,8 +2228,11 @@
         {
           "code": "9983",
           "name": "ファーストリテイリング",
-          "sector": "未分類",
-          "themes": [],
+          "sector": "小売業",
+          "themes": [
+            "グローバルブランド・消費",
+            "内需・小売・外食"
+          ],
           "prev_shares": 100,
           "curr_shares": 100,
           "share_diff": 0,
@@ -1851,8 +2245,11 @@
         {
           "code": "9984",
           "name": "ソフトバンクグループ",
-          "sector": "未分類",
-          "themes": [],
+          "sector": "情報・通信業",
+          "themes": [
+            "半導体・AIインフラ",
+            "IT・DX・通信"
+          ],
           "prev_shares": 600,
           "curr_shares": 600,
           "share_diff": 0,
@@ -1889,8 +2286,10 @@
         {
           "code": "1605",
           "name": "INPEX",
-          "sector": "未分類",
-          "themes": [],
+          "sector": "鉱業",
+          "themes": [
+            "素材・化学・資源"
+          ],
           "prev_shares": 24400,
           "curr_shares": 24400,
           "share_diff": 0,
@@ -1903,8 +2302,10 @@
         {
           "code": "1812",
           "name": "鹿島建設",
-          "sector": "未分類",
-          "themes": [],
+          "sector": "建設業",
+          "themes": [
+            "建設・インフラ・不動産"
+          ],
           "prev_shares": 23800,
           "curr_shares": 23800,
           "share_diff": 0,
@@ -1917,8 +2318,10 @@
         {
           "code": "1925",
           "name": "大和ハウス工業",
-          "sector": "未分類",
-          "themes": [],
+          "sector": "建設業",
+          "themes": [
+            "建設・インフラ・不動産"
+          ],
           "prev_shares": 9200,
           "curr_shares": 9200,
           "share_diff": 0,
@@ -1931,8 +2334,11 @@
         {
           "code": "1944",
           "name": "きんでん",
-          "sector": "未分類",
-          "themes": [],
+          "sector": "建設業",
+          "themes": [
+            "電力・蓄電池・データセンター",
+            "建設・インフラ・不動産"
+          ],
           "prev_shares": 7500,
           "curr_shares": 7500,
           "share_diff": 0,
@@ -1945,8 +2351,10 @@
         {
           "code": "2726",
           "name": "パルグループHD",
-          "sector": "未分類",
-          "themes": [],
+          "sector": "小売業",
+          "themes": [
+            "内需・小売・外食"
+          ],
           "prev_shares": 48800,
           "curr_shares": 48800,
           "share_diff": 0,
@@ -1959,8 +2367,10 @@
         {
           "code": "285A",
           "name": "キオクシアHD",
-          "sector": "未分類",
-          "themes": [],
+          "sector": "電気機器",
+          "themes": [
+            "半導体・AIインフラ"
+          ],
           "prev_shares": 24800,
           "curr_shares": 24800,
           "share_diff": 0,
@@ -1973,8 +2383,11 @@
         {
           "code": "2875",
           "name": "東洋水産",
-          "sector": "未分類",
-          "themes": [],
+          "sector": "食料品",
+          "themes": [
+            "内需・小売・外食",
+            "グローバルブランド・消費"
+          ],
           "prev_shares": 300,
           "curr_shares": 300,
           "share_diff": 0,
@@ -1987,8 +2400,10 @@
         {
           "code": "3038",
           "name": "神戸物産",
-          "sector": "未分類",
-          "themes": [],
+          "sector": "卸売業",
+          "themes": [
+            "内需・小売・外食"
+          ],
           "prev_shares": 17100,
           "curr_shares": 17100,
           "share_diff": 0,
@@ -2001,8 +2416,11 @@
         {
           "code": "3064",
           "name": "MonotaRO",
-          "sector": "未分類",
-          "themes": [],
+          "sector": "小売業",
+          "themes": [
+            "IT・DX・通信",
+            "内需・小売・外食"
+          ],
           "prev_shares": 105800,
           "curr_shares": 105800,
           "share_diff": 0,
@@ -2015,8 +2433,11 @@
         {
           "code": "3563",
           "name": "FOOD & LIFE COMPANIES",
-          "sector": "未分類",
-          "themes": [],
+          "sector": "小売業",
+          "themes": [
+            "内需・小売・外食",
+            "グローバルブランド・消費"
+          ],
           "prev_shares": 7800,
           "curr_shares": 7800,
           "share_diff": 0,
@@ -2029,8 +2450,11 @@
         {
           "code": "3774",
           "name": "インターネットイニシアティブ",
-          "sector": "未分類",
-          "themes": [],
+          "sector": "情報・通信業",
+          "themes": [
+            "IT・DX・通信",
+            "電力・蓄電池・データセンター"
+          ],
           "prev_shares": 8300,
           "curr_shares": 8300,
           "share_diff": 0,
@@ -2043,8 +2467,11 @@
         {
           "code": "3891",
           "name": "ニッポン高度紙工業",
-          "sector": "未分類",
-          "themes": [],
+          "sector": "パルプ・紙",
+          "themes": [
+            "電力・蓄電池・データセンター",
+            "素材・化学・資源"
+          ],
           "prev_shares": 8600,
           "curr_shares": 8600,
           "share_diff": 0,
@@ -2057,8 +2484,11 @@
         {
           "code": "4022",
           "name": "ラサ工業",
-          "sector": "未分類",
-          "themes": [],
+          "sector": "化学",
+          "themes": [
+            "半導体・AIインフラ",
+            "素材・化学・資源"
+          ],
           "prev_shares": 8700,
           "curr_shares": 8700,
           "share_diff": 0,
@@ -2071,8 +2501,11 @@
         {
           "code": "4063",
           "name": "信越化学工業",
-          "sector": "未分類",
-          "themes": [],
+          "sector": "化学",
+          "themes": [
+            "半導体・AIインフラ",
+            "素材・化学・資源"
+          ],
           "prev_shares": 3300,
           "curr_shares": 3300,
           "share_diff": 0,
@@ -2085,8 +2518,11 @@
         {
           "code": "4403",
           "name": "日油",
-          "sector": "未分類",
-          "themes": [],
+          "sector": "化学",
+          "themes": [
+            "素材・化学・資源",
+            "防衛・重工・FA"
+          ],
           "prev_shares": 25700,
           "curr_shares": 25700,
           "share_diff": 0,
@@ -2099,8 +2535,10 @@
         {
           "code": "4507",
           "name": "塩野義製薬",
-          "sector": "未分類",
-          "themes": [],
+          "sector": "医薬品",
+          "themes": [
+            "医療・ヘルスケア"
+          ],
           "prev_shares": 20500,
           "curr_shares": 20500,
           "share_diff": 0,
@@ -2113,8 +2551,10 @@
         {
           "code": "4519",
           "name": "中外製薬",
-          "sector": "未分類",
-          "themes": [],
+          "sector": "医薬品",
+          "themes": [
+            "医療・ヘルスケア"
+          ],
           "prev_shares": 14600,
           "curr_shares": 14600,
           "share_diff": 0,
@@ -2127,8 +2567,10 @@
         {
           "code": "4543",
           "name": "テルモ",
-          "sector": "未分類",
-          "themes": [],
+          "sector": "精密機器",
+          "themes": [
+            "医療・ヘルスケア"
+          ],
           "prev_shares": 37800,
           "curr_shares": 37800,
           "share_diff": 0,
@@ -2141,8 +2583,10 @@
         {
           "code": "4568",
           "name": "第一三共",
-          "sector": "未分類",
-          "themes": [],
+          "sector": "医薬品",
+          "themes": [
+            "医療・ヘルスケア"
+          ],
           "prev_shares": 40800,
           "curr_shares": 40800,
           "share_diff": 0,
@@ -2155,8 +2599,11 @@
         {
           "code": "4661",
           "name": "オリエンタルランド",
-          "sector": "未分類",
-          "themes": [],
+          "sector": "サービス業",
+          "themes": [
+            "内需・小売・外食",
+            "グローバルブランド・消費"
+          ],
           "prev_shares": 5400,
           "curr_shares": 5400,
           "share_diff": 0,
@@ -2169,8 +2616,11 @@
         {
           "code": "4666",
           "name": "パーク２４",
-          "sector": "未分類",
-          "themes": [],
+          "sector": "不動産業",
+          "themes": [
+            "内需・小売・外食",
+            "自動車・モビリティ"
+          ],
           "prev_shares": 6800,
           "curr_shares": 6800,
           "share_diff": 0,
@@ -2183,8 +2633,10 @@
         {
           "code": "4684",
           "name": "オービック",
-          "sector": "未分類",
-          "themes": [],
+          "sector": "情報・通信業",
+          "themes": [
+            "IT・DX・通信"
+          ],
           "prev_shares": 6400,
           "curr_shares": 6400,
           "share_diff": 0,
@@ -2197,8 +2649,10 @@
         {
           "code": "4686",
           "name": "ジャストシステム",
-          "sector": "未分類",
-          "themes": [],
+          "sector": "情報・通信業",
+          "themes": [
+            "IT・DX・通信"
+          ],
           "prev_shares": 1600,
           "curr_shares": 1600,
           "share_diff": 0,
@@ -2211,8 +2665,11 @@
         {
           "code": "4919",
           "name": "ミルボン",
-          "sector": "未分類",
-          "themes": [],
+          "sector": "化学",
+          "themes": [
+            "グローバルブランド・消費",
+            "内需・小売・外食"
+          ],
           "prev_shares": 14200,
           "curr_shares": 14200,
           "share_diff": 0,
@@ -2225,8 +2682,10 @@
         {
           "code": "5076",
           "name": "インフロニアHD",
-          "sector": "未分類",
-          "themes": [],
+          "sector": "建設業",
+          "themes": [
+            "建設・インフラ・不動産"
+          ],
           "prev_shares": 8300,
           "curr_shares": 8300,
           "share_diff": 0,
@@ -2239,8 +2698,11 @@
         {
           "code": "5101",
           "name": "横浜ゴム",
-          "sector": "未分類",
-          "themes": [],
+          "sector": "ゴム製品",
+          "themes": [
+            "自動車・モビリティ",
+            "グローバルブランド・消費"
+          ],
           "prev_shares": 9100,
           "curr_shares": 9100,
           "share_diff": 0,
@@ -2253,8 +2715,11 @@
         {
           "code": "5334",
           "name": "日本特殊陶業",
-          "sector": "未分類",
-          "themes": [],
+          "sector": "ガラス・土石製品",
+          "themes": [
+            "自動車・モビリティ",
+            "半導体・AIインフラ"
+          ],
           "prev_shares": 2000,
           "curr_shares": 2000,
           "share_diff": 0,
@@ -2267,8 +2732,11 @@
         {
           "code": "5423",
           "name": "東京製鐵",
-          "sector": "未分類",
-          "themes": [],
+          "sector": "鉄鋼",
+          "themes": [
+            "素材・化学・資源",
+            "建設・インフラ・不動産"
+          ],
           "prev_shares": 43800,
           "curr_shares": 43800,
           "share_diff": 0,
@@ -2281,8 +2749,11 @@
         {
           "code": "5631",
           "name": "日本製鋼所",
-          "sector": "未分類",
-          "themes": [],
+          "sector": "機械",
+          "themes": [
+            "防衛・重工・FA",
+            "電力・蓄電池・データセンター"
+          ],
           "prev_shares": 10300,
           "curr_shares": 10300,
           "share_diff": 0,
@@ -2295,8 +2766,11 @@
         {
           "code": "5991",
           "name": "日本発条",
-          "sector": "未分類",
-          "themes": [],
+          "sector": "金属製品",
+          "themes": [
+            "自動車・モビリティ",
+            "半導体・AIインフラ"
+          ],
           "prev_shares": 4100,
           "curr_shares": 4100,
           "share_diff": 0,
@@ -2309,8 +2783,11 @@
         {
           "code": "6005",
           "name": "三浦工業",
-          "sector": "未分類",
-          "themes": [],
+          "sector": "機械",
+          "themes": [
+            "防衛・重工・FA",
+            "電力・蓄電池・データセンター"
+          ],
           "prev_shares": 25300,
           "curr_shares": 25300,
           "share_diff": 0,
@@ -2323,8 +2800,10 @@
         {
           "code": "6055",
           "name": "ジャパンマテリアル",
-          "sector": "未分類",
-          "themes": [],
+          "sector": "サービス業",
+          "themes": [
+            "半導体・AIインフラ"
+          ],
           "prev_shares": 7200,
           "curr_shares": 7200,
           "share_diff": 0,
@@ -2337,8 +2816,10 @@
         {
           "code": "6088",
           "name": "シグマクシスHD",
-          "sector": "未分類",
-          "themes": [],
+          "sector": "サービス業",
+          "themes": [
+            "IT・DX・通信"
+          ],
           "prev_shares": 24000,
           "curr_shares": 24000,
           "share_diff": 0,
@@ -2351,8 +2832,11 @@
         {
           "code": "6098",
           "name": "リクルートHD",
-          "sector": "未分類",
-          "themes": [],
+          "sector": "サービス業",
+          "themes": [
+            "IT・DX・通信",
+            "グローバルブランド・消費"
+          ],
           "prev_shares": 2600,
           "curr_shares": 2600,
           "share_diff": 0,
@@ -2365,8 +2849,11 @@
         {
           "code": "6134",
           "name": "FUJI",
-          "sector": "未分類",
-          "themes": [],
+          "sector": "機械",
+          "themes": [
+            "半導体・AIインフラ",
+            "防衛・重工・FA"
+          ],
           "prev_shares": 2500,
           "curr_shares": 2500,
           "share_diff": 0,
@@ -2379,8 +2866,11 @@
         {
           "code": "6301",
           "name": "コマツ",
-          "sector": "未分類",
-          "themes": [],
+          "sector": "機械",
+          "themes": [
+            "防衛・重工・FA",
+            "グローバルブランド・消費"
+          ],
           "prev_shares": 1800,
           "curr_shares": 1800,
           "share_diff": 0,
@@ -2393,8 +2883,11 @@
         {
           "code": "6361",
           "name": "荏原製作所",
-          "sector": "未分類",
-          "themes": [],
+          "sector": "機械",
+          "themes": [
+            "半導体・AIインフラ",
+            "建設・インフラ・不動産"
+          ],
           "prev_shares": 1200,
           "curr_shares": 1200,
           "share_diff": 0,
@@ -2407,8 +2900,11 @@
         {
           "code": "6367",
           "name": "ダイキン工業",
-          "sector": "未分類",
-          "themes": [],
+          "sector": "機械",
+          "themes": [
+            "電力・蓄電池・データセンター",
+            "グローバルブランド・消費"
+          ],
           "prev_shares": 1700,
           "curr_shares": 1700,
           "share_diff": 0,
@@ -2421,8 +2917,11 @@
         {
           "code": "6480",
           "name": "日本トムソン",
-          "sector": "未分類",
-          "themes": [],
+          "sector": "機械",
+          "themes": [
+            "半導体・AIインフラ",
+            "防衛・重工・FA"
+          ],
           "prev_shares": 12200,
           "curr_shares": 12200,
           "share_diff": 0,
@@ -2435,8 +2934,11 @@
         {
           "code": "6501",
           "name": "日立製作所",
-          "sector": "未分類",
-          "themes": [],
+          "sector": "電気機器",
+          "themes": [
+            "電力・蓄電池・データセンター",
+            "IT・DX・通信"
+          ],
           "prev_shares": 14800,
           "curr_shares": 14800,
           "share_diff": 0,
@@ -2449,8 +2951,11 @@
         {
           "code": "6504",
           "name": "富士電機",
-          "sector": "未分類",
-          "themes": [],
+          "sector": "電気機器",
+          "themes": [
+            "電力・蓄電池・データセンター",
+            "半導体・AIインフラ"
+          ],
           "prev_shares": 900,
           "curr_shares": 900,
           "share_diff": 0,
@@ -2463,8 +2968,11 @@
         {
           "code": "6702",
           "name": "富士通",
-          "sector": "未分類",
-          "themes": [],
+          "sector": "電気機器",
+          "themes": [
+            "IT・DX・通信",
+            "半導体・AIインフラ"
+          ],
           "prev_shares": 28900,
           "curr_shares": 28900,
           "share_diff": 0,
@@ -2477,8 +2985,11 @@
         {
           "code": "6758",
           "name": "ソニーグループ",
-          "sector": "未分類",
-          "themes": [],
+          "sector": "電気機器",
+          "themes": [
+            "グローバルブランド・消費",
+            "半導体・AIインフラ"
+          ],
           "prev_shares": 33300,
           "curr_shares": 33300,
           "share_diff": 0,
@@ -2491,8 +3002,11 @@
         {
           "code": "6762",
           "name": "TDK",
-          "sector": "未分類",
-          "themes": [],
+          "sector": "電気機器",
+          "themes": [
+            "半導体・AIインフラ",
+            "電力・蓄電池・データセンター"
+          ],
           "prev_shares": 1800,
           "curr_shares": 1800,
           "share_diff": 0,
@@ -2505,8 +3019,11 @@
         {
           "code": "6845",
           "name": "アズビル",
-          "sector": "未分類",
-          "themes": [],
+          "sector": "電気機器",
+          "themes": [
+            "防衛・重工・FA",
+            "電力・蓄電池・データセンター"
+          ],
           "prev_shares": 10000,
           "curr_shares": 10000,
           "share_diff": 0,
@@ -2519,8 +3036,10 @@
         {
           "code": "6857",
           "name": "アドバンテスト",
-          "sector": "未分類",
-          "themes": [],
+          "sector": "電気機器",
+          "themes": [
+            "半導体・AIインフラ"
+          ],
           "prev_shares": 100,
           "curr_shares": 100,
           "share_diff": 0,
@@ -2533,8 +3052,11 @@
         {
           "code": "6861",
           "name": "キーエンス",
-          "sector": "未分類",
-          "themes": [],
+          "sector": "電気機器",
+          "themes": [
+            "防衛・重工・FA",
+            "半導体・AIインフラ"
+          ],
           "prev_shares": 8100,
           "curr_shares": 8100,
           "share_diff": 0,
@@ -2547,8 +3069,10 @@
         {
           "code": "6954",
           "name": "ファナック",
-          "sector": "未分類",
-          "themes": [],
+          "sector": "電気機器",
+          "themes": [
+            "防衛・重工・FA"
+          ],
           "prev_shares": 12600,
           "curr_shares": 12600,
           "share_diff": 0,
@@ -2561,8 +3085,10 @@
         {
           "code": "6961",
           "name": "エンプラス",
-          "sector": "未分類",
-          "themes": [],
+          "sector": "電気機器",
+          "themes": [
+            "半導体・AIインフラ"
+          ],
           "prev_shares": 5900,
           "curr_shares": 5900,
           "share_diff": 0,
@@ -2575,8 +3101,11 @@
         {
           "code": "6981",
           "name": "村田製作所",
-          "sector": "未分類",
-          "themes": [],
+          "sector": "電気機器",
+          "themes": [
+            "半導体・AIインフラ",
+            "自動車・モビリティ"
+          ],
           "prev_shares": 1800,
           "curr_shares": 1800,
           "share_diff": 0,
@@ -2589,8 +3118,10 @@
         {
           "code": "7202",
           "name": "いすゞ自動車",
-          "sector": "未分類",
-          "themes": [],
+          "sector": "輸送用機器",
+          "themes": [
+            "自動車・モビリティ"
+          ],
           "prev_shares": 57000,
           "curr_shares": 57000,
           "share_diff": 0,
@@ -2603,8 +3134,11 @@
         {
           "code": "7203",
           "name": "トヨタ自動車",
-          "sector": "未分類",
-          "themes": [],
+          "sector": "輸送用機器",
+          "themes": [
+            "自動車・モビリティ",
+            "グローバルブランド・消費"
+          ],
           "prev_shares": 52300,
           "curr_shares": 52300,
           "share_diff": 0,
@@ -2617,8 +3151,11 @@
         {
           "code": "7532",
           "name": "パン・パシフィックHD",
-          "sector": "未分類",
-          "themes": [],
+          "sector": "小売業",
+          "themes": [
+            "内需・小売・外食",
+            "グローバルブランド・消費"
+          ],
           "prev_shares": 5600,
           "curr_shares": 5600,
           "share_diff": 0,
@@ -2631,8 +3168,11 @@
         {
           "code": "7550",
           "name": "ゼンショーHD",
-          "sector": "未分類",
-          "themes": [],
+          "sector": "小売業",
+          "themes": [
+            "内需・小売・外食",
+            "グローバルブランド・消費"
+          ],
           "prev_shares": 5100,
           "curr_shares": 5100,
           "share_diff": 0,
@@ -2645,8 +3185,10 @@
         {
           "code": "7730",
           "name": "マニー",
-          "sector": "未分類",
-          "themes": [],
+          "sector": "精密機器",
+          "themes": [
+            "医療・ヘルスケア"
+          ],
           "prev_shares": 33900,
           "curr_shares": 33900,
           "share_diff": 0,
@@ -2659,8 +3201,11 @@
         {
           "code": "7741",
           "name": "HOYA",
-          "sector": "未分類",
-          "themes": [],
+          "sector": "精密機器",
+          "themes": [
+            "半導体・AIインフラ",
+            "医療・ヘルスケア"
+          ],
           "prev_shares": 3600,
           "curr_shares": 3600,
           "share_diff": 0,
@@ -2673,8 +3218,10 @@
         {
           "code": "7936",
           "name": "アシックス",
-          "sector": "未分類",
-          "themes": [],
+          "sector": "その他製品",
+          "themes": [
+            "グローバルブランド・消費"
+          ],
           "prev_shares": 33100,
           "curr_shares": 33100,
           "share_diff": 0,
@@ -2687,8 +3234,11 @@
         {
           "code": "8001",
           "name": "伊藤忠商事",
-          "sector": "未分類",
-          "themes": [],
+          "sector": "卸売業",
+          "themes": [
+            "金融・商社",
+            "内需・小売・外食"
+          ],
           "prev_shares": 3300,
           "curr_shares": 3300,
           "share_diff": 0,
@@ -2701,8 +3251,11 @@
         {
           "code": "8015",
           "name": "豊田通商",
-          "sector": "未分類",
-          "themes": [],
+          "sector": "卸売業",
+          "themes": [
+            "金融・商社",
+            "自動車・モビリティ"
+          ],
           "prev_shares": 1300,
           "curr_shares": 1300,
           "share_diff": 0,
@@ -2715,8 +3268,10 @@
         {
           "code": "8035",
           "name": "東京エレクトロン",
-          "sector": "未分類",
-          "themes": [],
+          "sector": "電気機器",
+          "themes": [
+            "半導体・AIインフラ"
+          ],
           "prev_shares": 100,
           "curr_shares": 100,
           "share_diff": 0,
@@ -2729,8 +3284,10 @@
         {
           "code": "8053",
           "name": "住友商事",
-          "sector": "未分類",
-          "themes": [],
+          "sector": "卸売業",
+          "themes": [
+            "金融・商社"
+          ],
           "prev_shares": 25300,
           "curr_shares": 25300,
           "share_diff": 0,
@@ -2743,8 +3300,11 @@
         {
           "code": "8111",
           "name": "ゴールドウイン",
-          "sector": "未分類",
-          "themes": [],
+          "sector": "繊維製品",
+          "themes": [
+            "グローバルブランド・消費",
+            "内需・小売・外食"
+          ],
           "prev_shares": 8800,
           "curr_shares": 8800,
           "share_diff": 0,
@@ -2757,8 +3317,10 @@
         {
           "code": "8306",
           "name": "三菱UFJ FG",
-          "sector": "未分類",
-          "themes": [],
+          "sector": "銀行業",
+          "themes": [
+            "金融・商社"
+          ],
           "prev_shares": 5000,
           "curr_shares": 5000,
           "share_diff": 0,
@@ -2771,8 +3333,10 @@
         {
           "code": "8750",
           "name": "第一生命HD",
-          "sector": "未分類",
-          "themes": [],
+          "sector": "保険業",
+          "themes": [
+            "金融・商社"
+          ],
           "prev_shares": 9000,
           "curr_shares": 9000,
           "share_diff": 0,
@@ -2785,8 +3349,10 @@
         {
           "code": "8766",
           "name": "東京海上HD",
-          "sector": "未分類",
-          "themes": [],
+          "sector": "保険業",
+          "themes": [
+            "金融・商社"
+          ],
           "prev_shares": 42400,
           "curr_shares": 42400,
           "share_diff": 0,
@@ -2799,8 +3365,10 @@
         {
           "code": "8830",
           "name": "住友不動産",
-          "sector": "未分類",
-          "themes": [],
+          "sector": "不動産業",
+          "themes": [
+            "建設・インフラ・不動産"
+          ],
           "prev_shares": 26500,
           "curr_shares": 26500,
           "share_diff": 0,
@@ -2813,8 +3381,11 @@
         {
           "code": "9830",
           "name": "トラスコ中山",
-          "sector": "未分類",
-          "themes": [],
+          "sector": "卸売業",
+          "themes": [
+            "防衛・重工・FA",
+            "内需・小売・外食"
+          ],
           "prev_shares": 23300,
           "curr_shares": 23300,
           "share_diff": 0,
@@ -2827,8 +3398,11 @@
         {
           "code": "9983",
           "name": "ファーストリテイリング",
-          "sector": "未分類",
-          "themes": [],
+          "sector": "小売業",
+          "themes": [
+            "グローバルブランド・消費",
+            "内需・小売・外食"
+          ],
           "prev_shares": 100,
           "curr_shares": 100,
           "share_diff": 0,
@@ -2841,8 +3415,11 @@
         {
           "code": "9984",
           "name": "ソフトバンクグループ",
-          "sector": "未分類",
-          "themes": [],
+          "sector": "情報・通信業",
+          "themes": [
+            "半導体・AIインフラ",
+            "IT・DX・通信"
+          ],
           "prev_shares": 600,
           "curr_shares": 600,
           "share_diff": 0,
@@ -2879,8 +3456,10 @@
         {
           "code": "1605",
           "name": "INPEX",
-          "sector": "未分類",
-          "themes": [],
+          "sector": "鉱業",
+          "themes": [
+            "素材・化学・資源"
+          ],
           "prev_shares": 24400,
           "curr_shares": 24400,
           "share_diff": 0,
@@ -2893,8 +3472,10 @@
         {
           "code": "1812",
           "name": "鹿島建設",
-          "sector": "未分類",
-          "themes": [],
+          "sector": "建設業",
+          "themes": [
+            "建設・インフラ・不動産"
+          ],
           "prev_shares": 23800,
           "curr_shares": 23800,
           "share_diff": 0,
@@ -2907,8 +3488,10 @@
         {
           "code": "1925",
           "name": "大和ハウス工業",
-          "sector": "未分類",
-          "themes": [],
+          "sector": "建設業",
+          "themes": [
+            "建設・インフラ・不動産"
+          ],
           "prev_shares": 9200,
           "curr_shares": 9200,
           "share_diff": 0,
@@ -2921,8 +3504,11 @@
         {
           "code": "1944",
           "name": "きんでん",
-          "sector": "未分類",
-          "themes": [],
+          "sector": "建設業",
+          "themes": [
+            "電力・蓄電池・データセンター",
+            "建設・インフラ・不動産"
+          ],
           "prev_shares": 7500,
           "curr_shares": 7500,
           "share_diff": 0,
@@ -2935,8 +3521,10 @@
         {
           "code": "2726",
           "name": "パルグループHD",
-          "sector": "未分類",
-          "themes": [],
+          "sector": "小売業",
+          "themes": [
+            "内需・小売・外食"
+          ],
           "prev_shares": 48800,
           "curr_shares": 48800,
           "share_diff": 0,
@@ -2949,8 +3537,10 @@
         {
           "code": "285A",
           "name": "キオクシアHD",
-          "sector": "未分類",
-          "themes": [],
+          "sector": "電気機器",
+          "themes": [
+            "半導体・AIインフラ"
+          ],
           "prev_shares": 24800,
           "curr_shares": 24800,
           "share_diff": 0,
@@ -2963,8 +3553,11 @@
         {
           "code": "2875",
           "name": "東洋水産",
-          "sector": "未分類",
-          "themes": [],
+          "sector": "食料品",
+          "themes": [
+            "内需・小売・外食",
+            "グローバルブランド・消費"
+          ],
           "prev_shares": 300,
           "curr_shares": 300,
           "share_diff": 0,
@@ -2977,8 +3570,10 @@
         {
           "code": "3038",
           "name": "神戸物産",
-          "sector": "未分類",
-          "themes": [],
+          "sector": "卸売業",
+          "themes": [
+            "内需・小売・外食"
+          ],
           "prev_shares": 17100,
           "curr_shares": 17100,
           "share_diff": 0,
@@ -2991,8 +3586,11 @@
         {
           "code": "3064",
           "name": "MonotaRO",
-          "sector": "未分類",
-          "themes": [],
+          "sector": "小売業",
+          "themes": [
+            "IT・DX・通信",
+            "内需・小売・外食"
+          ],
           "prev_shares": 105800,
           "curr_shares": 105800,
           "share_diff": 0,
@@ -3005,8 +3603,11 @@
         {
           "code": "3563",
           "name": "FOOD & LIFE COMPANIES",
-          "sector": "未分類",
-          "themes": [],
+          "sector": "小売業",
+          "themes": [
+            "内需・小売・外食",
+            "グローバルブランド・消費"
+          ],
           "prev_shares": 7800,
           "curr_shares": 7800,
           "share_diff": 0,
@@ -3019,8 +3620,11 @@
         {
           "code": "3774",
           "name": "インターネットイニシアティブ",
-          "sector": "未分類",
-          "themes": [],
+          "sector": "情報・通信業",
+          "themes": [
+            "IT・DX・通信",
+            "電力・蓄電池・データセンター"
+          ],
           "prev_shares": 8300,
           "curr_shares": 8300,
           "share_diff": 0,
@@ -3033,8 +3637,11 @@
         {
           "code": "3891",
           "name": "ニッポン高度紙工業",
-          "sector": "未分類",
-          "themes": [],
+          "sector": "パルプ・紙",
+          "themes": [
+            "電力・蓄電池・データセンター",
+            "素材・化学・資源"
+          ],
           "prev_shares": 8600,
           "curr_shares": 8600,
           "share_diff": 0,
@@ -3047,8 +3654,11 @@
         {
           "code": "4022",
           "name": "ラサ工業",
-          "sector": "未分類",
-          "themes": [],
+          "sector": "化学",
+          "themes": [
+            "半導体・AIインフラ",
+            "素材・化学・資源"
+          ],
           "prev_shares": 8700,
           "curr_shares": 8700,
           "share_diff": 0,
@@ -3061,8 +3671,11 @@
         {
           "code": "4063",
           "name": "信越化学工業",
-          "sector": "未分類",
-          "themes": [],
+          "sector": "化学",
+          "themes": [
+            "半導体・AIインフラ",
+            "素材・化学・資源"
+          ],
           "prev_shares": 3300,
           "curr_shares": 3300,
           "share_diff": 0,
@@ -3075,8 +3688,11 @@
         {
           "code": "4403",
           "name": "日油",
-          "sector": "未分類",
-          "themes": [],
+          "sector": "化学",
+          "themes": [
+            "素材・化学・資源",
+            "防衛・重工・FA"
+          ],
           "prev_shares": 25700,
           "curr_shares": 25700,
           "share_diff": 0,
@@ -3089,8 +3705,10 @@
         {
           "code": "4507",
           "name": "塩野義製薬",
-          "sector": "未分類",
-          "themes": [],
+          "sector": "医薬品",
+          "themes": [
+            "医療・ヘルスケア"
+          ],
           "prev_shares": 20500,
           "curr_shares": 20500,
           "share_diff": 0,
@@ -3103,8 +3721,10 @@
         {
           "code": "4519",
           "name": "中外製薬",
-          "sector": "未分類",
-          "themes": [],
+          "sector": "医薬品",
+          "themes": [
+            "医療・ヘルスケア"
+          ],
           "prev_shares": 14600,
           "curr_shares": 14600,
           "share_diff": 0,
@@ -3117,8 +3737,10 @@
         {
           "code": "4543",
           "name": "テルモ",
-          "sector": "未分類",
-          "themes": [],
+          "sector": "精密機器",
+          "themes": [
+            "医療・ヘルスケア"
+          ],
           "prev_shares": 37800,
           "curr_shares": 37800,
           "share_diff": 0,
@@ -3131,8 +3753,10 @@
         {
           "code": "4568",
           "name": "第一三共",
-          "sector": "未分類",
-          "themes": [],
+          "sector": "医薬品",
+          "themes": [
+            "医療・ヘルスケア"
+          ],
           "prev_shares": 40800,
           "curr_shares": 40800,
           "share_diff": 0,
@@ -3145,8 +3769,11 @@
         {
           "code": "4661",
           "name": "オリエンタルランド",
-          "sector": "未分類",
-          "themes": [],
+          "sector": "サービス業",
+          "themes": [
+            "内需・小売・外食",
+            "グローバルブランド・消費"
+          ],
           "prev_shares": 5400,
           "curr_shares": 5400,
           "share_diff": 0,
@@ -3159,8 +3786,11 @@
         {
           "code": "4666",
           "name": "パーク２４",
-          "sector": "未分類",
-          "themes": [],
+          "sector": "不動産業",
+          "themes": [
+            "内需・小売・外食",
+            "自動車・モビリティ"
+          ],
           "prev_shares": 6800,
           "curr_shares": 6800,
           "share_diff": 0,
@@ -3173,8 +3803,10 @@
         {
           "code": "4684",
           "name": "オービック",
-          "sector": "未分類",
-          "themes": [],
+          "sector": "情報・通信業",
+          "themes": [
+            "IT・DX・通信"
+          ],
           "prev_shares": 6400,
           "curr_shares": 6400,
           "share_diff": 0,
@@ -3187,8 +3819,10 @@
         {
           "code": "4686",
           "name": "ジャストシステム",
-          "sector": "未分類",
-          "themes": [],
+          "sector": "情報・通信業",
+          "themes": [
+            "IT・DX・通信"
+          ],
           "prev_shares": 1600,
           "curr_shares": 1600,
           "share_diff": 0,
@@ -3201,8 +3835,11 @@
         {
           "code": "4919",
           "name": "ミルボン",
-          "sector": "未分類",
-          "themes": [],
+          "sector": "化学",
+          "themes": [
+            "グローバルブランド・消費",
+            "内需・小売・外食"
+          ],
           "prev_shares": 14200,
           "curr_shares": 14200,
           "share_diff": 0,
@@ -3215,8 +3852,10 @@
         {
           "code": "5076",
           "name": "インフロニアHD",
-          "sector": "未分類",
-          "themes": [],
+          "sector": "建設業",
+          "themes": [
+            "建設・インフラ・不動産"
+          ],
           "prev_shares": 8300,
           "curr_shares": 8300,
           "share_diff": 0,
@@ -3229,8 +3868,11 @@
         {
           "code": "5101",
           "name": "横浜ゴム",
-          "sector": "未分類",
-          "themes": [],
+          "sector": "ゴム製品",
+          "themes": [
+            "自動車・モビリティ",
+            "グローバルブランド・消費"
+          ],
           "prev_shares": 9100,
           "curr_shares": 9100,
           "share_diff": 0,
@@ -3243,8 +3885,11 @@
         {
           "code": "5334",
           "name": "日本特殊陶業",
-          "sector": "未分類",
-          "themes": [],
+          "sector": "ガラス・土石製品",
+          "themes": [
+            "自動車・モビリティ",
+            "半導体・AIインフラ"
+          ],
           "prev_shares": 2000,
           "curr_shares": 2000,
           "share_diff": 0,
@@ -3257,8 +3902,11 @@
         {
           "code": "5423",
           "name": "東京製鐵",
-          "sector": "未分類",
-          "themes": [],
+          "sector": "鉄鋼",
+          "themes": [
+            "素材・化学・資源",
+            "建設・インフラ・不動産"
+          ],
           "prev_shares": 43800,
           "curr_shares": 43800,
           "share_diff": 0,
@@ -3271,8 +3919,11 @@
         {
           "code": "5631",
           "name": "日本製鋼所",
-          "sector": "未分類",
-          "themes": [],
+          "sector": "機械",
+          "themes": [
+            "防衛・重工・FA",
+            "電力・蓄電池・データセンター"
+          ],
           "prev_shares": 10300,
           "curr_shares": 10300,
           "share_diff": 0,
@@ -3285,8 +3936,11 @@
         {
           "code": "5991",
           "name": "日本発条",
-          "sector": "未分類",
-          "themes": [],
+          "sector": "金属製品",
+          "themes": [
+            "自動車・モビリティ",
+            "半導体・AIインフラ"
+          ],
           "prev_shares": 4100,
           "curr_shares": 4100,
           "share_diff": 0,
@@ -3299,8 +3953,11 @@
         {
           "code": "6005",
           "name": "三浦工業",
-          "sector": "未分類",
-          "themes": [],
+          "sector": "機械",
+          "themes": [
+            "防衛・重工・FA",
+            "電力・蓄電池・データセンター"
+          ],
           "prev_shares": 25300,
           "curr_shares": 25300,
           "share_diff": 0,
@@ -3313,8 +3970,10 @@
         {
           "code": "6055",
           "name": "ジャパンマテリアル",
-          "sector": "未分類",
-          "themes": [],
+          "sector": "サービス業",
+          "themes": [
+            "半導体・AIインフラ"
+          ],
           "prev_shares": 7200,
           "curr_shares": 7200,
           "share_diff": 0,
@@ -3327,8 +3986,10 @@
         {
           "code": "6088",
           "name": "シグマクシスHD",
-          "sector": "未分類",
-          "themes": [],
+          "sector": "サービス業",
+          "themes": [
+            "IT・DX・通信"
+          ],
           "prev_shares": 24000,
           "curr_shares": 24000,
           "share_diff": 0,
@@ -3341,8 +4002,11 @@
         {
           "code": "6098",
           "name": "リクルートHD",
-          "sector": "未分類",
-          "themes": [],
+          "sector": "サービス業",
+          "themes": [
+            "IT・DX・通信",
+            "グローバルブランド・消費"
+          ],
           "prev_shares": 2600,
           "curr_shares": 2600,
           "share_diff": 0,
@@ -3355,8 +4019,11 @@
         {
           "code": "6134",
           "name": "FUJI",
-          "sector": "未分類",
-          "themes": [],
+          "sector": "機械",
+          "themes": [
+            "半導体・AIインフラ",
+            "防衛・重工・FA"
+          ],
           "prev_shares": 2500,
           "curr_shares": 2500,
           "share_diff": 0,
@@ -3369,8 +4036,11 @@
         {
           "code": "6301",
           "name": "コマツ",
-          "sector": "未分類",
-          "themes": [],
+          "sector": "機械",
+          "themes": [
+            "防衛・重工・FA",
+            "グローバルブランド・消費"
+          ],
           "prev_shares": 1800,
           "curr_shares": 1800,
           "share_diff": 0,
@@ -3383,8 +4053,11 @@
         {
           "code": "6361",
           "name": "荏原製作所",
-          "sector": "未分類",
-          "themes": [],
+          "sector": "機械",
+          "themes": [
+            "半導体・AIインフラ",
+            "建設・インフラ・不動産"
+          ],
           "prev_shares": 1200,
           "curr_shares": 1200,
           "share_diff": 0,
@@ -3397,8 +4070,11 @@
         {
           "code": "6367",
           "name": "ダイキン工業",
-          "sector": "未分類",
-          "themes": [],
+          "sector": "機械",
+          "themes": [
+            "電力・蓄電池・データセンター",
+            "グローバルブランド・消費"
+          ],
           "prev_shares": 1700,
           "curr_shares": 1700,
           "share_diff": 0,
@@ -3411,8 +4087,11 @@
         {
           "code": "6480",
           "name": "日本トムソン",
-          "sector": "未分類",
-          "themes": [],
+          "sector": "機械",
+          "themes": [
+            "半導体・AIインフラ",
+            "防衛・重工・FA"
+          ],
           "prev_shares": 12200,
           "curr_shares": 12200,
           "share_diff": 0,
@@ -3425,8 +4104,11 @@
         {
           "code": "6501",
           "name": "日立製作所",
-          "sector": "未分類",
-          "themes": [],
+          "sector": "電気機器",
+          "themes": [
+            "電力・蓄電池・データセンター",
+            "IT・DX・通信"
+          ],
           "prev_shares": 14800,
           "curr_shares": 14800,
           "share_diff": 0,
@@ -3439,8 +4121,11 @@
         {
           "code": "6504",
           "name": "富士電機",
-          "sector": "未分類",
-          "themes": [],
+          "sector": "電気機器",
+          "themes": [
+            "電力・蓄電池・データセンター",
+            "半導体・AIインフラ"
+          ],
           "prev_shares": 900,
           "curr_shares": 900,
           "share_diff": 0,
@@ -3453,8 +4138,11 @@
         {
           "code": "6702",
           "name": "富士通",
-          "sector": "未分類",
-          "themes": [],
+          "sector": "電気機器",
+          "themes": [
+            "IT・DX・通信",
+            "半導体・AIインフラ"
+          ],
           "prev_shares": 28900,
           "curr_shares": 28900,
           "share_diff": 0,
@@ -3467,8 +4155,11 @@
         {
           "code": "6758",
           "name": "ソニーグループ",
-          "sector": "未分類",
-          "themes": [],
+          "sector": "電気機器",
+          "themes": [
+            "グローバルブランド・消費",
+            "半導体・AIインフラ"
+          ],
           "prev_shares": 33300,
           "curr_shares": 33300,
           "share_diff": 0,
@@ -3481,8 +4172,11 @@
         {
           "code": "6762",
           "name": "TDK",
-          "sector": "未分類",
-          "themes": [],
+          "sector": "電気機器",
+          "themes": [
+            "半導体・AIインフラ",
+            "電力・蓄電池・データセンター"
+          ],
           "prev_shares": 1800,
           "curr_shares": 1800,
           "share_diff": 0,
@@ -3495,8 +4189,11 @@
         {
           "code": "6845",
           "name": "アズビル",
-          "sector": "未分類",
-          "themes": [],
+          "sector": "電気機器",
+          "themes": [
+            "防衛・重工・FA",
+            "電力・蓄電池・データセンター"
+          ],
           "prev_shares": 10000,
           "curr_shares": 10000,
           "share_diff": 0,
@@ -3509,8 +4206,10 @@
         {
           "code": "6857",
           "name": "アドバンテスト",
-          "sector": "未分類",
-          "themes": [],
+          "sector": "電気機器",
+          "themes": [
+            "半導体・AIインフラ"
+          ],
           "prev_shares": 100,
           "curr_shares": 100,
           "share_diff": 0,
@@ -3523,8 +4222,11 @@
         {
           "code": "6861",
           "name": "キーエンス",
-          "sector": "未分類",
-          "themes": [],
+          "sector": "電気機器",
+          "themes": [
+            "防衛・重工・FA",
+            "半導体・AIインフラ"
+          ],
           "prev_shares": 8100,
           "curr_shares": 8100,
           "share_diff": 0,
@@ -3537,8 +4239,10 @@
         {
           "code": "6954",
           "name": "ファナック",
-          "sector": "未分類",
-          "themes": [],
+          "sector": "電気機器",
+          "themes": [
+            "防衛・重工・FA"
+          ],
           "prev_shares": 12600,
           "curr_shares": 12600,
           "share_diff": 0,
@@ -3551,8 +4255,10 @@
         {
           "code": "6961",
           "name": "エンプラス",
-          "sector": "未分類",
-          "themes": [],
+          "sector": "電気機器",
+          "themes": [
+            "半導体・AIインフラ"
+          ],
           "prev_shares": 5900,
           "curr_shares": 5900,
           "share_diff": 0,
@@ -3565,8 +4271,11 @@
         {
           "code": "6981",
           "name": "村田製作所",
-          "sector": "未分類",
-          "themes": [],
+          "sector": "電気機器",
+          "themes": [
+            "半導体・AIインフラ",
+            "自動車・モビリティ"
+          ],
           "prev_shares": 1800,
           "curr_shares": 1800,
           "share_diff": 0,
@@ -3579,8 +4288,10 @@
         {
           "code": "7202",
           "name": "いすゞ自動車",
-          "sector": "未分類",
-          "themes": [],
+          "sector": "輸送用機器",
+          "themes": [
+            "自動車・モビリティ"
+          ],
           "prev_shares": 57000,
           "curr_shares": 57000,
           "share_diff": 0,
@@ -3593,8 +4304,11 @@
         {
           "code": "7203",
           "name": "トヨタ自動車",
-          "sector": "未分類",
-          "themes": [],
+          "sector": "輸送用機器",
+          "themes": [
+            "自動車・モビリティ",
+            "グローバルブランド・消費"
+          ],
           "prev_shares": 52300,
           "curr_shares": 52300,
           "share_diff": 0,
@@ -3607,8 +4321,11 @@
         {
           "code": "7532",
           "name": "パン・パシフィックHD",
-          "sector": "未分類",
-          "themes": [],
+          "sector": "小売業",
+          "themes": [
+            "内需・小売・外食",
+            "グローバルブランド・消費"
+          ],
           "prev_shares": 5600,
           "curr_shares": 5600,
           "share_diff": 0,
@@ -3621,8 +4338,11 @@
         {
           "code": "7550",
           "name": "ゼンショーHD",
-          "sector": "未分類",
-          "themes": [],
+          "sector": "小売業",
+          "themes": [
+            "内需・小売・外食",
+            "グローバルブランド・消費"
+          ],
           "prev_shares": 5100,
           "curr_shares": 5100,
           "share_diff": 0,
@@ -3635,8 +4355,10 @@
         {
           "code": "7730",
           "name": "マニー",
-          "sector": "未分類",
-          "themes": [],
+          "sector": "精密機器",
+          "themes": [
+            "医療・ヘルスケア"
+          ],
           "prev_shares": 33900,
           "curr_shares": 33900,
           "share_diff": 0,
@@ -3649,8 +4371,11 @@
         {
           "code": "7741",
           "name": "HOYA",
-          "sector": "未分類",
-          "themes": [],
+          "sector": "精密機器",
+          "themes": [
+            "半導体・AIインフラ",
+            "医療・ヘルスケア"
+          ],
           "prev_shares": 3600,
           "curr_shares": 3600,
           "share_diff": 0,
@@ -3663,8 +4388,10 @@
         {
           "code": "7936",
           "name": "アシックス",
-          "sector": "未分類",
-          "themes": [],
+          "sector": "その他製品",
+          "themes": [
+            "グローバルブランド・消費"
+          ],
           "prev_shares": 33100,
           "curr_shares": 33100,
           "share_diff": 0,
@@ -3677,8 +4404,11 @@
         {
           "code": "8001",
           "name": "伊藤忠商事",
-          "sector": "未分類",
-          "themes": [],
+          "sector": "卸売業",
+          "themes": [
+            "金融・商社",
+            "内需・小売・外食"
+          ],
           "prev_shares": 3300,
           "curr_shares": 3300,
           "share_diff": 0,
@@ -3691,8 +4421,11 @@
         {
           "code": "8015",
           "name": "豊田通商",
-          "sector": "未分類",
-          "themes": [],
+          "sector": "卸売業",
+          "themes": [
+            "金融・商社",
+            "自動車・モビリティ"
+          ],
           "prev_shares": 1300,
           "curr_shares": 1300,
           "share_diff": 0,
@@ -3705,8 +4438,10 @@
         {
           "code": "8035",
           "name": "東京エレクトロン",
-          "sector": "未分類",
-          "themes": [],
+          "sector": "電気機器",
+          "themes": [
+            "半導体・AIインフラ"
+          ],
           "prev_shares": 100,
           "curr_shares": 100,
           "share_diff": 0,
@@ -3719,8 +4454,10 @@
         {
           "code": "8053",
           "name": "住友商事",
-          "sector": "未分類",
-          "themes": [],
+          "sector": "卸売業",
+          "themes": [
+            "金融・商社"
+          ],
           "prev_shares": 25300,
           "curr_shares": 25300,
           "share_diff": 0,
@@ -3733,8 +4470,11 @@
         {
           "code": "8111",
           "name": "ゴールドウイン",
-          "sector": "未分類",
-          "themes": [],
+          "sector": "繊維製品",
+          "themes": [
+            "グローバルブランド・消費",
+            "内需・小売・外食"
+          ],
           "prev_shares": 8800,
           "curr_shares": 8800,
           "share_diff": 0,
@@ -3747,8 +4487,10 @@
         {
           "code": "8306",
           "name": "三菱UFJ FG",
-          "sector": "未分類",
-          "themes": [],
+          "sector": "銀行業",
+          "themes": [
+            "金融・商社"
+          ],
           "prev_shares": 5000,
           "curr_shares": 5000,
           "share_diff": 0,
@@ -3761,8 +4503,10 @@
         {
           "code": "8750",
           "name": "第一生命HD",
-          "sector": "未分類",
-          "themes": [],
+          "sector": "保険業",
+          "themes": [
+            "金融・商社"
+          ],
           "prev_shares": 9000,
           "curr_shares": 9000,
           "share_diff": 0,
@@ -3775,8 +4519,10 @@
         {
           "code": "8766",
           "name": "東京海上HD",
-          "sector": "未分類",
-          "themes": [],
+          "sector": "保険業",
+          "themes": [
+            "金融・商社"
+          ],
           "prev_shares": 42400,
           "curr_shares": 42400,
           "share_diff": 0,
@@ -3789,8 +4535,10 @@
         {
           "code": "8830",
           "name": "住友不動産",
-          "sector": "未分類",
-          "themes": [],
+          "sector": "不動産業",
+          "themes": [
+            "建設・インフラ・不動産"
+          ],
           "prev_shares": 26500,
           "curr_shares": 26500,
           "share_diff": 0,
@@ -3803,8 +4551,11 @@
         {
           "code": "9830",
           "name": "トラスコ中山",
-          "sector": "未分類",
-          "themes": [],
+          "sector": "卸売業",
+          "themes": [
+            "防衛・重工・FA",
+            "内需・小売・外食"
+          ],
           "prev_shares": 23300,
           "curr_shares": 23300,
           "share_diff": 0,
@@ -3817,8 +4568,11 @@
         {
           "code": "9983",
           "name": "ファーストリテイリング",
-          "sector": "未分類",
-          "themes": [],
+          "sector": "小売業",
+          "themes": [
+            "グローバルブランド・消費",
+            "内需・小売・外食"
+          ],
           "prev_shares": 100,
           "curr_shares": 100,
           "share_diff": 0,
@@ -3831,8 +4585,11 @@
         {
           "code": "9984",
           "name": "ソフトバンクグループ",
-          "sector": "未分類",
-          "themes": [],
+          "sector": "情報・通信業",
+          "themes": [
+            "半導体・AIインフラ",
+            "IT・DX・通信"
+          ],
           "prev_shares": 600,
           "curr_shares": 600,
           "share_diff": 0,
