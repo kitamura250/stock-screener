@@ -1,0 +1,50 @@
+name: Update 2083 Fund Data
+
+on:
+  schedule:
+    # 平日 19:00 JST（UTC 10:00）に自動実行
+    # ※GitHub Actionsの混雑状況により数分〜数十分前後する場合があります
+    - cron: '0 10 * * 1-5'
+  # Actionsタブからいつでも手動テスト実行可能
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: update-2083-data
+  cancel-in-progress: false
+
+env:
+  TZ: Asia/Tokyo
+
+jobs:
+  update-2083:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+
+      - name: Fetch 2083.csv and generate fund_2083.json
+        run: python update_2083.py
+
+      - name: Commit and push updated data
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          mkdir -p data
+          git add data/
+          if git diff --cached --quiet; then
+            echo "変更がないためコミットをスキップします。"
+            exit 0
+          fi
+          git commit -m "chore: update 2083 data ($(TZ=Asia/Tokyo date '+%Y-%m-%d %H:%M JST'))"
+          git pull --rebase origin "$GITHUB_REF_NAME"
+          git push
