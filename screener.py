@@ -35,7 +35,7 @@ MIN_TURNOVER_OKU = 10.0     # 最低売買代金（億円）
 VOLUME_SURGE_RATIO = 1.5    # 出来高急増倍率（前日までの20日平均比）
 MAX_EXIT_DAYS = 15          # レッドゾーン離脱後、何営業日以内を一覧に載せるか
 PRE_BREAK_MAX_PCT = 3.0     # 予備軍: 現在値から何%以内の上昇で離脱するかを対象とするか
-
+SEND_EMAIL = False          # TrueでGmailレポート送信、FalseでJSON出力のみ
 DATA_DIR = Path("data")
 SIGNALS_JSON = DATA_DIR / "signals.json"
 SECTOR_THEME_MAP_PATHS = [DATA_DIR / "sector_theme_map.json", Path("sector_theme_map.json")]
@@ -798,11 +798,14 @@ def run_screening():
         new_red_hits=new_red_hits,
     )
 
-    chart_bytes = create_summary_chart(
-        today_str, exit_inst_hits, exit_only_hits, trend_inst_hits, pre_break_hits, new_red_hits
-    )
+    if SEND_EMAIL:
+        chart_bytes = create_summary_chart(
+            today_str, exit_inst_hits, exit_only_hits, trend_inst_hits, pre_break_hits, new_red_hits
+        )
 
-    send_gmail(today_str, exit_inst_hits, exit_only_hits, trend_inst_hits, pre_break_hits, new_red_hits, chart_bytes)
+        send_gmail(today_str, exit_inst_hits, exit_only_hits, trend_inst_hits, pre_break_hits, new_red_hits, chart_bytes)
+    else:
+        print("[INFO] SEND_EMAIL=False のため、グラフ生成とメール送信をスキップしました。")
 
 
 # ==========================================
