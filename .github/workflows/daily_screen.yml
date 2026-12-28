@@ -13,6 +13,9 @@ concurrency:
   group: daily-tse-screening
   cancel-in-progress: false
 
+env:
+  SEND_EMAIL: 'false' # 'true' に変えるだけでフォント導入・matplotlib導入・グラフ生成・メール送信を再開
+
 jobs:
   screen:
     runs-on: ubuntu-latest
@@ -32,7 +35,7 @@ jobs:
           echo "today_jst=$TODAY / latest_date=$LATEST"
           if [ "$LATEST" = "$TODAY" ]; then
             echo "skip=true" >> "$GITHUB_OUTPUT"
-            echo "本日のデータ（$TODAY）は取得・送信済みのため、以降の処理をスキップします。"
+            echo "本日のデータ（$TODAY）は更新済みのため、以降の処理をスキップします。"
           else
             echo "skip=false" >> "$GITHUB_OUTPUT"
           fi
@@ -43,13 +46,18 @@ jobs:
         with:
           python-version: '3.11'
 
-      - name: Install Japanese font
-        if: steps.check.outputs.skip != 'true'
+      - name: Install Japanese font (email only)
+        if: steps.check.outputs.skip != 'true' && env.SEND_EMAIL == 'true'
         run: sudo apt-get update && sudo apt-get install -y fonts-noto-cjk
 
       - name: Install Python packages
         if: steps.check.outputs.skip != 'true'
-        run: pip install yfinance pandas numpy requests openpyxl xlrd matplotlib
+        run: |
+          PKGS="yfinance pandas numpy requests openpyxl xlrd"
+          if [ "$SEND_EMAIL" = "true" ]; then
+            PKGS="$PKGS matplotlib"
+          fi
+          pip install --disable-pip-version-check $PKGS
 
       - name: Run stock screening and export signals.json
         if: steps.check.outputs.skip != 'true'
