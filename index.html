@@ -333,3 +333,2229 @@
   .c-orange { color: var(--orange); }
   .c-blue { color: var(--primary); }
   .c-purple { color: var(--purple); }
+  .c-green { color: var(--green); }
+  .c-teal { color: #0f766e; }
+  .c-muted { color: var(--muted-light); }
+
+  .card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 14px 16px;
+    box-shadow: var(--shadow);
+    margin-top: 12px;
+  }
+  .card-head {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 8px 12px;
+    margin-bottom: 10px;
+  }
+  .card-head h2 {
+    margin: 0;
+    font-size: 15px;
+    font-weight: 800;
+  }
+  .card-sub {
+    font-size: 12px;
+    color: var(--muted);
+  }
+
+  .two-col {
+    display: grid;
+    grid-template-columns: 1.12fr 0.88fr;
+    gap: 12px;
+  }
+  @media (max-width: 1024px) {
+    .two-col { grid-template-columns: 1fr; }
+  }
+
+  /* Fund History Chart Panel */
+  .fund-chart-panel {
+    border: 1px solid #e4eaf2;
+    border-radius: 9px;
+    background: #fcfdff;
+    padding: 10px 12px 10px;
+    margin-bottom: 12px;
+  }
+  .fund-chart-head {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+  }
+  .fund-chart-title {
+    font-size: 12.5px;
+    font-weight: 800;
+    color: var(--text);
+  }
+
+  /* Pill group */
+  .pill-group {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 5px;
+    align-items: center;
+  }
+  .pill-btn {
+    border-radius: 999px;
+    padding: 5px 11px;
+    font-size: 12px;
+    border: 1px solid var(--border);
+    background: var(--surface-2);
+    color: var(--text);
+    white-space: nowrap;
+  }
+  .pill-btn.sm {
+    padding: 3px 9px;
+    font-size: 11px;
+  }
+  .pill-btn.active {
+    background: var(--primary);
+    border-color: var(--primary);
+    color: #fff;
+  }
+  .pill-btn.active.p-red { background: var(--red); border-color: var(--red); }
+  .pill-btn.active.p-orange { background: var(--orange); border-color: var(--orange); }
+  .pill-btn.active.p-purple { background: var(--purple); border-color: var(--purple); }
+  .pill-btn.active.p-green { background: var(--green); border-color: var(--green); }
+  .pill-btn.active.p-dark { background: var(--text); border-color: var(--text); }
+  .pill-btn.active.p-teal { background: #0f766e; border-color: #0f766e; }
+
+  select.ctrl-select {
+    padding: 5px 9px;
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    background: var(--surface);
+    font-size: 12px;
+    color: var(--text);
+    font-weight: 600;
+  }
+
+  /* Tables */
+  .table-wrap {
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+  }
+  .table-wrap.scroll-y {
+    max-height: 70vh;
+    overflow-y: auto;
+    border: 1px solid #edf0f5;
+    border-radius: 8px;
+  }
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 12.5px;
+    min-width: 680px;
+  }
+  table.compact { min-width: 480px; }
+  th, td {
+    padding: 8px 9px;
+    border-bottom: 1px solid #edf0f5;
+    text-align: left;
+    vertical-align: middle;
+    white-space: nowrap;
+  }
+  th {
+    background: var(--surface-2);
+    color: var(--muted);
+    font-weight: 700;
+    font-size: 11.5px;
+    position: sticky;
+    top: 0;
+    z-index: 2;
+    box-shadow: inset 0 -1px 0 #e2e8f0;
+  }
+  th.sortable { cursor: pointer; user-select: none; }
+  th.sortable:hover { color: var(--text); background: #eef2f7; }
+  td.num, th.num { text-align: right; font-variant-numeric: tabular-nums; }
+  tbody tr.row-click { cursor: pointer; transition: background 0.1s; }
+  tbody tr.row-click:hover { background: #f2f7ff; }
+
+  .stock-cell-name {
+    font-weight: 700;
+    color: var(--text);
+    max-width: 220px;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+  .stock-cell-sub {
+    font-size: 11px;
+    color: var(--muted);
+    display: flex;
+    flex-wrap: wrap;
+    gap: 4px;
+    margin-top: 2px;
+  }
+  .code-mono {
+    font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+    font-weight: 700;
+    font-size: 12px;
+    color: #334155;
+  }
+  .theme-tag {
+    display: inline-block;
+    padding: 1px 6px;
+    border-radius: 4px;
+    background: #eef2f7;
+    color: #475569;
+    font-size: 10.5px;
+    font-weight: 600;
+  }
+  .bar-track {
+    width: 100%;
+    min-width: 80px;
+    height: 8px;
+    background: #e9edf3;
+    border-radius: 999px;
+    overflow: hidden;
+  }
+  .bar-fill {
+    height: 100%;
+    border-radius: 999px;
+  }
+  .sig-meter {
+    width: 44px;
+    height: 4px;
+    border-radius: 999px;
+    background: #e5eaf1;
+    overflow: hidden;
+    margin-top: 3px;
+    margin-left: auto;
+  }
+  .sig-meter.left { margin-left: 0; width: 48px; }
+  .sig-meter > span { display: block; height: 100%; border-radius: 999px; }
+
+  .empty-state {
+    padding: 26px 12px;
+    text-align: center;
+    color: var(--muted);
+    font-size: 13px;
+  }
+  .pos { color: var(--green); font-weight: 700; }
+  .neg { color: var(--red); font-weight: 700; }
+
+  /* Overlap grid */
+  .overlap-toolbar {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    margin-bottom: 10px;
+  }
+  .overlap-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(285px, 1fr));
+    gap: 10px;
+  }
+  .mini-card {
+    border: 1px solid var(--border);
+    border-left: 3.5px solid #cbd5e1;
+    border-radius: 8px;
+    padding: 10px 12px;
+    background: #fafbfd;
+    cursor: pointer;
+    min-width: 0;
+    transition: border-color 0.15s, background 0.15s, box-shadow 0.15s;
+  }
+  .mini-card:hover {
+    background: #f2f7ff;
+    border-color: #9fc3fb;
+    box-shadow: var(--shadow);
+  }
+  .mini-card.st-inst { border-left-color: var(--red); }
+  .mini-card.st-exit { border-left-color: var(--orange); }
+  .mini-card.st-new { border-left-color: var(--purple); }
+  .mini-card.st-pre { border-left-color: var(--primary); }
+  .mini-card.st-trend { border-left-color: var(--green); }
+
+  .mini-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 8px;
+  }
+  .mini-title-wrap {
+    min-width: 0;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+  .mini-title { font-weight: 700; font-size: 13px; margin-left: 2px; }
+  .mini-stats {
+    margin-top: 7px;
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 5px 8px;
+    font-size: 11.5px;
+    color: var(--muted);
+    font-variant-numeric: tabular-nums;
+  }
+  .mini-stat {
+    min-width: 0;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+  .mini-stat b { color: var(--text); font-weight: 700; }
+  .mini-extra {
+    margin-top: 6px;
+    padding-top: 5px;
+    border-top: 1px dashed #e2e8f0;
+    font-size: 11px;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    font-variant-numeric: tabular-nums;
+  }
+  .mini-meta {
+    margin-top: 5px;
+    font-size: 11.5px;
+    color: var(--muted);
+    display: flex;
+    flex-wrap: wrap;
+    gap: 4px 10px;
+    font-variant-numeric: tabular-nums;
+  }
+
+  /* Bar row for sector/theme chart */
+  .st-chart-list {
+    display: grid;
+    gap: 7px;
+    margin-bottom: 14px;
+  }
+  .st-bar-row {
+    display: grid;
+    grid-template-columns: 165px 1fr 124px;
+    gap: 10px;
+    align-items: center;
+    font-size: 12px;
+    cursor: pointer;
+    padding: 3px 6px;
+    border-radius: 6px;
+  }
+  .st-bar-row:hover { background: #f2f6fc; }
+  .st-bar-label {
+    font-weight: 600;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+  .st-bar-stack {
+    display: flex;
+    height: 8px;
+    background: #edf1f7;
+    border-radius: 4px;
+    overflow: hidden;
+  }
+  .st-bar-val {
+    text-align: right;
+    font-size: 11.5px;
+    color: var(--muted);
+    font-variant-numeric: tabular-nums;
+    white-space: nowrap;
+  }
+  @media (max-width: 640px) {
+    .st-bar-row { grid-template-columns: 120px 1fr 86px; gap: 6px; }
+  }
+
+  .more-wrap {
+    margin-top: 10px;
+    display: flex;
+    justify-content: center;
+    gap: 8px;
+    flex-wrap: wrap;
+  }
+
+  /* Modal & Chart boxes */
+  .modal-backdrop {
+    position: fixed;
+    inset: 0;
+    background: rgba(15, 23, 42, 0.52);
+    display: none;
+    align-items: center;
+    justify-content: center;
+    padding: 16px;
+    z-index: 1000;
+  }
+  .modal-backdrop.open { display: flex; }
+  .modal {
+    background: var(--surface);
+    border-radius: 12px;
+    max-width: 920px;
+    width: 100%;
+    max-height: 92vh;
+    overflow-y: auto;
+    box-shadow: 0 20px 50px rgba(15, 23, 42, 0.25);
+    border: 1px solid var(--border);
+  }
+  .modal-head {
+    padding: 14px 18px;
+    border-bottom: 1px solid var(--border);
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 10px;
+    position: sticky;
+    top: 0;
+    background: var(--surface);
+    z-index: 5;
+  }
+  .modal-title { margin: 0; font-size: 17px; font-weight: 800; }
+  .modal-close {
+    font-size: 20px;
+    line-height: 1;
+    padding: 4px 10px;
+    border-radius: 8px;
+  }
+  .modal-body { padding: 14px 18px 20px; }
+  .modal-metrics {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(125px, 1fr));
+    gap: 8px;
+    margin-bottom: 14px;
+  }
+  .metric-box {
+    background: var(--surface-2);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 8px 10px;
+  }
+  .metric-box .ml { font-size: 11px; color: var(--muted); font-weight: 600; }
+  .metric-box .mv { font-size: 15px; font-weight: 800; margin-top: 2px; font-variant-numeric: tabular-nums; }
+  .chart-box {
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 10px 12px 8px;
+    background: #fff;
+    margin-bottom: 12px;
+    position: relative;
+  }
+  .chart-box.flat {
+    border: none;
+    padding: 6px 0 0;
+    background: transparent;
+    margin-bottom: 0;
+  }
+  .chart-legend {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+    font-size: 11px;
+    color: var(--muted);
+    margin-bottom: 6px;
+  }
+  .leg-item { display: inline-flex; align-items: center; gap: 4px; }
+  .leg-swatch { display: inline-block; width: 12px; height: 3px; border-radius: 2px; }
+  .leg-box { display: inline-block; width: 11px; height: 11px; border-radius: 2px; background: rgba(217,48,37,0.22); }
+  .chart-tooltip {
+    position: absolute;
+    pointer-events: none;
+    background: rgba(22, 32, 46, 0.94);
+    color: #fff;
+    padding: 6px 9px;
+    border-radius: 6px;
+    font-size: 11.5px;
+    line-height: 1.4;
+    z-index: 10;
+    display: none;
+    white-space: nowrap;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.2);
+  }
+  .hidden { display: none !important; }
+  .footnote {
+    margin-top: 8px;
+    font-size: 11.5px;
+    color: var(--muted);
+  }
+</style>
+</head>
+<body>
+<div class="container">
+  <header class="topbar">
+    <div class="title-block">
+      <h1>2083 × 東証シグナル ダッシュボード</h1>
+      <div class="meta-row" id="headerMeta">
+        <span class="badge b-gray" id="sourceBadge">読込中...</span>
+        <span id="meta2083">2083: -</span>
+        <span class="meta-sep">|</span>
+        <span id="metaSig">シグナル: -</span>
+      </div>
+    </div>
+    <div class="header-actions">
+      <button type="button" id="reloadBtn" class="primary">最新データ再読込</button>
+      <label class="btn-label btn-ghost" for="manualFileInput">手動JSON読込</label>
+      <input type="file" id="manualFileInput" class="hidden-input" accept=".json,application/json" multiple />
+    </div>
+  </header>
+
+  <nav class="tabs" aria-label="表示タブ">
+    <button type="button" class="tab-btn active" data-tab="overview">概要 & クロス分析</button>
+    <button type="button" class="tab-btn" data-tab="fund">2083 ファンド動向</button>
+    <button type="button" class="tab-btn" data-tab="signals">危険シグナル</button>
+    <button type="button" class="tab-btn" data-tab="sector">セクター・テーマ分析</button>
+  </nav>
+
+  <div class="filter-bar">
+    <input type="search" id="searchInput" class="search-input" placeholder="コード・銘柄名・業種・テーマで検索（例: 285A / 半導体）" />
+    <label class="toggle-pill">
+      <input type="checkbox" id="heldOnlyCheck" />
+      <span>2083保有のみ</span>
+    </label>
+    <div class="active-filters" id="activeFilters"></div>
+  </div>
+
+  <div id="globalNotice"></div>
+
+  <!-- TAB: OVERVIEW -->
+  <section id="tab-overview" class="section">
+    <div class="kpi-grid" id="overviewKpis"></div>
+
+    <div class="card">
+      <div class="card-head">
+        <div>
+          <h2>2083保有 × 危険シグナル 重複銘柄</h2>
+          <div class="card-sub">2083組入銘柄のうち直近スクリーニングで抽出された銘柄（カードクリックで45日チャート）</div>
+        </div>
+        <span class="badge b-blue" id="overlapCountBadge">0件</span>
+      </div>
+      <div class="overlap-toolbar">
+        <div class="pill-group" id="overlapFilters"></div>
+        <div style="display:flex;align-items:center;gap:6px;">
+          <label for="overlapSortSelect" class="card-sub">並び順:</label>
+          <select id="overlapSortSelect" class="ctrl-select">
+            <option value="priority_ratio">優先度 → 比率順</option>
+            <option value="ratio_desc">2083比率（高い順）</option>
+            <option value="exit_asc">離脱日数（新しい順）</option>
+            <option value="vol_desc">出来高倍率（高い順）</option>
+            <option value="turnover_desc">売買代金（高い順）</option>
+          </select>
+        </div>
+      </div>
+      <div id="overlapContainer"></div>
+      <div class="more-wrap" id="overlapMoreWrap"></div>
+    </div>
+
+    <div class="two-col">
+      <div class="card">
+        <div class="card-head">
+          <h2>2083 保有比率トップ15</h2>
+          <span class="card-sub" id="top15Sub"></span>
+        </div>
+        <div class="table-wrap">
+          <table class="compact" id="top15Table">
+            <thead>
+              <tr>
+                <th>#</th>
+                <th>銘柄</th>
+                <th>業種</th>
+                <th class="num">比率</th>
+                <th class="num">評価額</th>
+                <th>シグナル</th>
+              </tr>
+            </thead>
+            <tbody></tbody>
+          </table>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-head">
+          <h2>注目ピックアップ（本命 / 新規警戒）</h2>
+          <span class="card-sub">クリックで45日チャート</span>
+        </div>
+        <div id="pickupContainer"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- TAB: FUND 2083 -->
+  <section id="tab-fund" class="section hidden">
+    <div id="fundPeriodNotice"></div>
+    <div class="card">
+      <div class="card-head">
+        <div class="pill-group" id="fundPeriodButtons">
+          <button type="button" class="pill-btn active" data-period="daily">前日比</button>
+          <button type="button" class="pill-btn" data-period="weekly">週間比較</button>
+          <button type="button" class="pill-btn" data-period="three_weeks">3週間累計</button>
+          <button type="button" class="pill-btn" data-period="monthly">月間比較</button>
+        </div>
+        <div class="pill-group" id="fundStatusButtons">
+          <button type="button" class="pill-btn active" data-fstatus="all">すべて</button>
+          <button type="button" class="pill-btn" data-fstatus="changed">増減あり</button>
+          <button type="button" class="pill-btn" data-fstatus="increased">増加</button>
+          <button type="button" class="pill-btn" data-fstatus="decreased">減少</button>
+          <button type="button" class="pill-btn" data-fstatus="added">新規</button>
+          <button type="button" class="pill-btn" data-fstatus="removed">除外</button>
+        </div>
+      </div>
+
+      <!-- Asset / Cash / NAV KPIs -->
+      <div class="kpi-grid cols-4" id="fundAssetKpis" style="margin-bottom:10px;"></div>
+
+      <!-- Period Count KPIs -->
+      <div class="kpi-grid cols-5" id="fundKpis" style="margin-bottom:12px;"></div>
+
+      <!-- Interactive Cash / NAV History Chart -->
+      <div class="fund-chart-panel" id="fundChartPanel">
+        <div class="fund-chart-head">
+          <div class="fund-chart-title" id="fundChartTitle">ファンド資産・現金比率の推移</div>
+          <div class="pill-group" id="fundChartModeButtons">
+            <button type="button" class="pill-btn sm active p-teal" data-fcmode="cash">現金比率 (%)</button>
+            <button type="button" class="pill-btn sm" data-fcmode="nav">NAV・株式評価額 (億円)</button>
+            <button type="button" class="pill-btn sm" data-fcmode="hide">折りたたむ</button>
+          </div>
+        </div>
+        <div id="fundChartContainer"></div>
+      </div>
+
+      <div class="table-wrap scroll-y">
+        <table id="fundTable">
+          <thead>
+            <tr>
+              <th class="sortable" data-fsort="code">コード</th>
+              <th class="sortable" data-fsort="name">銘柄名 / テーマ</th>
+              <th class="sortable" data-fsort="sector">業種</th>
+              <th class="num sortable" data-fsort="curr_shares">保有株数</th>
+              <th class="num sortable" data-fsort="share_diff">増減株数</th>
+              <th class="num sortable" data-fsort="diff_pct">増減率</th>
+              <th class="num sortable" data-fsort="holding_ratio_pct">保有比率</th>
+              <th class="num sortable" data-fsort="price">株価</th>
+              <th class="num sortable" data-fsort="market_value">評価額</th>
+              <th>シグナル状況</th>
+            </tr>
+          </thead>
+          <tbody></tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <!-- TAB: SIGNALS -->
+  <section id="tab-signals" class="section hidden">
+    <div class="card">
+      <div class="card-head">
+        <div class="pill-group" id="sigCategoryButtons"></div>
+        <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;">
+          <label for="sigSortSelect" class="card-sub">並び順:</label>
+          <select id="sigSortSelect" class="ctrl-select">
+            <option value="default">デフォルト（優先度順）</option>
+            <option value="turnover_desc">売買代金（高い順）</option>
+            <option value="vol_desc">出来高倍率（高い順）</option>
+            <option value="pct_asc">騰落率（下落順）</option>
+            <option value="pct_desc">騰落率（上昇順）</option>
+            <option value="exit_asc">離脱日数（新しい順）</option>
+            <option value="trigger_asc">トリガー距離（近い順）</option>
+            <option value="sig_desc">シグナル値（高い順）</option>
+          </select>
+        </div>
+      </div>
+      <div class="card-sub" id="sigFilterSummary" style="margin-bottom:8px;"></div>
+      <div class="table-wrap scroll-y">
+        <table id="sigTable">
+          <thead>
+            <tr>
+              <th>コード / 銘柄名</th>
+              <th>市場 / 業種</th>
+              <th class="num">終値</th>
+              <th class="num">前日比</th>
+              <th class="num">シグナル</th>
+              <th>状態 / 目安</th>
+              <th class="num">売買代金</th>
+              <th class="num">出来高倍率</th>
+              <th class="num">2083比率</th>
+            </tr>
+          </thead>
+          <tbody></tbody>
+        </table>
+      </div>
+      <div class="more-wrap" id="sigMoreWrap"></div>
+    </div>
+  </section>
+
+  <!-- TAB: SECTOR & THEME -->
+  <section id="tab-sector" class="section hidden">
+    <div class="card">
+      <div class="card-head">
+        <div>
+          <h2 id="stHeading">東証33業種別 クロス集計</h2>
+          <div class="card-sub" id="stNote">行をクリックするとその業種・テーマで全タブを絞り込みます。</div>
+        </div>
+        <div class="pill-group" id="stModeButtons">
+          <button type="button" class="pill-btn active" data-stmode="sector">東証33業種</button>
+          <button type="button" class="pill-btn" data-stmode="theme">テーマ別</button>
+        </div>
+      </div>
+      <div class="chart-legend" style="margin-bottom:8px;">
+        <span class="leg-item"><span class="leg-swatch" style="background:var(--primary);height:10px;width:10px;"></span>2083構成比（最大値基準）</span>
+        <span class="leg-item"><span class="leg-swatch" style="background:var(--red);height:10px;width:10px;"></span>滞在レッドゾーン</span>
+        <span class="leg-item"><span class="leg-swatch" style="background:var(--orange);height:10px;width:10px;"></span>離脱済み(15日以内)</span>
+      </div>
+      <div class="st-chart-list" id="stBarChart"></div>
+      <div class="table-wrap scroll-y">
+        <table id="stTable">
+          <thead>
+            <tr>
+              <th class="sortable" data-stsort="key">区分</th>
+              <th class="num sortable" data-stsort="fund_count">2083銘柄数</th>
+              <th class="num sortable" data-stsort="fund_ratio">2083比率</th>
+              <th class="num sortable" data-stsort="fund_value">2083評価額</th>
+              <th class="num sortable" data-stsort="active_red">滞在レッド</th>
+              <th class="num sortable" data-stsort="new_red">新規警戒</th>
+              <th class="num sortable" data-stsort="pre_break">予備軍</th>
+              <th class="num sortable" data-stsort="exit_count">離脱済み</th>
+              <th class="num sortable" data-stsort="exit_inst">本命</th>
+              <th class="num sortable" data-stsort="exit_rate">離脱率</th>
+            </tr>
+          </thead>
+          <tbody></tbody>
+        </table>
+      </div>
+      <div class="footnote" id="stFootnote"></div>
+    </div>
+  </section>
+</div>
+
+<!-- DETAIL MODAL -->
+<div class="modal-backdrop" id="detailModal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+  <div class="modal">
+    <div class="modal-head">
+      <div>
+        <h3 class="modal-title" id="modalTitle">-</h3>
+        <div class="meta-row" id="modalBadges"></div>
+      </div>
+      <button type="button" class="modal-close" id="modalCloseBtn" aria-label="閉じる">×</button>
+    </div>
+    <div class="modal-body" id="modalBody"></div>
+  </div>
+</div>
+
+<script>
+(() => {
+  'use strict';
+
+  const DEFAULT_OVERLAP_LIMIT = 12;
+
+  const state = {
+    fund: null,
+    signals: null,
+    fundByCode: new Map(),
+    fundDailyByCode: new Map(),
+    sigByCode: new Map(),
+    activeTab: 'overview',
+    search: '',
+    heldOnly: false,
+    sectorFilter: '',
+    themeFilter: '',
+    overlapFilter: 'all',
+    overlapSort: 'priority_ratio',
+    overlapLimit: DEFAULT_OVERLAP_LIMIT,
+    fundPeriod: 'daily',
+    fundStatus: 'all',
+    fundChartMode: 'cash',
+    fundSort: { col: 'holding_ratio_pct', dir: 'desc' },
+    sigCat: 'exit_inst',
+    sigSort: 'default',
+    sigLimit: 100,
+    stMode: 'sector',
+    stSort: { col: 'fund_ratio', dir: 'desc' },
+    errors: [],
+  };
+
+  // ---------- Utils ----------
+  const esc = (v) => String(v ?? '').replace(/[&<>"']/g, (ch) => (
+    { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[ch]
+  ));
+  const normCode = (c) => String(c ?? '').trim().toUpperCase();
+  const isNum = (v) => typeof v === 'number' && Number.isFinite(v);
+  const fmtInt = (v) => isNum(v) ? Math.round(v).toLocaleString('ja-JP') : '-';
+  const fmtNum = (v, d = 1) => isNum(v) ? v.toLocaleString('ja-JP', { minimumFractionDigits: d, maximumFractionDigits: d }) : '-';
+  const fmtPct = (v, d = 1, signed = false) => {
+    if (!isNum(v)) return '-';
+    const s = v.toFixed(d) + '%';
+    return signed && v > 0 ? '+' + s : s;
+  };
+  const fmtPtSigned = (pt, d = 2) => {
+    if (!isNum(pt)) return '-';
+    const s = pt > 0 ? '+' : '';
+    return `${s}${pt.toFixed(d)}pt`;
+  };
+  const fmtYenSigned = (yen) => {
+    if (!isNum(yen)) return '-';
+    const sign = yen > 0 ? '+' : (yen < 0 ? '-' : '');
+    const abs = Math.abs(yen);
+    if (abs >= 1e8) return `${sign}${(abs / 1e8).toFixed(2)}億円`;
+    return `${sign}${Math.round(abs / 1e4).toLocaleString('ja-JP')}万円`;
+  };
+  const fmtRatioShare = (part, denom) => {
+    if (!isNum(part) || !isNum(denom) || denom <= 0) return '';
+    return ((part / denom) * 100).toFixed(1) + '%';
+  };
+  const fmtOku = (yen, d = 2) => isNum(yen) ? (yen / 1e8).toLocaleString('ja-JP', { minimumFractionDigits: d, maximumFractionDigits: d }) + '億' : '-';
+  const fmtDateTime = (iso) => {
+    if (!iso) return '-';
+    return String(iso).replace('T', ' ').replace('+09:00', ' JST');
+  };
+  const cmpNullable = (a, b, dir = 'asc') => {
+    const an = isNum(a), bn = isNum(b);
+    if (!an && !bn) return 0;
+    if (!an) return 1;
+    if (!bn) return -1;
+    return dir === 'asc' ? a - b : b - a;
+  };
+  const matchesGlobal = (rec) => {
+    if (!rec) return false;
+    if (state.sectorFilter && rec.sector !== state.sectorFilter) return false;
+    if (state.themeFilter && !(Array.isArray(rec.themes) && rec.themes.includes(state.themeFilter))) return false;
+    if (state.search) {
+      const q = state.search.toLowerCase();
+      const hay = [
+        rec.code,
+        rec.name,
+        rec.sector,
+        rec.market || '',
+        ...(Array.isArray(rec.themes) ? rec.themes : []),
+      ].join(' ').toLowerCase();
+      if (!hay.includes(q)) return false;
+    }
+    return true;
+  };
+
+  function getSignalPriority(s) {
+    if (!s) return 99;
+    if (s.is_exit_inst) return 0;
+    if (s.is_exit) return 1;
+    if (s.is_new_red) return 2;
+    if (s.is_pre_break) return 3;
+    if (s.is_trend_inst) return 4;
+    return 5;
+  }
+
+  function getSignalCardClass(s) {
+    if (!s) return '';
+    if (s.is_exit_inst) return 'st-inst';
+    if (s.is_exit) return 'st-exit';
+    if (s.is_new_red) return 'st-new';
+    if (s.is_pre_break) return 'st-pre';
+    if (s.is_trend_inst) return 'st-trend';
+    return '';
+  }
+
+  function getSignalBadgesHTML(s) {
+    if (!s) return '<span class="badge b-gray">対象外</span>';
+    const out = [];
+    if (s.is_exit_inst) out.push('<span class="badge b-red">本命</span>');
+    else if (s.is_exit) out.push('<span class="badge b-orange">離脱' + (isNum(s.exit_days) ? s.exit_days + '日' : '') + '</span>');
+    if (s.is_new_red) out.push('<span class="badge b-purple">新規警戒</span>');
+    if (s.is_pre_break) out.push('<span class="badge b-blue">予備軍</span>');
+    if (s.is_trend_inst) out.push('<span class="badge b-green">上昇+機関</span>');
+    if (!out.length) out.push('<span class="badge b-gray">シグナル' + esc(s.sig) + '</span>');
+    return out.join(' ');
+  }
+
+  function getPrimaryBadgeHTML(s) {
+    if (!s) return '<span class="badge b-gray">対象外</span>';
+    if (s.is_exit_inst) return '<span class="badge b-red">本命</span>';
+    if (s.is_exit) return '<span class="badge b-orange">離脱' + (isNum(s.exit_days) ? s.exit_days + '日' : '') + '</span>';
+    if (s.is_new_red) return '<span class="badge b-purple">新規警戒</span>';
+    if (s.is_pre_break) return '<span class="badge b-blue">予備軍</span>';
+    if (s.is_trend_inst) return '<span class="badge b-green">上昇+機関</span>';
+    return '<span class="badge b-gray">シグナル' + esc(s.sig) + '</span>';
+  }
+
+  function getSigMeterHTML(s, alignLeft = false) {
+    const val = isNum(s?.sig) ? Math.max(0, Math.min(10, s.sig)) : 0;
+    const th = state.signals?.params?.red_zone_threshold ?? 5;
+    const color = val >= th ? 'var(--red)' : (val <= 2 ? 'var(--green)' : 'var(--orange)');
+    return `<div class="sig-meter${alignLeft ? ' left' : ''}"><span style="width:${val * 10}%;background:${color};"></span></div>`;
+  }
+
+  function getVolClass(vol) {
+    const surge = state.signals?.params?.volume_surge_ratio ?? 1.5;
+    if (!isNum(vol)) return '';
+    if (vol >= surge) return 'pos';
+    if (vol < 1.0) return 'c-muted';
+    return '';
+  }
+
+  function getThemesHTML(themes) {
+    if (!Array.isArray(themes) || !themes.length) return '';
+    return themes.map((t) => `<span class="theme-tag">${esc(t)}</span>`).join('');
+  }
+
+  // ---------- Indexing ----------
+  function rebuildIndexes() {
+    state.fundByCode = new Map();
+    state.fundDailyByCode = new Map();
+    state.sigByCode = new Map();
+
+    if (state.fund && Array.isArray(state.fund.holdings)) {
+      for (const h of state.fund.holdings) {
+        state.fundByCode.set(normCode(h.code), h);
+      }
+    }
+    if (state.fund?.periods?.daily?.items) {
+      for (const it of state.fund.periods.daily.items) {
+        state.fundDailyByCode.set(normCode(it.code), it);
+      }
+    }
+    if (state.signals && Array.isArray(state.signals.items)) {
+      for (const s of state.signals.items) {
+        state.sigByCode.set(normCode(s.code), s);
+      }
+    }
+  }
+
+  // ---------- Data Loading ----------
+  async function loadAllData() {
+    state.errors = [];
+    const badge = document.getElementById('sourceBadge');
+    badge.className = 'badge b-gray';
+    badge.textContent = '読込中...';
+    const ts = Date.now();
+
+    const [fundRes, sigRes] = await Promise.allSettled([
+      fetch(`./data/fund_2083.json?t=${ts}`, { cache: 'no-store' }).then((r) => {
+        if (!r.ok) throw new Error(`HTTP ${r.status}`);
+        return r.json();
+      }),
+      fetch(`./data/signals.json?t=${ts}`, { cache: 'no-store' }).then((r) => {
+        if (!r.ok) throw new Error(`HTTP ${r.status}`);
+        return r.json();
+      }),
+    ]);
+
+    if (fundRes.status === 'fulfilled') state.fund = fundRes.value;
+    else { state.fund = null; state.errors.push(`fund_2083.json: ${fundRes.reason.message}`); }
+
+    if (sigRes.status === 'fulfilled') state.signals = sigRes.value;
+    else { state.signals = null; state.errors.push(`signals.json: ${sigRes.reason.message}`); }
+
+    rebuildIndexes();
+    renderAll();
+  }
+
+  function handleManualFiles(fileList) {
+    const files = Array.from(fileList || []);
+    if (!files.length) return;
+    let loaded = 0;
+    const msgs = [];
+    files.forEach((file) => {
+      const reader = new FileReader();
+      reader.onload = () => {
+        try {
+          const obj = JSON.parse(String(reader.result));
+          if (obj.fund_code || Array.isArray(obj.holdings) || Array.isArray(obj.top15_holdings)) {
+            state.fund = obj;
+            msgs.push(`2083読込: ${file.name}`);
+          } else if (Array.isArray(obj.items) && (obj.sector_summary || obj.lists)) {
+            state.signals = obj;
+            msgs.push(`シグナル読込: ${file.name}`);
+          } else {
+            msgs.push(`未対応形式: ${file.name}`);
+          }
+        } catch (err) {
+          msgs.push(`JSON解析失敗 (${file.name}): ${err.message}`);
+        }
+        loaded += 1;
+        if (loaded === files.length) {
+          state.errors = msgs.filter((m) => m.includes('失敗') || m.includes('未対応'));
+          rebuildIndexes();
+          renderAll('manual');
+        }
+      };
+      reader.readAsText(file, 'utf-8');
+    });
+  }
+
+  // ---------- Rendering ----------
+  function renderHeader(mode) {
+    const badge = document.getElementById('sourceBadge');
+    const m2083 = document.getElementById('meta2083');
+    const mSig = document.getElementById('metaSig');
+
+    if (state.fund && state.signals) {
+      badge.className = 'badge b-green';
+      badge.textContent = mode === 'manual' ? '手動JSON読込済' : 'JSON最新';
+    } else if (state.fund || state.signals) {
+      badge.className = 'badge b-orange';
+      badge.textContent = '一部読込';
+    } else {
+      badge.className = 'badge b-red';
+      badge.textContent = '未読込';
+    }
+
+    if (state.fund) {
+      const days = state.fund.snapshot_count ?? (state.fund.available_dates?.length || 1);
+      m2083.textContent = `2083: ${state.fund.latest_date || '-'} (${fmtInt(state.fund.summary?.total_holdings)}銘柄 / ${days}日分)`;
+    } else {
+      m2083.textContent = '2083: 未取得';
+    }
+    if (state.signals) {
+      mSig.textContent = `シグナル: ${state.signals.latest_date || '-'} (更新 ${fmtDateTime(state.signals.generated_at)})`;
+    } else {
+      mSig.textContent = 'シグナル: 未取得';
+    }
+
+    const notice = document.getElementById('globalNotice');
+    if (state.errors.length) {
+      const fileHint = location.protocol === 'file:'
+        ? ' ローカルfile://で開いた場合は自動fetchがブロックされるため、右上の「手動JSON読込」またはGitHub Pagesから開いてください。'
+        : '';
+      notice.innerHTML = `<div class="notice error">読込エラー: ${esc(state.errors.join(' / '))}${esc(fileHint)}</div>`;
+    } else {
+      notice.innerHTML = '';
+    }
+  }
+
+  function renderActiveFilters() {
+    const el = document.getElementById('activeFilters');
+    const chips = [];
+    if (state.sectorFilter) {
+      chips.push(`<span class="filter-chip">業種: ${esc(state.sectorFilter)} <button type="button" data-clear="sector">×</button></span>`);
+    }
+    if (state.themeFilter) {
+      chips.push(`<span class="filter-chip">テーマ: ${esc(state.themeFilter)} <button type="button" data-clear="theme">×</button></span>`);
+    }
+    if (state.heldOnly) {
+      chips.push(`<span class="filter-chip">2083保有のみ <button type="button" data-clear="held">×</button></span>`);
+    }
+    if (chips.length > 1) {
+      chips.push(`<button type="button" class="pill-btn sm" data-clear="all">すべて解除</button>`);
+    }
+    el.innerHTML = chips.join('');
+    el.querySelectorAll('button[data-clear]').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const k = btn.dataset.clear;
+        if (k === 'sector' || k === 'all') state.sectorFilter = '';
+        if (k === 'theme' || k === 'all') state.themeFilter = '';
+        if (k === 'held' || k === 'all') {
+          state.heldOnly = false;
+          document.getElementById('heldOnlyCheck').checked = false;
+        }
+        state.sigLimit = 100;
+        state.overlapLimit = DEFAULT_OVERLAP_LIMIT;
+        renderAll();
+      });
+    });
+  }
+
+  function matchOverlapFilter(s, key) {
+    if (key === 'exit_inst') return s.is_exit_inst;
+    if (key === 'exit_only') return s.is_exit;
+    if (key === 'pre_break') return s.is_pre_break;
+    if (key === 'new_red') return s.is_new_red;
+    if (key === 'trend_inst') return s.is_trend_inst;
+    return true;
+  }
+
+  function renderOverview() {
+    const fSum = state.fund?.summary || {};
+    const sSum = state.signals?.summary || {};
+    const eligible = sSum.eligible_turnover_count;
+    const activeRed = sSum.active_red_zone_count;
+
+    const exitRateTxt = fmtRatioShare(sSum.exit_only_count, eligible);
+    const preRateTxt = fmtRatioShare(sSum.pre_break_count, activeRed);
+    const redRateTxt = fmtRatioShare(activeRed, eligible);
+
+    const hasCash = Boolean(fSum.has_cash_data) && isNum(fSum.cash_ratio_pct);
+    const fundCardSub = hasCash
+      ? `NAV ${fmtOku(fSum.total_fund_value, 2)} / 現金 ${fmtPct(fSum.cash_ratio_pct, 2)}`
+      : `${fmtOku(fSum.total_equity_value, 2)}円`;
+
+    const kpiEl = document.getElementById('overviewKpis');
+    kpiEl.innerHTML = `
+      <div class="kpi-card k-slate clickable" data-jump-tab="fund">
+        <div class="kpi-label">${hasCash ? '2083 組入 / NAV・現金比率' : '2083 組入銘柄 / 株式評価額'}</div>
+        <div class="kpi-value">${fmtInt(fSum.total_holdings)}<span style="font-size:13px;font-weight:600;margin-left:3px;">銘柄</span></div>
+        <div class="kpi-sub">${fundCardSub}</div>
+      </div>
+      <div class="kpi-card k-red clickable" data-jump-cat="exit_inst">
+        <div class="kpi-label">本命（離脱＋機関買い）</div>
+        <div class="kpi-value c-red">${fmtInt(sSum.exit_inst_count)}</div>
+        <div class="kpi-sub">出来高${esc(state.signals?.params?.volume_surge_ratio ?? 1.5)}倍+・陽線引け</div>
+      </div>
+      <div class="kpi-card k-orange clickable" data-jump-cat="exit_only">
+        <div class="kpi-label">離脱済み（${esc(state.signals?.params?.max_exit_days ?? 15)}日以内）</div>
+        <div class="kpi-value c-orange">${fmtInt(sSum.exit_only_count)}</div>
+        <div class="kpi-sub">${exitRateTxt ? `対象の${exitRateTxt}` : 'レッドゾーン抜け直後'}</div>
+      </div>
+      <div class="kpi-card k-blue clickable" data-jump-cat="pre_break">
+        <div class="kpi-label">明日予備軍（+${esc(state.signals?.params?.pre_break_max_pct ?? 3)}%以内）</div>
+        <div class="kpi-value c-blue">${fmtInt(sSum.pre_break_count)}</div>
+        <div class="kpi-sub">${preRateTxt ? `滞在の${preRateTxt}` : '翌営業日離脱候補'}</div>
+      </div>
+      <div class="kpi-card k-purple clickable" data-jump-cat="new_red">
+        <div class="kpi-label">新規警戒入り（4以下→5+）</div>
+        <div class="kpi-value c-purple">${fmtInt(sSum.new_red_count)}</div>
+        <div class="kpi-sub">本日レッドゾーン転落</div>
+      </div>
+      <div class="kpi-card k-gray clickable" data-jump-tab="sector">
+        <div class="kpi-label">市場レッドゾーン滞在合計</div>
+        <div class="kpi-value">${fmtInt(activeRed)}</div>
+        <div class="kpi-sub">${redRateTxt ? `対象${fmtInt(eligible)}銘柄の${redRateTxt}` : `売買代金${esc(state.signals?.params?.min_turnover_oku ?? 10)}億+`}</div>
+      </div>
+    `;
+    kpiEl.querySelectorAll('[data-jump-tab]').forEach((c) => {
+      c.addEventListener('click', () => switchTab(c.dataset.jumpTab));
+    });
+    kpiEl.querySelectorAll('[data-jump-cat]').forEach((c) => {
+      c.addEventListener('click', () => {
+        state.sigCat = c.dataset.jumpCat;
+        state.sigLimit = 100;
+        switchTab('signals');
+      });
+    });
+
+    // Overlap
+    const allOverlaps = [];
+    if (state.fund && state.signals) {
+      for (const s of (state.signals.items || [])) {
+        const h = state.fundByCode.get(normCode(s.code));
+        if (!h) continue;
+        const mergedRec = {
+          ...s,
+          name: h.name || s.name,
+          sector: h.sector || s.sector,
+          themes: h.themes?.length ? h.themes : s.themes,
+        };
+        if (matchesGlobal(mergedRec)) {
+          allOverlaps.push({ s, h });
+        }
+      }
+    }
+
+    const ovFilterDefs = [
+      { key: 'all', label: 'すべて', cls: 'p-dark' },
+      { key: 'exit_inst', label: '本命', cls: 'p-red' },
+      { key: 'exit_only', label: '離脱', cls: 'p-orange' },
+      { key: 'pre_break', label: '予備軍', cls: '' },
+      { key: 'new_red', label: '新規警戒', cls: 'p-purple' },
+      { key: 'trend_inst', label: '上昇+機関', cls: 'p-green' },
+    ];
+    const ovFilterWrap = document.getElementById('overlapFilters');
+    ovFilterWrap.innerHTML = ovFilterDefs.map((d) => {
+      const cnt = allOverlaps.filter((x) => matchOverlapFilter(x.s, d.key)).length;
+      if (d.key !== 'all' && cnt === 0 && state.overlapFilter !== d.key) return '';
+      const active = state.overlapFilter === d.key ? `active ${d.cls}` : '';
+      return `<button type="button" class="pill-btn sm ${active}" data-ovf="${d.key}">${d.label} ${cnt}</button>`;
+    }).join('');
+    ovFilterWrap.querySelectorAll('button[data-ovf]').forEach((b) => {
+      b.addEventListener('click', () => {
+        state.overlapFilter = b.dataset.ovf;
+        state.overlapLimit = DEFAULT_OVERLAP_LIMIT;
+        renderOverview();
+      });
+    });
+
+    const filteredOverlaps = allOverlaps.filter((x) => matchOverlapFilter(x.s, state.overlapFilter));
+    filteredOverlaps.sort((a, b) => {
+      if (state.overlapSort === 'ratio_desc') {
+        return cmpNullable(a.h.holding_ratio_pct, b.h.holding_ratio_pct, 'desc');
+      }
+      if (state.overlapSort === 'exit_asc') {
+        return cmpNullable(a.s.exit_days, b.s.exit_days, 'asc') || cmpNullable(a.h.holding_ratio_pct, b.h.holding_ratio_pct, 'desc');
+      }
+      if (state.overlapSort === 'vol_desc') {
+        return cmpNullable(a.s.vol_ratio, b.s.vol_ratio, 'desc') || cmpNullable(a.h.holding_ratio_pct, b.h.holding_ratio_pct, 'desc');
+      }
+      if (state.overlapSort === 'turnover_desc') {
+        return cmpNullable(a.s.turnover, b.s.turnover, 'desc') || cmpNullable(a.h.holding_ratio_pct, b.h.holding_ratio_pct, 'desc');
+      }
+      return (getSignalPriority(a.s) - getSignalPriority(b.s)) || cmpNullable(a.h.holding_ratio_pct, b.h.holding_ratio_pct, 'desc');
+    });
+
+    document.getElementById('overlapCountBadge').textContent = `${allOverlaps.length}件`;
+    const ovEl = document.getElementById('overlapContainer');
+    const ovMore = document.getElementById('overlapMoreWrap');
+
+    if (!state.fund || !state.signals) {
+      ovEl.innerHTML = '<div class="empty-state">2083とシグナルの両方のJSONが読み込まれると重複銘柄を自動抽出します。</div>';
+      ovMore.innerHTML = '';
+    } else if (!filteredOverlaps.length) {
+      ovEl.innerHTML = '<div class="empty-state">現在の絞り込み条件で重複する銘柄はありません。</div>';
+      ovMore.innerHTML = '';
+    } else {
+      const shown = filteredOverlaps.slice(0, state.overlapLimit);
+      ovEl.innerHTML = `<div class="overlap-grid">${shown.map(({ s, h }) => {
+        const pctCls = isNum(s.pct_change) ? (s.pct_change > 0 ? 'pos' : (s.pct_change < 0 ? 'neg' : '')) : '';
+        const volCls = getVolClass(s.vol_ratio);
+        const extras = [];
+        if (s.is_exit_inst && isNum(s.exit_days)) {
+          extras.push(`<span class="c-orange">離脱後${s.exit_days}日目</span>`);
+        }
+        if (s.is_pre_break && isNum(s.trigger_price)) {
+          extras.push(`<span class="c-blue">目安 ${fmtInt(s.trigger_price)}円 (+${fmtNum(s.trigger_pct, 1)}%→${esc(s.next_sig)})</span>`);
+        }
+        if (s.in_red_zone && !s.is_pre_break && isNum(s.days_in_red) && s.days_in_red > 0) {
+          extras.push(`<span class="c-purple">連続滞在 ${s.days_in_red}日</span>`);
+        }
+        return `
+          <div class="mini-card ${getSignalCardClass(s)}" data-open-code="${esc(s.code)}">
+            <div class="mini-top">
+              <div class="mini-title-wrap">
+                <span class="code-mono">${esc(h.code)}</span>
+                <span class="mini-title">${esc(h.name)}</span>
+              </div>
+              ${getPrimaryBadgeHTML(s)}
+            </div>
+            <div class="mini-stats">
+              <div class="mini-stat">比率 <b>${fmtPct(h.holding_ratio_pct, 2)}</b></div>
+              <div class="mini-stat"><b>${fmtInt(s.close)}円</b> <span class="${pctCls}">${fmtPct(s.pct_change, 1, true)}</span></div>
+              <div class="mini-stat">シグナル <b>${esc(s.sig)}</b>/10${getSigMeterHTML(s, true)}</div>
+              <div class="mini-stat">${esc(h.sector || s.sector)}</div>
+              <div class="mini-stat">代金 <b>${fmtNum(s.turnover, 1)}億</b></div>
+              <div class="mini-stat">出来高 <b class="${volCls}">${fmtNum(s.vol_ratio, 2)}倍</b></div>
+            </div>
+            ${extras.length ? `<div class="mini-extra">${extras.join('')}</div>` : ''}
+          </div>
+        `;
+      }).join('')}</div>`;
+      bindOpenModal(ovEl);
+
+      if (filteredOverlaps.length > state.overlapLimit) {
+        const remain = filteredOverlaps.length - state.overlapLimit;
+        ovMore.innerHTML = `<button type="button" id="ovShowAllBtn">すべて表示（残り ${remain}件）</button>`;
+        document.getElementById('ovShowAllBtn').addEventListener('click', () => {
+          state.overlapLimit = filteredOverlaps.length;
+          renderOverview();
+        });
+      } else if (filteredOverlaps.length > DEFAULT_OVERLAP_LIMIT) {
+        ovMore.innerHTML = `<button type="button" id="ovCollapseBtn">${DEFAULT_OVERLAP_LIMIT}件に戻す</button>`;
+        document.getElementById('ovCollapseBtn').addEventListener('click', () => {
+          state.overlapLimit = DEFAULT_OVERLAP_LIMIT;
+          renderOverview();
+        });
+      } else {
+        ovMore.innerHTML = '';
+      }
+    }
+
+    // Top 15
+    const top15Body = document.querySelector('#top15Table tbody');
+    const top15 = (state.fund?.top15_holdings || state.fund?.holdings?.slice(0, 15) || [])
+      .filter(matchesGlobal);
+    document.getElementById('top15Sub').textContent = state.fund
+      ? `基準日 ${state.fund.latest_date}${hasCash ? `（NAV比・現金 ${fmtPct(fSum.cash_ratio_pct, 2)}）` : ''}`
+      : '';
+    if (!top15.length) {
+      top15Body.innerHTML = '<tr><td colspan="6" class="empty-state">表示できる銘柄がありません。</td></tr>';
+    } else {
+      top15Body.innerHTML = top15.map((h, i) => {
+        const s = state.sigByCode.get(normCode(h.code));
+        return `
+          <tr class="row-click" data-open-code="${esc(h.code)}">
+            <td class="num">${esc(h.rank ?? (i + 1))}</td>
+            <td>
+              <div class="stock-cell-name"><span class="code-mono">${esc(h.code)}</span> ${esc(h.name)}</div>
+              <div class="stock-cell-sub">${getThemesHTML(h.themes)}</div>
+            </td>
+            <td>${esc(h.sector)}</td>
+            <td class="num"><b>${fmtPct(h.holding_ratio_pct, 3)}</b></td>
+            <td class="num">${fmtOku(h.market_value, 2)}</td>
+            <td>${s ? getSignalBadgesHTML(s) : '<span class="badge b-gray">-</span>'}</td>
+          </tr>
+        `;
+      }).join('');
+      bindOpenModal(top15Body);
+    }
+
+    // Pickup signals
+    const pickupEl = document.getElementById('pickupContainer');
+    const allSig = (state.signals?.items || []).filter((s) => {
+      if (state.heldOnly && !state.fundByCode.has(normCode(s.code))) return false;
+      return matchesGlobal(s);
+    });
+    const instTop = allSig.filter((s) => s.is_exit_inst).sort((a, b) => (b.vol_ratio || 0) - (a.vol_ratio || 0)).slice(0, 5);
+    const newRedTop = allSig.filter((s) => s.is_new_red).sort((a, b) => (b.turnover || 0) - (a.turnover || 0)).slice(0, 5);
+    if (!instTop.length && !newRedTop.length) {
+      pickupEl.innerHTML = '<div class="empty-state">該当するピックアップ銘柄はありません。</div>';
+    } else {
+      const renderGroup = (title, arr, emptyTxt) => `
+        <div style="margin-bottom:12px;">
+          <div style="font-size:12px;font-weight:700;color:var(--muted);margin-bottom:6px;">${title}</div>
+          ${arr.length ? `<div style="display:grid;gap:6px;">${arr.map((s) => {
+            const h = state.fundByCode.get(normCode(s.code));
+            const pctCls = isNum(s.pct_change) ? (s.pct_change > 0 ? 'pos' : (s.pct_change < 0 ? 'neg' : '')) : '';
+            return `
+              <div class="mini-card ${getSignalCardClass(s)}" data-open-code="${esc(s.code)}" style="padding:8px 10px;">
+                <div class="mini-top">
+                  <div class="mini-title-wrap">
+                    <span class="code-mono">${esc(s.code)}</span>
+                    <span class="mini-title">${esc(h?.name || s.name)}</span>
+                    ${h ? `<span class="badge b-blue" style="margin-left:4px;">2083 ${fmtPct(h.holding_ratio_pct, 2)}</span>` : ''}
+                  </div>
+                  ${getPrimaryBadgeHTML(s)}
+                </div>
+                <div class="mini-meta">
+                  <span>${esc(s.sector)}</span>
+                  <span>${fmtInt(s.close)}円 <span class="${pctCls}">(${fmtPct(s.pct_change, 1, true)})</span></span>
+                  <span>代金:${fmtNum(s.turnover, 1)}億</span>
+                  <span>出来高:<b class="${getVolClass(s.vol_ratio)}">${fmtNum(s.vol_ratio, 2)}倍</b></span>
+                  ${s.is_exit_inst && isNum(s.exit_days) ? `<span class="c-orange">離脱${s.exit_days}日</span>` : ''}
+                </div>
+              </div>
+            `;
+          }).join('')}</div>` : `<div class="card-sub">${emptyTxt}</div>`}
+        </div>
+      `;
+      pickupEl.innerHTML =
+        renderGroup('本命（離脱＋機関買い / 出来高倍率上位5件）', instTop, '該当なし') +
+        renderGroup('新規警戒入り（売買代金上位5件）', newRedTop, '該当なし');
+      bindOpenModal(pickupEl);
+    }
+  }
+
+  function buildAreaPaths(arr, xFn, yFn, baseY) {
+    const out = [];
+    let seg = [];
+    for (let i = 0; i < arr.length; i++) {
+      if (isNum(arr[i])) seg.push(i);
+      else {
+        if (seg.length >= 2) out.push(seg);
+        seg = [];
+      }
+    }
+    if (seg.length >= 2) out.push(seg);
+    return out.map((s) => {
+      const firstX = xFn(s[0]).toFixed(1);
+      const lastX = xFn(s[s.length - 1]).toFixed(1);
+      let d = `M${firstX},${baseY.toFixed(1)}`;
+      for (const idx of s) d += `L${xFn(idx).toFixed(1)},${yFn(arr[idx]).toFixed(1)}`;
+      d += `L${lastX},${baseY.toFixed(1)}Z`;
+      return d;
+    });
+  }
+
+  function renderFundHistoryChart(baseDate) {
+    const wrap = document.getElementById('fundChartContainer');
+    const titleEl = document.getElementById('fundChartTitle');
+    const hist = state.fund?.history || {};
+    const dates = Array.isArray(hist.dates) ? hist.dates : [];
+    const cashRatioArr = Array.isArray(hist.cash_ratio_pct) ? hist.cash_ratio_pct : [];
+    const cashJpyArr = Array.isArray(hist.cash_jpy) ? hist.cash_jpy : [];
+    const navArr = Array.isArray(hist.fund_nav) ? hist.fund_nav : [];
+    const eqArr = Array.isArray(hist.equity_value) ? hist.equity_value : [];
+
+    titleEl.textContent = dates.length
+      ? `ファンド資産・現金比率の推移（${dates[0]} 〜 ${dates[dates.length - 1]} / ${dates.length}営業日）`
+      : 'ファンド資産・現金比率の推移';
+
+    if (state.fundChartMode === 'hide') {
+      wrap.innerHTML = '';
+      wrap.classList.add('hidden');
+      return;
+    }
+    wrap.classList.remove('hidden');
+
+    const n = dates.length;
+    if (n < 2) {
+      wrap.innerHTML = '<div class="empty-state" style="padding:14px;">推移グラフには2営業日分以上のデータが必要です。</div>';
+      return;
+    }
+
+    const isCash = state.fundChartMode === 'cash';
+    const W = 1040, H = 195, pL = 56, pR = 16, pT = 14, pB = 24;
+    const innerW = W - pL - pR;
+    const innerH = H - pT - pB;
+    const xFn = (i) => pL + (i / (n - 1)) * innerW;
+
+    let seriesA, seriesB = null;
+    let legendHTML = '';
+    let yFmt;
+    let minV, maxV;
+
+    if (isCash) {
+      seriesA = cashRatioArr;
+      const valid = seriesA.filter(isNum);
+      if (!valid.length) {
+        wrap.innerHTML = '<div class="empty-state" style="padding:14px;">現金比率データが含まれていません。</div>';
+        return;
+      }
+      minV = 0;
+      maxV = Math.max(1.0, Math.max(...valid) * 1.18);
+      yFmt = (v) => v.toFixed(1) + '%';
+      legendHTML = `
+        <div class="chart-legend" style="margin:6px 0 2px;">
+          <span class="leg-item"><span class="leg-swatch" style="background:#0f766e;height:3px;"></span>現金比率 (%)</span>
+          <span class="leg-item"><span class="leg-swatch" style="background:#94a3b8;height:2px;"></span>選択中の比較基準日</span>
+          <span class="card-sub" style="margin-left:auto;">※欠損日は線を表示しません</span>
+        </div>
+      `;
+    } else {
+      seriesA = navArr.map((v) => isNum(v) ? v / 1e8 : null);
+      seriesB = eqArr.map((v) => isNum(v) ? v / 1e8 : null);
+      const valid = [...seriesA, ...seriesB].filter(isNum);
+      if (!valid.length) {
+        wrap.innerHTML = '<div class="empty-state" style="padding:14px;">NAV・株式評価額データが含まれていません。</div>';
+        return;
+      }
+      minV = Math.min(...valid);
+      maxV = Math.max(...valid);
+      const pad = Math.max((maxV - minV) * 0.12, 0.3);
+      minV = Math.max(0, minV - pad);
+      maxV += pad;
+      yFmt = (v) => v.toFixed(1) + '億';
+      legendHTML = `
+        <div class="chart-legend" style="margin:6px 0 2px;">
+          <span class="leg-item"><span class="leg-swatch" style="background:var(--primary);height:3px;"></span>純資産総額 NAV (億円)</span>
+          <span class="leg-item"><span class="leg-swatch" style="background:var(--orange);height:2px;"></span>株式評価額 (億円)</span>
+          <span class="leg-item"><span class="leg-swatch" style="background:#94a3b8;height:2px;"></span>選択中の比較基準日</span>
+        </div>
+      `;
+    }
+
+    const yFn = (v) => pT + ((maxV - v) / (maxV - minV)) * innerH;
+
+    let grid = '';
+    for (let g = 0; g <= 4; g++) {
+      const gv = minV + ((maxV - minV) * g) / 4;
+      const gy = yFn(gv).toFixed(1);
+      grid += `<line x1="${pL}" y1="${gy}" x2="${pL + innerW}" y2="${gy}" stroke="#e9eef5" stroke-width="1"/>`;
+      grid += `<text x="${pL - 6}" y="${Number(gy) + 3.5}" text-anchor="end" font-size="10.5" fill="#64748b">${yFmt(gv)}</text>`;
+    }
+
+    const tickIdx = Array.from(new Set([
+      0,
+      Math.floor((n - 1) / 4),
+      Math.floor((n - 1) / 2),
+      Math.floor(((n - 1) * 3) / 4),
+      n - 1,
+    ]));
+    const xLabels = tickIdx.map((ti) =>
+      `<text x="${xFn(ti).toFixed(1)}" y="${H - 5}" text-anchor="middle" font-size="10.5" fill="#64748b">${esc(dates[ti].slice(5).replace('-', '/'))}</text>`
+    ).join('');
+
+    let baseLineSVG = '';
+    const baseIdx = dates.indexOf(baseDate);
+    if (baseIdx >= 0 && baseIdx < n - 1) {
+      const bx = xFn(baseIdx).toFixed(1);
+      baseLineSVG = `<line x1="${bx}" y1="${pT}" x2="${bx}" y2="${pT + innerH}" stroke="#94a3b8" stroke-width="1.2" stroke-dasharray="4,3"/>`;
+    }
+
+    const areaPaths = isCash
+      ? buildAreaPaths(seriesA, xFn, yFn, pT + innerH)
+          .map((d) => `<path d="${d}" fill="rgba(15,118,110,0.11)"/>`).join('')
+      : '';
+
+    const lineA = `<path d="${buildLinePath(seriesA, xFn, yFn)}" fill="none" stroke="${isCash ? '#0f766e' : '#1a73e8'}" stroke-width="2.1"/>`;
+    const lineB = seriesB
+      ? `<path d="${buildLinePath(seriesB, xFn, yFn)}" fill="none" stroke="#e8710a" stroke-width="1.6" stroke-dasharray="5,3"/>`
+      : '';
+
+    // Latest point dot
+    let latestDot = '';
+    for (let i = n - 1; i >= 0; i--) {
+      if (isNum(seriesA[i])) {
+        latestDot = `<circle cx="${xFn(i).toFixed(1)}" cy="${yFn(seriesA[i]).toFixed(1)}" r="3.8" fill="${isCash ? '#0f766e' : '#1a73e8'}" stroke="#fff" stroke-width="1.5"/>`;
+        break;
+      }
+    }
+
+    wrap.innerHTML = `
+      ${legendHTML}
+      <div class="chart-box flat" id="fundChartBox">
+        <svg viewBox="0 0 ${W} ${H}" style="width:100%;height:auto;display:block;" id="fundChartSvg">
+          ${grid}
+          ${baseLineSVG}
+          ${areaPaths}
+          ${lineB}
+          ${lineA}
+          ${latestDot}
+          <line id="fundHoverGuide" x1="0" y1="${pT}" x2="0" y2="${pT + innerH}" stroke="#475569" stroke-width="1" stroke-dasharray="3,3" visibility="hidden"/>
+          ${xLabels}
+          <rect id="fundHoverOverlay" x="${pL}" y="${pT}" width="${innerW}" height="${innerH}" fill="transparent" style="cursor:crosshair;"/>
+        </svg>
+        <div class="chart-tooltip" id="fundChartTooltip"></div>
+      </div>
+    `;
+
+    const overlay = document.getElementById('fundHoverOverlay');
+    const guide = document.getElementById('fundHoverGuide');
+    const tip = document.getElementById('fundChartTooltip');
+    const box = document.getElementById('fundChartBox');
+
+    const move = (clientX, clientY) => {
+      const rect = overlay.getBoundingClientRect();
+      const ratio = Math.max(0, Math.min(1, (clientX - rect.left) / rect.width));
+      const idx = Math.round(ratio * (n - 1));
+      const gx = xFn(idx);
+      guide.setAttribute('x1', gx.toFixed(1));
+      guide.setAttribute('x2', gx.toFixed(1));
+      guide.setAttribute('visibility', 'visible');
+
+      const bRect = box.getBoundingClientRect();
+      tip.style.display = 'block';
+      tip.innerHTML = `<b>${esc(dates[idx])}</b>` +
+        `<br>現金比率: ${isNum(cashRatioArr[idx]) ? fmtPct(cashRatioArr[idx], 2) : '未取得'}` +
+        `<br>現金残高: ${isNum(cashJpyArr[idx]) ? fmtOku(cashJpyArr[idx], 2) + '円' : '未取得'}` +
+        `<br>純資産 NAV: ${isNum(navArr[idx]) ? fmtOku(navArr[idx], 2) + '円' : '-'}` +
+        `<br>株式評価額: ${isNum(eqArr[idx]) ? fmtOku(eqArr[idx], 2) + '円' : '-'}`;
+      const relX = clientX - bRect.left;
+      const left = relX > bRect.width * 0.65 ? relX - tip.offsetWidth - 12 : relX + 12;
+      tip.style.left = `${Math.max(8, left)}px`;
+      tip.style.top = `${Math.max(6, clientY - bRect.top - 30)}px`;
+    };
+    overlay.addEventListener('mousemove', (e) => move(e.clientX, e.clientY));
+    overlay.addEventListener('touchstart', (e) => {
+      if (e.touches[0]) move(e.touches[0].clientX, e.touches[0].clientY);
+    }, { passive: true });
+    overlay.addEventListener('touchmove', (e) => {
+      if (e.touches[0]) move(e.touches[0].clientX, e.touches[0].clientY);
+    }, { passive: true });
+    overlay.addEventListener('mouseleave', () => {
+      guide.setAttribute('visibility', 'hidden');
+      tip.style.display = 'none';
+    });
+  }
+
+  function renderFund() {
+    const noticeEl = document.getElementById('fundPeriodNotice');
+    const assetKpiEl = document.getElementById('fundAssetKpis');
+    const kpiEl = document.getElementById('fundKpis');
+    const tbody = document.querySelector('#fundTable tbody');
+    const monthlyBtn = document.querySelector('#fundPeriodButtons button[data-period="monthly"]');
+
+    if (!state.fund) {
+      noticeEl.innerHTML = '';
+      assetKpiEl.innerHTML = '';
+      kpiEl.innerHTML = '';
+      document.getElementById('fundChartContainer').innerHTML = '';
+      tbody.innerHTML = '<tr><td colspan="10" class="empty-state">fund_2083.json が未読込です。</td></tr>';
+      return;
+    }
+
+    if (monthlyBtn) monthlyBtn.classList.toggle('hidden', !state.fund.periods?.monthly);
+    const period = state.fund.periods?.[state.fundPeriod] || state.fund.periods?.daily;
+
+    if (state.fund.single_snapshot) {
+      noticeEl.innerHTML = `<div class="notice info">現在スナップショットは1日分（${esc(state.fund.latest_date)}）のみのため、前日比・週間・3週間累計の増減は0表示です。次回営業日以降の自動更新、または過去の2083.csvを <code>data/raw_2083/</code> に追加すると差分が表示されます。</div>`;
+    } else if (period?.is_partial) {
+      noticeEl.innerHTML = `<div class="notice">「${esc(period.label)}」は比較対象日数にまだ満たないため、最古日（${esc(period.base_date)}）との部分比較を表示しています。</div>`;
+    } else {
+      noticeEl.innerHTML = '';
+    }
+
+    const pSum = period?.summary || {};
+    const fSum = state.fund.summary || {};
+    const pLabel = period?.label || '比較';
+    const hasCash = Boolean(fSum.has_cash_data) || isNum(pSum.cash_ratio_pct);
+    const currNav = isNum(pSum.total_fund_value) ? pSum.total_fund_value : fSum.total_fund_value;
+    const currEq = isNum(pSum.total_equity_value) ? pSum.total_equity_value : fSum.total_equity_value;
+    const currCash = isNum(pSum.cash_jpy) ? pSum.cash_jpy : fSum.cash_jpy;
+    const currCR = isNum(pSum.cash_ratio_pct) ? pSum.cash_ratio_pct : fSum.cash_ratio_pct;
+
+    const navDiffPct = (isNum(pSum.nav_diff_jpy) && isNum(pSum.prev_total_fund_value) && pSum.prev_total_fund_value > 0)
+      ? (pSum.nav_diff_jpy / pSum.prev_total_fund_value) * 100
+      : null;
+    const navDiffCls = isNum(pSum.nav_diff_jpy) ? (pSum.nav_diff_jpy > 0 ? 'pos' : (pSum.nav_diff_jpy < 0 ? 'neg' : '')) : '';
+    const cashDiffCls = isNum(pSum.cash_diff_jpy) ? (pSum.cash_diff_jpy > 0 ? 'c-teal' : (pSum.cash_diff_jpy < 0 ? 'c-orange' : '')) : '';
+    const eqRatioTxt = (hasCash && isNum(currEq) && isNum(currNav) && currNav > 0)
+      ? ` / NAVの${((currEq / currNav) * 100).toFixed(1)}%`
+      : '';
+
+    assetKpiEl.innerHTML = `
+      <div class="kpi-card k-blue">
+        <div class="kpi-label">純資産総額 (NAV)</div>
+        <div class="kpi-value">${isNum(currNav) ? fmtOku(currNav, 2) + '<span style="font-size:13px;font-weight:600;margin-left:2px;">円</span>' : '-'}</div>
+        <div class="kpi-sub">${isNum(pSum.nav_diff_jpy) ? `${esc(pLabel)}: <span class="${navDiffCls}">${fmtYenSigned(pSum.nav_diff_jpy)}${isNum(navDiffPct) ? ` (${fmtPct(navDiffPct, 2, true)})` : ''}</span>` : `基準日 ${esc(state.fund.latest_date)}`}</div>
+      </div>
+      <div class="kpi-card k-slate">
+        <div class="kpi-label">株式評価額</div>
+        <div class="kpi-value">${isNum(currEq) ? fmtOku(currEq, 2) + '<span style="font-size:13px;font-weight:600;margin-left:2px;">円</span>' : '-'}</div>
+        <div class="kpi-sub">組入 ${fmtInt(pSum.total_holdings ?? fSum.total_holdings)}銘柄${eqRatioTxt}</div>
+      </div>
+      <div class="kpi-card k-teal">
+        <div class="kpi-label">手元現金残高</div>
+        <div class="kpi-value ${hasCash ? 'c-teal' : 'c-muted'}">${hasCash && isNum(currCash) ? fmtOku(currCash, 2) + '<span style="font-size:13px;font-weight:600;margin-left:2px;">円</span>' : '未取得'}</div>
+        <div class="kpi-sub">${hasCash && isNum(pSum.cash_diff_jpy) ? `${esc(pLabel)}: <span class="${cashDiffCls}">${fmtYenSigned(pSum.cash_diff_jpy)}</span>` : (hasCash && isNum(currCash) ? `${fmtInt(currCash)}円` : '※当日CSVに現金行なし')}</div>
+      </div>
+      <div class="kpi-card k-teal">
+        <div class="kpi-label">現金比率</div>
+        <div class="kpi-value ${hasCash && isNum(currCR) ? (currCR >= 5 ? 'c-orange' : 'c-teal') : 'c-muted'}">${hasCash && isNum(currCR) ? fmtPct(currCR, 2) : '未取得'}</div>
+        <div class="kpi-sub">${hasCash && isNum(pSum.cash_ratio_diff_pt) ? `${esc(pLabel)}: <b>${fmtPtSigned(pSum.cash_ratio_diff_pt, 2)}</b>（基準 ${fmtPct(pSum.prev_cash_ratio_pct, 2)}）` : '※履歴は下のグラフを参照'}</div>
+      </div>
+    `;
+
+    kpiEl.innerHTML = `
+      <div class="kpi-card k-slate"><div class="kpi-label">比較期間</div><div class="kpi-value" style="font-size:15px;">${esc(period?.base_date || '-')} → ${esc(period?.latest_date || '-')}</div><div class="kpi-sub">${esc(pLabel)}</div></div>
+      <div class="kpi-card k-green"><div class="kpi-label">増加</div><div class="kpi-value c-green">${fmtInt(pSum.increased_count)}</div></div>
+      <div class="kpi-card k-red"><div class="kpi-label">減少</div><div class="kpi-value c-red">${fmtInt(pSum.decreased_count)}</div></div>
+      <div class="kpi-card k-blue"><div class="kpi-label">新規組入</div><div class="kpi-value c-blue">${fmtInt(pSum.added_count)}</div></div>
+      <div class="kpi-card k-purple"><div class="kpi-label">完全除外</div><div class="kpi-value c-purple">${fmtInt(pSum.removed_count)}</div></div>
+    `;
+
+    renderFundHistoryChart(period?.base_date || '');
+
+    let rows = (period?.items || []).slice();
+    rows = rows.filter((it) => {
+      if (state.fundStatus === 'changed' && !(it.share_diff !== 0 || it.status === 'added' || it.status === 'removed')) return false;
+      if (state.fundStatus === 'increased' && !(it.share_diff > 0 && it.status !== 'added')) return false;
+      if (state.fundStatus === 'decreased' && !(it.share_diff < 0 && it.status !== 'removed')) return false;
+      if (state.fundStatus === 'added' && it.status !== 'added') return false;
+      if (state.fundStatus === 'removed' && it.status !== 'removed') return false;
+      return matchesGlobal(it);
+    });
+
+    const { col, dir } = state.fundSort;
+    rows.sort((a, b) => {
+      if (col === 'code' || col === 'name' || col === 'sector') {
+        const av = String(a[col] || ''), bv = String(b[col] || '');
+        return dir === 'asc' ? av.localeCompare(bv, 'ja') : bv.localeCompare(av, 'ja');
+      }
+      return cmpNullable(a[col], b[col], dir);
+    });
+
+    if (!rows.length) {
+      tbody.innerHTML = '<tr><td colspan="10" class="empty-state">条件に一致する銘柄がありません。</td></tr>';
+      return;
+    }
+
+    tbody.innerHTML = rows.map((it) => {
+      const s = state.sigByCode.get(normCode(it.code));
+      const diffCls = it.share_diff > 0 ? 'pos' : (it.share_diff < 0 ? 'neg' : '');
+      const diffStr = it.share_diff > 0 ? `+${fmtInt(it.share_diff)}` : fmtInt(it.share_diff);
+      const stTag = it.status === 'added'
+        ? ' <span class="badge b-blue">新規</span>'
+        : (it.status === 'removed' ? ' <span class="badge b-purple">除外</span>' : '');
+      return `
+        <tr class="row-click" data-open-code="${esc(it.code)}">
+          <td class="code-mono">${esc(it.code)}</td>
+          <td>
+            <div class="stock-cell-name">${esc(it.name)}${stTag}</div>
+            <div class="stock-cell-sub">${getThemesHTML(it.themes)}</div>
+          </td>
+          <td>${esc(it.sector)}</td>
+          <td class="num">${fmtInt(it.curr_shares)}</td>
+          <td class="num ${diffCls}">${diffStr}</td>
+          <td class="num ${diffCls}">${fmtPct(it.diff_pct, 1, true)}</td>
+          <td class="num"><b>${fmtPct(it.holding_ratio_pct, 3)}</b></td>
+          <td class="num">${fmtNum(it.price, 1)}</td>
+          <td class="num">${fmtOku(it.market_value, 2)}</td>
+          <td>${s ? getSignalBadgesHTML(s) : '<span class="badge b-gray">-</span>'}</td>
+        </tr>
+      `;
+    }).join('');
+    bindOpenModal(tbody);
+  }
+
+  function filterSignalsByCat(items, cat) {
+    if (cat === 'exit_inst') return items.filter((s) => s.is_exit_inst);
+    if (cat === 'exit_only') return items.filter((s) => s.is_exit);
+    if (cat === 'pre_break') return items.filter((s) => s.is_pre_break);
+    if (cat === 'new_red') return items.filter((s) => s.is_new_red);
+    if (cat === 'trend_inst') return items.filter((s) => s.is_trend_inst);
+    return items.slice();
+  }
+
+  function renderSignals() {
+    const allItems = state.signals?.items || [];
+    const baseFiltered = allItems.filter((s) => {
+      if (state.heldOnly && !state.fundByCode.has(normCode(s.code))) return false;
+      return matchesGlobal(s);
+    });
+
+    const cats = [
+      { key: 'exit_inst', label: '本命 (離脱+機関)', cls: 'p-red' },
+      { key: 'exit_only', label: '離脱済み (15日以内)', cls: 'p-orange' },
+      { key: 'pre_break', label: '明日予備軍', cls: '' },
+      { key: 'new_red', label: '新規警戒', cls: 'p-purple' },
+      { key: 'trend_inst', label: '完全上昇 (参考)', cls: 'p-green' },
+      { key: 'all', label: '全ユニーク', cls: 'p-dark' },
+    ];
+    const catWrap = document.getElementById('sigCategoryButtons');
+    catWrap.innerHTML = cats.map((c) => {
+      const cnt = filterSignalsByCat(baseFiltered, c.key).length;
+      const active = state.sigCat === c.key ? `active ${c.cls}` : '';
+      return `<button type="button" class="pill-btn ${active}" data-scat="${c.key}">${c.label} (${cnt})</button>`;
+    }).join('');
+    catWrap.querySelectorAll('button[data-scat]').forEach((b) => {
+      b.addEventListener('click', () => {
+        state.sigCat = b.dataset.scat;
+        state.sigLimit = 100;
+        renderSignals();
+      });
+    });
+
+    let rows = filterSignalsByCat(baseFiltered, state.sigCat);
+    const sortMode = state.sigSort;
+    if (sortMode === 'turnover_desc') rows.sort((a, b) => cmpNullable(a.turnover, b.turnover, 'desc'));
+    else if (sortMode === 'vol_desc') rows.sort((a, b) => cmpNullable(a.vol_ratio, b.vol_ratio, 'desc'));
+    else if (sortMode === 'pct_asc') rows.sort((a, b) => cmpNullable(a.pct_change, b.pct_change, 'asc'));
+    else if (sortMode === 'pct_desc') rows.sort((a, b) => cmpNullable(a.pct_change, b.pct_change, 'desc'));
+    else if (sortMode === 'exit_asc') rows.sort((a, b) => cmpNullable(a.exit_days, b.exit_days, 'asc'));
+    else if (sortMode === 'trigger_asc') rows.sort((a, b) => cmpNullable(a.trigger_pct, b.trigger_pct, 'asc'));
+    else if (sortMode === 'sig_desc') rows.sort((a, b) => cmpNullable(a.sig, b.sig, 'desc'));
+    else {
+      if (state.sigCat === 'exit_inst' || state.sigCat === 'trend_inst') {
+        rows.sort((a, b) => cmpNullable(a.vol_ratio, b.vol_ratio, 'desc'));
+      } else if (state.sigCat === 'exit_only') {
+        rows.sort((a, b) => cmpNullable(a.exit_days, b.exit_days, 'asc') || cmpNullable(a.turnover, b.turnover, 'desc'));
+      } else if (state.sigCat === 'pre_break') {
+        rows.sort((a, b) => cmpNullable(a.trigger_pct, b.trigger_pct, 'asc') || cmpNullable(a.turnover, b.turnover, 'desc'));
+      } else if (state.sigCat === 'new_red') {
+        rows.sort((a, b) => cmpNullable(a.turnover, b.turnover, 'desc'));
+      }
+    }
+
+    const total = rows.length;
+    const shown = rows.slice(0, state.sigLimit);
+    document.getElementById('sigFilterSummary').textContent = state.signals
+      ? `${total}件ヒット（表示中 ${shown.length}件） / 共通条件: 売買代金${state.signals.params?.min_turnover_oku ?? 10}億円以上・レッドゾーン=${state.signals.params?.red_zone_threshold ?? 5}以上・出来高急増=${state.signals.params?.volume_surge_ratio ?? 1.5}倍以上`
+      : 'signals.json が未読込です。';
+
+    const tbody = document.querySelector('#sigTable tbody');
+    if (!shown.length) {
+      tbody.innerHTML = '<tr><td colspan="9" class="empty-state">該当する銘柄がありません。</td></tr>';
+    } else {
+      tbody.innerHTML = shown.map((s) => {
+        const h = state.fundByCode.get(normCode(s.code));
+        const pctCls = isNum(s.pct_change) ? (s.pct_change > 0 ? 'pos' : (s.pct_change < 0 ? 'neg' : '')) : '';
+        const details = [];
+        if (s.is_exit && isNum(s.exit_days)) details.push(`離脱後${s.exit_days}日目`);
+        if (s.is_pre_break && isNum(s.trigger_price)) details.push(`目安 ${fmtInt(s.trigger_price)}円 (+${fmtNum(s.trigger_pct, 1)}%→${esc(s.next_sig)})`);
+        if (s.in_red_zone && isNum(s.days_in_red) && s.days_in_red > 0) details.push(`滞在${s.days_in_red}日`);
+        const sigText = isNum(s.prev_sig) ? `${s.prev_sig} → ${s.sig}` : `${s.sig}/10`;
+        const sigColor = s.in_red_zone ? 'neg' : (s.sig <= 2 ? 'pos' : '');
+        return `
+          <tr class="row-click" data-open-code="${esc(s.code)}">
+            <td>
+              <div class="stock-cell-name">
+                <span class="code-mono">${esc(s.code)}</span> ${esc(h?.name || s.name)}
+                ${h ? '<span class="badge b-blue">2083</span>' : ''}
+              </div>
+              <div class="stock-cell-sub">${getSignalBadgesHTML(s)} ${getThemesHTML(h?.themes?.length ? h.themes : s.themes)}</div>
+            </td>
+            <td>
+              <div>${esc(s.sector)}</div>
+              <div class="stock-cell-sub">${esc(s.market)}</div>
+            </td>
+            <td class="num">${fmtInt(s.close)}円</td>
+            <td class="num ${pctCls}">${fmtPct(s.pct_change, 1, true)}</td>
+            <td class="num ${sigColor}">${sigText}${getSigMeterHTML(s)}</td>
+            <td style="font-size:12px;">${details.join(' / ') || '-'}${s.has_chart ? ' <span title="チャートあり">📈</span>' : ''}</td>
+            <td class="num">${fmtNum(s.turnover, 1)}億</td>
+            <td class="num"><span class="${getVolClass(s.vol_ratio)}">${fmtNum(s.vol_ratio, 2)}倍</span></td>
+            <td class="num">${h ? `<b>${fmtPct(h.holding_ratio_pct, 3)}</b>` : '-'}</td>
+          </tr>
+        `;
+      }).join('');
+      bindOpenModal(tbody);
+    }
+
+    const moreWrap = document.getElementById('sigMoreWrap');
+    if (total > shown.length) {
+      moreWrap.innerHTML = `<button type="button" id="sigShowMoreBtn">さらに表示（残り ${total - shown.length}件）</button> <button type="button" id="sigShowAllBtn">すべて表示</button>`;
+      document.getElementById('sigShowMoreBtn').addEventListener('click', () => { state.sigLimit += 100; renderSignals(); });
+      document.getElementById('sigShowAllBtn').addEventListener('click', () => { state.sigLimit = total; renderSignals(); });
+    } else {
+      moreWrap.innerHTML = '';
+    }
+  }
+
+  function renderSectorTheme() {
+    const isTheme = state.stMode === 'theme';
+    document.getElementById('stHeading').textContent = isTheme ? 'テーマ別 クロス集計' : '東証33業種別 クロス集計';
+    document.getElementById('stNote').textContent = isTheme
+      ? '行をクリックすると該当テーマで全タブを絞り込みます。'
+      : '行をクリックすると該当業種で全タブを絞り込みます。';
+    document.getElementById('stFootnote').textContent = isTheme
+      ? '※1銘柄に複数テーマが紐づくため2083比率の合計は100%を超えます。またシグナル側のテーマ集計は data/sector_theme_map.json 登録銘柄が対象です。'
+      : '※シグナル側の集計対象は、直近売買代金が設定値以上の全銘柄です。';
+
+    const map = new Map();
+    const ensure = (k) => {
+      if (!map.has(k)) {
+        map.set(k, {
+          key: k,
+          fund_count: 0,
+          fund_ratio: 0,
+          fund_value: 0,
+          active_red: 0,
+          new_red: 0,
+          pre_break: 0,
+          exit_count: 0,
+          exit_inst: 0,
+          trend_inst: 0,
+          exit_rate: 0,
+        });
+      }
+      return map.get(k);
+    };
+
+    if (state.fund && Array.isArray(state.fund.holdings)) {
+      for (const h of state.fund.holdings) {
+        const keys = isTheme ? (Array.isArray(h.themes) && h.themes.length ? h.themes : ['未分類']) : [h.sector || '未分類'];
+        for (const k of keys) {
+          const row = ensure(k);
+          row.fund_count += 1;
+          row.fund_ratio += (h.holding_ratio_pct || 0);
+          row.fund_value += (h.market_value || 0);
+        }
+      }
+    }
+
+    const sigArr = isTheme ? (state.signals?.theme_summary || []) : (state.signals?.sector_summary || []);
+    for (const s of sigArr) {
+      const k = isTheme ? s.theme : s.sector;
+      const row = ensure(k);
+      row.active_red = s.active_red_count || 0;
+      row.new_red = s.new_red_count || 0;
+      row.pre_break = s.pre_break_count || 0;
+      row.exit_count = s.exit_count || 0;
+      row.exit_inst = s.exit_inst_count || 0;
+      row.trend_inst = s.trend_inst_count || 0;
+      row.exit_rate = s.exit_rate_pct || 0;
+    }
+
+    let rows = Array.from(map.values());
+    if (state.search) {
+      const q = state.search.toLowerCase();
+      rows = rows.filter((r) => r.key.toLowerCase().includes(q));
+    }
+
+    const { col, dir } = state.stSort;
+    rows.sort((a, b) => {
+      if (col === 'key') return dir === 'asc' ? a.key.localeCompare(b.key, 'ja') : b.key.localeCompare(a.key, 'ja');
+      return cmpNullable(a[col], b[col], dir);
+    });
+
+    const maxFund = Math.max(1, ...rows.map((r) => r.fund_ratio));
+    const maxSig = Math.max(1, ...rows.map((r) => r.active_red + r.exit_count));
+
+    const chartEl = document.getElementById('stBarChart');
+    const chartRows = rows.slice(0, 14);
+    chartEl.innerHTML = chartRows.map((r) => {
+      const fW = (r.fund_ratio / maxFund) * 100;
+      const redW = (r.active_red / maxSig) * 100;
+      const exW = (r.exit_count / maxSig) * 100;
+      return `
+        <div class="st-bar-row" data-st-pick="${esc(r.key)}" title="クリックで絞り込み">
+          <div class="st-bar-label">${esc(r.key)}</div>
+          <div style="display:grid;gap:3px;">
+            <div class="st-bar-stack"><div class="bar-fill" style="width:${fW.toFixed(1)}%;background:var(--primary);"></div></div>
+            <div class="st-bar-stack">
+              <div style="width:${redW.toFixed(1)}%;background:var(--red);"></div>
+              <div style="width:${exW.toFixed(1)}%;background:var(--orange);"></div>
+            </div>
+          </div>
+          <div class="st-bar-val">${fmtPct(r.fund_ratio, 1)} / 赤${r.active_red}・抜${r.exit_count}</div>
+        </div>
+      `;
+    }).join('');
+
+    const tbody = document.querySelector('#stTable tbody');
+    if (!rows.length) {
+      tbody.innerHTML = '<tr><td colspan="10" class="empty-state">表示できる集計データがありません。</td></tr>';
+    } else {
+      tbody.innerHTML = rows.map((r) => `
+        <tr class="row-click" data-st-pick="${esc(r.key)}">
+          <td style="font-weight:700;">${esc(r.key)}</td>
+          <td class="num">${fmtInt(r.fund_count)}</td>
+          <td class="num"><b>${fmtPct(r.fund_ratio, 2)}</b></td>
+          <td class="num">${fmtOku(r.fund_value, 2)}</td>
+          <td class="num ${r.active_red ? 'neg' : ''}">${fmtInt(r.active_red)}</td>
+          <td class="num">${fmtInt(r.new_red)}</td>
+          <td class="num">${fmtInt(r.pre_break)}</td>
+          <td class="num">${fmtInt(r.exit_count)}</td>
+          <td class="num ${r.exit_inst ? 'c-red' : ''}"><b>${fmtInt(r.exit_inst)}</b></td>
+          <td class="num">${fmtPct(r.exit_rate, 1)}</td>
+        </tr>
+      `).join('');
+    }
+
+    const bindPick = (root) => {
+      root.querySelectorAll('[data-st-pick]').forEach((el) => {
+        el.addEventListener('click', () => {
+          const val = el.dataset.stPick;
+          if (state.stMode === 'theme') state.themeFilter = val;
+          else state.sectorFilter = val;
+          state.sigLimit = 100;
+          state.overlapLimit = DEFAULT_OVERLAP_LIMIT;
+          switchTab('signals');
+        });
+      });
+    };
+    bindPick(chartEl);
+    bindPick(tbody);
+  }
+
+  function renderAll(mode) {
+    renderHeader(mode);
+    renderActiveFilters();
+    renderOverview();
+    renderFund();
+    renderSignals();
+    renderSectorTheme();
+  }
+
+  function switchTab(tab) {
+    state.activeTab = tab;
+    document.querySelectorAll('.tab-btn').forEach((b) => b.classList.toggle('active', b.dataset.tab === tab));
+    ['overview', 'fund', 'signals', 'sector'].forEach((t) => {
+      document.getElementById(`tab-${t}`).classList.toggle('hidden', t !== tab);
+    });
+  }
+
+  // ---------- Modal & SVG Charts ----------
+  function bindOpenModal(root) {
+    root.querySelectorAll('[data-open-code]').forEach((el) => {
+      el.addEventListener('click', () => openDetailModal(el.dataset.openCode));
+    });
+  }
+
+  function buildLinePath(arr, xFn, yFn) {
+    let d = '';
+    let drawing = false;
+    for (let i = 0; i < arr.length; i++) {
+      const v = arr[i];
+      if (!isNum(v)) { drawing = false; continue; }
+      const x = xFn(i).toFixed(1);
+      const y = yFn(v).toFixed(1);
+      d += drawing ? `L${x},${y}` : `M${x},${y}`;
+      drawing = true;
+    }
+    return d;
+  }
+
+  function renderSignalChartSVG(s) {
+    const dates = s.hist_dates || [];
+    const close = s.hist_close || [];
+    const ma20 = s.hist_ma20 || [];
+    const ma60 = s.hist_ma60 || [];
+    const sigs = s.hist_sig || [];
+    const n = close.length;
+    if (n < 2) return '<div class="empty-state">チャート履歴データが不足しています。</div>';
+
+    const th = state.signals?.params?.red_zone_threshold ?? 5;
+    const W = 820, H = 260, pL = 56, pR = 16, pT = 16, pB = 26;
+    const innerW = W - pL - pR;
+    const innerH = H - pT - pB;
+
+    const vals = [];
+    for (const arr of [close, ma20, ma60]) {
+      for (const v of arr) if (isNum(v)) vals.push(v);
+    }
+    if (s.is_pre_break && isNum(s.trigger_price)) vals.push(s.trigger_price);
+    let minV = Math.min(...vals);
+    let maxV = Math.max(...vals);
+    const pad = Math.max((maxV - minV) * 0.08, 1);
+    minV -= pad; maxV += pad;
+
+    const xFn = (i) => pL + (i / (n - 1)) * innerW;
+    const yFn = (v) => pT + ((maxV - v) / (maxV - minV)) * innerH;
+    const stepW = innerW / (n - 1);
+
+    let spans = '';
+    let inRed = false, start = 0;
+    for (let i = 0; i < n; i++) {
+      const r = isNum(sigs[i]) && sigs[i] >= th;
+      if (r && !inRed) { inRed = true; start = i; }
+      else if (!r && inRed) {
+        inRed = false;
+        const x1 = Math.max(pL, xFn(start) - stepW / 2);
+        const x2 = Math.min(pL + innerW, xFn(i - 1) + stepW / 2);
+        spans += `<rect x="${x1.toFixed(1)}" y="${pT}" width="${Math.max(1, x2 - x1).toFixed(1)}" height="${innerH}" fill="rgba(217,48,37,0.14)"/>`;
+      }
+    }
+    if (inRed) {
+      const x1 = Math.max(pL, xFn(start) - stepW / 2);
+      spans += `<rect x="${x1.toFixed(1)}" y="${pT}" width="${Math.max(1, pL + innerW - x1).toFixed(1)}" height="${innerH}" fill="rgba(217,48,37,0.14)"/>`;
+    }
+
+    let grid = '';
+    for (let g = 0; g <= 4; g++) {
+      const gv = minV + ((maxV - minV) * g) / 4;
+      const gy = yFn(gv).toFixed(1);
+      grid += `<line x1="${pL}" y1="${gy}" x2="${pL + innerW}" y2="${gy}" stroke="#edf0f5" stroke-width="1"/>`;
+      grid += `<text x="${pL - 6}" y="${Number(gy) + 4}" text-anchor="end" font-size="10.5" fill="#64748b">${Math.round(gv).toLocaleString('ja-JP')}</text>`;
+    }
+
+    const tickIdx = Array.from(new Set([0, Math.floor(n / 4), Math.floor(n / 2), Math.floor((n * 3) / 4), n - 1]));
+    const xLabels = tickIdx.map((ti) =>
+      `<text x="${xFn(ti).toFixed(1)}" y="${H - 6}" text-anchor="middle" font-size="10.5" fill="#64748b">${esc(dates[ti])}</text>`
+    ).join('');
+
+    let triggerSVG = '';
+    if (s.is_pre_break && isNum(s.trigger_price)) {
+      const ty = yFn(s.trigger_price).toFixed(1);
+      triggerSVG = `<line x1="${pL}" y1="${ty}" x2="${pL + innerW}" y2="${ty}" stroke="#188038" stroke-width="1.3" stroke-dasharray="5,4"/>
+        <text x="${pL + innerW - 2}" y="${Number(ty) - 4}" text-anchor="end" font-size="10" font-weight="700" fill="#188038">離脱目安 ${fmtInt(s.trigger_price)}円</text>`;
+    }
+
+    let exitMarker = '';
+    if (s.is_exit && isNum(s.exit_days)) {
+      const idx = n - 1 - (s.exit_days - 1);
+      if (idx >= 0 && idx < n && isNum(close[idx])) {
+        exitMarker = `<circle cx="${xFn(idx).toFixed(1)}" cy="${yFn(close[idx]).toFixed(1)}" r="4.5" fill="#d93025" stroke="#fff" stroke-width="1.5"/>`;
+      }
+    }
+
+    const SH = 86, spT = 10, spB = 20, sInnerH = SH - spT - spB;
+    const barW = Math.max(2, stepW * 0.65);
+    let sigBars = '';
+    for (let i = 0; i < n; i++) {
+      const v = isNum(sigs[i]) ? sigs[i] : 0;
+      const bh = (v / 10) * sInnerH;
+      const by = spT + (sInnerH - bh);
+      const col = v >= th ? '#d93025' : '#1a73e8';
+      sigBars += `<rect x="${(xFn(i) - barW / 2).toFixed(1)}" y="${by.toFixed(1)}" width="${barW.toFixed(1)}" height="${Math.max(1, bh).toFixed(1)}" fill="${col}" opacity="0.82"/>`;
+    }
+    const thY = (spT + sInnerH * (1 - th / 10)).toFixed(1);
+
+    return `
+      <div class="chart-box" id="priceChartBox">
+        <div class="chart-legend">
+          <span class="leg-item"><span class="leg-box"></span>レッドゾーン(警戒${th}+)</span>
+          <span class="leg-item"><span class="leg-swatch" style="background:#16202e;"></span>終値</span>
+          <span class="leg-item"><span class="leg-swatch" style="background:#1a73e8;"></span>20日線</span>
+          <span class="leg-item"><span class="leg-swatch" style="background:#e8710a;"></span>60日線</span>
+          ${s.is_pre_break && isNum(s.trigger_price) ? '<span class="leg-item"><span class="leg-swatch" style="background:#188038;"></span>離脱目安価格</span>' : ''}
+        </div>
+        <svg viewBox="0 0 ${W} ${H}" style="width:100%;height:auto;display:block;" id="priceSvg">
+          ${grid}
+          ${spans}
+          ${triggerSVG}
+          <path d="${buildLinePath(ma60, xFn, yFn)}" fill="none" stroke="#e8710a" stroke-width="1.3" stroke-dasharray="2,3"/>
+          <path d="${buildLinePath(ma20, xFn, yFn)}" fill="none" stroke="#1a73e8" stroke-width="1.4" stroke-dasharray="5,3"/>
+          <path d="${buildLinePath(close, xFn, yFn)}" fill="none" stroke="#16202e" stroke-width="2"/>
+          ${exitMarker}
+          <line id="hoverGuide" x1="0" y1="${pT}" x2="0" y2="${pT + innerH}" stroke="#64748b" stroke-width="1" stroke-dasharray="3,3" visibility="hidden"/>
+          ${xLabels}
+          <rect id="hoverOverlay" x="${pL}" y="${pT}" width="${innerW}" height="${innerH}" fill="transparent" style="cursor:crosshair;"/>
+        </svg>
+        <div class="chart-tooltip" id="chartTooltip"></div>
+      </div>
+      <div class="chart-box">
+        <div class="card-sub" style="margin-bottom:2px;font-weight:700;">10項目警戒シグナル推移（赤ライン=${th}以上がレッドゾーン）</div>
+        <svg viewBox="0 0 ${W} ${SH}" style="width:100%;height:auto;display:block;">
+          <line x1="${pL}" y1="${spT}" x2="${pL + innerW}" y2="${spT}" stroke="#edf0f5"/>
+          <line x1="${pL}" y1="${thY}" x2="${pL + innerW}" y2="${thY}" stroke="#d93025" stroke-width="1.1" stroke-dasharray="4,3"/>
+          <text x="${pL - 6}" y="${Number(thY) + 3.5}" text-anchor="end" font-size="10" fill="#d93025" font-weight="700">${th}</text>
+          <text x="${pL - 6}" y="${spT + 4}" text-anchor="end" font-size="10" fill="#64748b">10</text>
+          <text x="${pL - 6}" y="${spT + sInnerH + 2}" text-anchor="end" font-size="10" fill="#64748b">0</text>
+          ${sigBars}
+          ${tickIdx.map((ti) => `<text x="${xFn(ti).toFixed(1)}" y="${SH - 4}" text-anchor="middle" font-size="10" fill="#64748b">${esc(dates[ti])}</text>`).join('')}
+        </svg>
+      </div>
+    `;
+  }
+
+  function renderFundHistoryBlock(code) {
+    const hist = state.fund?.history?.stocks?.[code];
+    const dates = state.fund?.history?.dates || [];
+    if (!hist || !dates.length) return '';
+    const rows = dates.map((d, i) => `
+      <tr>
+        <td>${esc(d)}</td>
+        <td class="num">${fmtInt(hist.shares?.[i])}</td>
+        <td class="num">${fmtPct(hist.holding_ratio_pct?.[i], 3)}</td>
+        <td class="num">${fmtNum(hist.price?.[i], 1)}</td>
+      </tr>
+    `).reverse().slice(0, 15).join('');
+    return `
+      <div class="card" style="margin-top:8px;">
+        <div class="card-head" style="margin-bottom:6px;">
+          <h2 style="font-size:13.5px;">2083 保有推移（直近最大15件）</h2>
+          <span class="card-sub">保存日数: ${dates.length}日</span>
+        </div>
+        <div class="table-wrap">
+          <table class="compact">
+            <thead><tr><th>基準日</th><th class="num">株数</th><th class="num">比率</th><th class="num">基準株価</th></tr></thead>
+            <tbody>${rows}</tbody>
+          </table>
+        </div>
+      </div>
+    `;
+  }
+
+  function openDetailModal(rawCode) {
+    const code = normCode(rawCode);
+    const s = state.sigByCode.get(code) || null;
+    const h = state.fundByCode.get(code) || null;
+    const hd = state.fundDailyByCode.get(code) || null;
+    if (!s && !h) return;
+
+    const name = h?.name || s?.name || code;
+    const sector = h?.sector || s?.sector || '-';
+    const themes = (h?.themes?.length ? h.themes : s?.themes) || [];
+
+    document.getElementById('modalTitle').textContent = `[${code}] ${name}`;
+    document.getElementById('modalBadges').innerHTML = [
+      `<span class="badge b-gray">${esc(sector)}</span>`,
+      s?.market ? `<span class="badge b-gray">${esc(s.market)}</span>` : '',
+      h ? `<span class="badge b-blue">2083保有 ${fmtPct(h.holding_ratio_pct, 3)}</span>` : '',
+      s ? getSignalBadgesHTML(s) : '<span class="badge b-gray">スクリーニング対象外</span>',
+      ...themes.map((t) => `<span class="theme-tag">${esc(t)}</span>`),
+    ].filter(Boolean).join(' ');
+
+    const metrics = [];
+    if (s) {
+      metrics.push(
+        { l: '終値', v: `${fmtInt(s.close)}円` },
+        { l: '前日比', v: fmtPct(s.pct_change, 1, true), c: s.pct_change > 0 ? 'pos' : (s.pct_change < 0 ? 'neg' : '') },
+        { l: 'シグナル', v: isNum(s.prev_sig) ? `${s.prev_sig} → ${s.sig}/10` : `${s.sig}/10`, c: s.in_red_zone ? 'neg' : '' },
+        { l: '売買代金', v: `${fmtNum(s.turnover, 1)}億` },
+        { l: '出来高倍率', v: `${fmtNum(s.vol_ratio, 2)}倍`, c: getVolClass(s.vol_ratio) },
+      );
+      if (s.is_exit && isNum(s.exit_days)) metrics.push({ l: '離脱経過', v: `${s.exit_days}営業日目`, c: 'c-orange' });
+      if (s.is_pre_break && isNum(s.trigger_price)) metrics.push({ l: '翌営業日離脱目安', v: `${fmtInt(s.trigger_price)}円 (+${fmtNum(s.trigger_pct, 1)}%)`, c: 'c-blue' });
+      if (s.in_red_zone && isNum(s.days_in_red)) metrics.push({ l: '連続レッドゾーン', v: `${s.days_in_red}営業日`, c: 'neg' });
+    }
+    if (h) {
+      metrics.push(
+        { l: '2083保有株数', v: fmtInt(h.shares) },
+        { l: '2083評価額', v: fmtOku(h.market_value, 2) },
+        { l: '2083前日比株数', v: hd ? (hd.share_diff > 0 ? `+${fmtInt(hd.share_diff)}` : fmtInt(hd.share_diff)) : '-' },
+      );
+    }
+
+    const bodyEl = document.getElementById('modalBody');
+    bodyEl.innerHTML = `
+      <div class="modal-metrics">
+        ${metrics.map((m) => `<div class="metric-box"><div class="ml">${esc(m.l)}</div><div class="mv ${m.c || ''}">${esc(m.v)}</div></div>`).join('')}
+      </div>
+      ${s && s.has_chart ? renderSignalChartSVG(s) : '<div class="notice info">この銘柄の45日チャート履歴は現在の signals.json に含まれていません（対象外またはチャート上限超過）。</div>'}
+      ${h ? renderFundHistoryBlock(h.code) : ''}
+    `;
+
+    if (s && s.has_chart && (s.hist_close || []).length >= 2) {
+      const overlay = document.getElementById('hoverOverlay');
+      const guide = document.getElementById('hoverGuide');
+      const tip = document.getElementById('chartTooltip');
+      const box = document.getElementById('priceChartBox');
+      const n = s.hist_close.length;
+      const pL = 56, pR = 16, W = 820, innerW = W - pL - pR;
+      const move = (clientX, clientY) => {
+        const rect = overlay.getBoundingClientRect();
+        const ratio = Math.max(0, Math.min(1, (clientX - rect.left) / rect.width));
+        const idx = Math.round(ratio * (n - 1));
+        const gx = pL + (idx / (n - 1)) * innerW;
+        guide.setAttribute('x1', gx.toFixed(1));
+        guide.setAttribute('x2', gx.toFixed(1));
+        guide.setAttribute('visibility', 'visible');
+
+        const bRect = box.getBoundingClientRect();
+        tip.style.display = 'block';
+        tip.innerHTML = `<b>${esc(s.hist_dates[idx])}</b><br>終値: ${fmtNum(s.hist_close[idx], 1)}円<br>20日線: ${fmtNum(s.hist_ma20?.[idx], 1)}<br>60日線: ${fmtNum(s.hist_ma60?.[idx], 1)}<br>シグナル: ${esc(s.hist_sig?.[idx] ?? '-')}/10`;
+        const relX = clientX - bRect.left;
+        const left = relX > bRect.width * 0.62 ? relX - tip.offsetWidth - 12 : relX + 12;
+        tip.style.left = `${Math.max(8, left)}px`;
+        tip.style.top = `${Math.max(8, clientY - bRect.top - 24)}px`;
+      };
+      overlay.addEventListener('mousemove', (e) => move(e.clientX, e.clientY));
+      overlay.addEventListener('touchstart', (e) => {
+        if (e.touches[0]) move(e.touches[0].clientX, e.touches[0].clientY);
+      }, { passive: true });
+      overlay.addEventListener('touchmove', (e) => {
+        if (e.touches[0]) move(e.touches[0].clientX, e.touches[0].clientY);
+      }, { passive: true });
+      overlay.addEventListener('mouseleave', () => {
+        guide.setAttribute('visibility', 'hidden');
+        tip.style.display = 'none';
+      });
+    }
+
+    document.getElementById('detailModal').classList.add('open');
+  }
+
+  function closeModal() {
+    document.getElementById('detailModal').classList.remove('open');
+  }
+
+  // ---------- Event Binding ----------
+  document.querySelectorAll('.tab-btn').forEach((btn) => {
+    btn.addEventListener('click', () => switchTab(btn.dataset.tab));
+  });
+  document.getElementById('reloadBtn').addEventListener('click', loadAllData);
+  document.getElementById('manualFileInput').addEventListener('change', (e) => {
+    handleManualFiles(e.target.files);
+    e.target.value = '';
+  });
+  document.getElementById('searchInput').addEventListener('input', (e) => {
+    state.search = e.target.value.trim();
+    state.sigLimit = 100;
+    state.overlapLimit = DEFAULT_OVERLAP_LIMIT;
+    renderAll();
+  });
+  document.getElementById('heldOnlyCheck').addEventListener('change', (e) => {
+    state.heldOnly = e.target.checked;
+    state.sigLimit = 100;
+    renderAll();
+  });
+  document.getElementById('overlapSortSelect').addEventListener('change', (e) => {
+    state.overlapSort = e.target.value;
+    renderOverview();
+  });
+  document.querySelectorAll('#fundPeriodButtons button').forEach((b) => {
+    b.addEventListener('click', () => {
+      state.fundPeriod = b.dataset.period;
+      document.querySelectorAll('#fundPeriodButtons button').forEach((x) => x.classList.toggle('active', x === b));
+      renderFund();
+    });
+  });
+  document.querySelectorAll('#fundStatusButtons button').forEach((b) => {
+    b.addEventListener('click', () => {
+      state.fundStatus = b.dataset.fstatus;
+      document.querySelectorAll('#fundStatusButtons button').forEach((x) => x.classList.toggle('active', x === b));
+      renderFund();
+    });
+  });
+  document.querySelectorAll('#fundChartModeButtons button').forEach((b) => {
+    b.addEventListener('click', () => {
+      state.fundChartMode = b.dataset.fcmode;
+      document.querySelectorAll('#fundChartModeButtons button').forEach((x) => {
+        x.classList.toggle('active', x === b);
+        x.classList.toggle('p-teal', x === b && b.dataset.fcmode === 'cash');
+      });
+      const period = state.fund?.periods?.[state.fundPeriod] || state.fund?.periods?.daily;
+      renderFundHistoryChart(period?.base_date || '');
+    });
+  });
+  document.querySelectorAll('#fundTable th.sortable').forEach((th) => {
+    th.addEventListener('click', () => {
+      const c = th.dataset.fsort;
+      if (state.fundSort.col === c) state.fundSort.dir = state.fundSort.dir === 'asc' ? 'desc' : 'asc';
+      else state.fundSort = { col: c, dir: ['code', 'name', 'sector'].includes(c) ? 'asc' : 'desc' };
+      renderFund();
+    });
+  });
+  document.getElementById('sigSortSelect').addEventListener('change', (e) => {
+    state.sigSort = e.target.value;
+    renderSignals();
+  });
+  document.querySelectorAll('#stModeButtons button').forEach((b) => {
+    b.addEventListener('click', () => {
+      state.stMode = b.dataset.stmode;
+      document.querySelectorAll('#stModeButtons button').forEach((x) => x.classList.toggle('active', x === b));
+      renderSectorTheme();
+    });
+  });
+  document.querySelectorAll('#stTable th.sortable').forEach((th) => {
+    th.addEventListener('click', () => {
+      const c = th.dataset.stsort;
+      if (state.stSort.col === c) state.stSort.dir = state.stSort.dir === 'asc' ? 'desc' : 'asc';
+      else state.stSort = { col: c, dir: c === 'key' ? 'asc' : 'desc' };
+      renderSectorTheme();
+    });
+  });
+  document.getElementById('modalCloseBtn').addEventListener('click', closeModal);
+  document.getElementById('detailModal').addEventListener('click', (e) => {
+    if (e.target.id === 'detailModal') closeModal();
+  });
+  document.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape') closeModal();
+  });
+
+  // Boot
+  loadAllData();
+})();
+</script>
+</body>
+</html>
