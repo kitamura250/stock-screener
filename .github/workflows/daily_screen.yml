@@ -5,18 +5,51 @@ on:
     - cron: '43 7 * * 1-5' # 日本時間 16:43（月〜金）
   workflow_dispatch:
 
+permissions:
+  contents: write
+
+concurrency:
+  group: daily-tse-screening
+  cancel-in-progress: false
+
 jobs:
   screen:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-python@v5
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
         with:
           python-version: '3.11'
-      - run: sudo apt-get update && sudo apt-get install -y fonts-noto-cjk
-      - run: pip install yfinance pandas numpy requests openpyxl xlrd matplotlib
-      - env:
+
+      - name: Install Japanese font
+        run: sudo apt-get update && sudo apt-get install -y fonts-noto-cjk
+
+      - name: Install Python packages
+        run: pip install yfinance pandas numpy requests openpyxl xlrd matplotlib
+
+      - name: Run stock screening and export signals.json
+        env:
           GMAIL_USER: ${{ secrets.GMAIL_USER }}
           GMAIL_APP_PASSWORD: ${{ secrets.GMAIL_APP_PASS }}
           TO_EMAIL: ${{ secrets.TO_EMAIL }}
         run: python screener.py
+
+      - name: Commit and push updated signals.json
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          if [ ! -f data/signals.json ]; then
+            echo "data/signals.json が見つからないためスキップします。"
+            exit 0
+          fi
+          git add data/signals.json
+          if git diff --cached --quiet; then
+            echo "変更がないためコミットをスキップします。"
+            exit 0
+          fi
+          git commit -m "chore: update signals data ($(TZ=Asia/Tokyo date '+%Y-%m-%d %H:%M JST'))"
+          git pull --rebase origin "$GITHUB_REF_NAME"
+          git push
