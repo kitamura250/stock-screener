@@ -1,57 +1,62 @@
-name: Daily TSE Stock Screening
+name: Daily TSE & 2083 Sync
 
 on:
   schedule:
-    - cron: '43 7 * * 1-5' # 日本時間 16:43（月〜金）
-    - cron: '23 8 * * 1-5' # 日本時間 17:23（月〜金・予備）
+    - cron: '0 10 * * 1-5'   # 日本時間 19:00（月〜金）
+    - cron: '43 10 * * 1-5'  # 日本時間 19:43（月〜金・予備）
   workflow_dispatch:
 
 permissions:
   contents: write
 
 concurrency:
-  group: daily-tse-screening
+  group: daily-tse-2083-sync
   cancel-in-progress: false
 
 env:
-  SEND_EMAIL: 'false' # 'true' に変えるだけでフォント導入・matplotlib導入・グラフ生成・メール送信を再開
+  TZ: Asia/Tokyo
+  SEND_EMAIL: 'false'
 
 jobs:
-  screen:
+  sync:
     runs-on: ubuntu-latest
+    timeout-minutes: 20
+
     steps:
       - name: Checkout repository
         uses: actions/checkout@v4
 
-      - name: Check if already updated today
+      - name: Check today's update status
         id: check
         if: github.event_name == 'schedule'
         run: |
           TODAY=$(TZ=Asia/Tokyo date '+%Y-%m-%d')
-          LATEST=""
-          if [ -f data/signals.json ]; then
-            LATEST=$(jq -r '.latest_date // ""' data/signals.json 2>/dev/null || echo "")
-          fi
-          echo "today_jst=$TODAY / latest_date=$LATEST"
-          if [ "$LATEST" = "$TODAY" ]; then
-            echo "skip=true" >> "$GITHUB_OUTPUT"
-            echo "本日のデータ（$TODAY）は更新済みのため、以降の処理をスキップします。"
+          SIG_DATE=""
+          FUND_DATE=""
+          [ -f data/signals.json ] && SIG_DATE=$(jq -r '.latest_date // ""' data/signals.json 2>/dev/null || echo "")
+          [ -f data/fund_2083.json ] && FUND_DATE=$(jq -r '.latest_date // ""' data/fund_2083.json 2>/dev/null || echo "")
+          echo "today=$TODAY / signals=$SIG_DATE / fund_2083=$FUND_DATE"
+
+          if [ "$SIG_DATE" = "$TODAY" ]; then
+            echo "skip_signals=true" >> "$GITHUB_OUTPUT"
           else
-            echo "skip=false" >> "$GITHUB_OUTPUT"
+            echo "skip_signals=false" >> "$GITHUB_OUTPUT"
+          fi
+
+          if [ "$FUND_DATE" = "$TODAY" ]; then
+            echo "skip_fund=true" >> "$GITHUB_OUTPUT"
+          else
+            echo "skip_fund=false" >> "$GITHUB_OUTPUT"
           fi
 
       - name: Set up Python
-        if: steps.check.outputs.skip != 'true'
+        if: github.event_name != 'schedule' || steps.check.outputs.skip_signals != 'true' || steps.check.outputs.skip_fund != 'true'
         uses: actions/setup-python@v5
         with:
           python-version: '3.11'
 
-      - name: Install Japanese font (email only)
-        if: steps.check.outputs.skip != 'true' && env.SEND_EMAIL == 'true'
-        run: sudo apt-get update && sudo apt-get install -y fonts-noto-cjk
-
-      - name: Install Python packages
-        if: steps.check.outputs.skip != 'true'
+      - name: Install packages for screener
+        if: github.event_name != 'schedule' || steps.check.outputs.skip_signals != 'true'
         run: |
           PKGS="yfinance pandas numpy requests openpyxl xlrd"
           if [ "$SEND_EMAIL" = "true" ]; then
@@ -59,28 +64,31 @@ jobs:
           fi
           pip install --disable-pip-version-check $PKGS
 
-      - name: Run stock screening and export signals.json
-        if: steps.check.outputs.skip != 'true'
+      - name: Run TSE screening
+        if: github.event_name != 'schedule' || steps.check.outputs.skip_signals != 'true'
         env:
           GMAIL_USER: ${{ secrets.GMAIL_USER }}
           GMAIL_APP_PASSWORD: ${{ secrets.GMAIL_APP_PASS }}
           TO_EMAIL: ${{ secrets.TO_EMAIL }}
         run: python screener.py
 
-      - name: Commit and push updated signals.json
-        if: steps.check.outputs.skip != 'true'
+      - name: Update 2083 fund data and merge history
+        if: github.event_name != 'schedule' || steps.check.outputs.skip_fund != 'true'
+        run: |
+          python update_2083.py
+          python import_2083_history.py
+
+      - name: Commit and push updated JSONs
+        if: github.event_name != 'schedule' || steps.check.outputs.skip_signals != 'true' || steps.check.outputs.skip_fund != 'true'
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          if [ ! -f data/signals.json ]; then
-            echo "data/signals.json が見つからないためスキップします。"
-            exit 0
-          fi
-          git add data/signals.json
+          mkdir -p data/raw_2083
+          git add -f data/signals.json data/fund_2083.json data/raw_2083/ 2>/dev/null || true
           if git diff --cached --quiet; then
             echo "変更がないためコミットをスキップします。"
             exit 0
           fi
-          git commit -m "chore: update signals data ($(TZ=Asia/Tokyo date '+%Y-%m-%d %H:%M JST'))"
+          git commit -m "chore: sync signals and 2083 data ($(TZ=Asia/Tokyo date '+%Y-%m-%d %H:%M JST'))"
           git pull --rebase origin "$GITHUB_REF_NAME"
           git push
