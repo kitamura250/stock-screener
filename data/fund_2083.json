@@ -3,7 +3,7 @@
   "fund_code": "2083",
   "fund_name": "NF・日本成長株アクティブETF",
   "source_url": "https://inav.ice.com/pcf-download/2083.csv",
-  "generated_at": "2026-12-29T23:45:57+09:00",
+  "generated_at": "2026-12-30T00:10:08+09:00",
   "latest_date": "2026-12-29",
   "snapshot_count": 71,
   "single_snapshot": false,
@@ -83,12 +83,12 @@
   "summary": {
     "total_holdings": 69,
     "total_equity_value": 3677682170.0,
-    "cash_jpy": 0.0,
-    "cash_ratio_pct": null,
-    "has_cash_data": false,
+    "cash_jpy": 114795293.0,
+    "cash_ratio_pct": 3.027,
+    "has_cash_data": true,
     "reported_total_nav": null,
-    "total_fund_value": 3677682170.0,
-    "shares_outstanding": null
+    "total_fund_value": 3792477463.0,
+    "shares_outstanding": 996000.0
   },
   "top15_holdings": [
     {
@@ -102,7 +102,7 @@
       "shares": 105800,
       "price": 2299.0,
       "market_value": 243234200.0,
-      "holding_ratio_pct": 6.614,
+      "holding_ratio_pct": 6.414,
       "rank": 1
     },
     {
@@ -115,7 +115,7 @@
       "shares": 24800,
       "price": 8560.0,
       "market_value": 212288000.0,
-      "holding_ratio_pct": 5.772,
+      "holding_ratio_pct": 5.598,
       "rank": 2
     },
     {
@@ -129,7 +129,7 @@
       "shares": 52300,
       "price": 3551.0,
       "market_value": 185717300.0,
-      "holding_ratio_pct": 5.05,
+      "holding_ratio_pct": 4.897,
       "rank": 3
     },
     {
@@ -143,7 +143,7 @@
       "shares": 33300,
       "price": 4233.0,
       "market_value": 140958900.0,
-      "holding_ratio_pct": 3.833,
+      "holding_ratio_pct": 3.717,
       "rank": 4
     },
     {
@@ -156,7 +156,7 @@
       "shares": 33100,
       "price": 3857.0,
       "market_value": 127666700.0,
-      "holding_ratio_pct": 3.471,
+      "holding_ratio_pct": 3.366,
       "rank": 5
     },
     {
@@ -169,7 +169,7 @@
       "shares": 57000,
       "price": 2234.0,
       "market_value": 127338000.0,
-      "holding_ratio_pct": 3.462,
+      "holding_ratio_pct": 3.358,
       "rank": 6
     },
     {
@@ -183,7 +183,7 @@
       "shares": 8100,
       "price": 15565.0,
       "market_value": 126076500.0,
-      "holding_ratio_pct": 3.428,
+      "holding_ratio_pct": 3.324,
       "rank": 7
     },
     {
@@ -196,7 +196,7 @@
       "shares": 40800,
       "price": 3053.0,
       "market_value": 124562400.0,
-      "holding_ratio_pct": 3.387,
+      "holding_ratio_pct": 3.284,
       "rank": 8
     },
     {
@@ -210,7 +210,7 @@
       "shares": 28900,
       "price": 4148.0,
       "market_value": 119877200.0,
-      "holding_ratio_pct": 3.26,
+      "holding_ratio_pct": 3.161,
       "rank": 9
     },
     {
@@ -223,7 +223,7 @@
       "shares": 23800,
       "price": 5030.0,
       "market_value": 119714000.0,
-      "holding_ratio_pct": 3.255,
+      "holding_ratio_pct": 3.157,
       "rank": 10
     },
     {
@@ -236,7 +236,7 @@
       "shares": 14600,
       "price": 7208.0,
       "market_value": 105236800.0,
-      "holding_ratio_pct": 2.861,
+      "holding_ratio_pct": 2.775,
       "rank": 11
     },
     {
@@ -249,7 +249,7 @@
       "shares": 37800,
       "price": 2763.0,
       "market_value": 104441400.0,
-      "holding_ratio_pct": 2.84,
+      "holding_ratio_pct": 2.754,
       "rank": 12
     },
     {
@@ -262,7 +262,7 @@
       "shares": 26500,
       "price": 3694.0,
       "market_value": 97891000.0,
-      "holding_ratio_pct": 2.662,
+      "holding_ratio_pct": 2.581,
       "rank": 13
     },
     {
@@ -276,7 +276,7 @@
       "shares": 3600,
       "price": 24745.0,
       "market_value": 89082000.0,
-      "holding_ratio_pct": 2.422,
+      "holding_ratio_pct": 2.349,
       "rank": 14
     },
     {
@@ -290,7 +290,7 @@
       "shares": 14800,
       "price": 5882.0,
       "market_value": 87053600.0,
-      "holding_ratio_pct": 2.367,
+      "holding_ratio_pct": 2.295,
       "rank": 15
     }
   ],
@@ -306,7 +306,7 @@
       "shares": 105800,
       "price": 2299.0,
       "market_value": 243234200.0,
-      "holding_ratio_pct": 6.614
+      "holding_ratio_pct": 6.414
     },
     {
       "code": "285A",
@@ -318,7 +318,7 @@
       "shares": 24800,
       "price": 8560.0,
       "market_value": 212288000.0,
-      "holding_ratio_pct": 5.772
+      "holding_ratio_pct": 5.598
     },
     {
       "code": "7203",
@@ -331,7 +331,7 @@
       "shares": 52300,
       "price": 3551.0,
       "market_value": 185717300.0,
-      "holding_ratio_pct": 5.05
+      "holding_ratio_pct": 4.897
     },
     {
       "code": "6758",
@@ -344,7 +344,7 @@
       "shares": 33300,
       "price": 4233.0,
       "market_value": 140958900.0,
-      "holding_ratio_pct": 3.833
+      "holding_ratio_pct": 3.717
     },
     {
       "code": "7936",
@@ -356,7 +356,7 @@
       "shares": 33100,
       "price": 3857.0,
       "market_value": 127666700.0,
-      "holding_ratio_pct": 3.471
+      "holding_ratio_pct": 3.366
     },
     {
       "code": "7202",
@@ -368,7 +368,7 @@
       "shares": 57000,
       "price": 2234.0,
       "market_value": 127338000.0,
-      "holding_ratio_pct": 3.462
+      "holding_ratio_pct": 3.358
     },
     {
       "code": "6861",
@@ -381,7 +381,7 @@
       "shares": 8100,
       "price": 15565.0,
       "market_value": 126076500.0,
-      "holding_ratio_pct": 3.428
+      "holding_ratio_pct": 3.324
     },
     {
       "code": "4568",
@@ -393,7 +393,7 @@
       "shares": 40800,
       "price": 3053.0,
       "market_value": 124562400.0,
-      "holding_ratio_pct": 3.387
+      "holding_ratio_pct": 3.284
     },
     {
       "code": "6702",
@@ -406,7 +406,7 @@
       "shares": 28900,
       "price": 4148.0,
       "market_value": 119877200.0,
-      "holding_ratio_pct": 3.26
+      "holding_ratio_pct": 3.161
     },
     {
       "code": "1812",
@@ -418,7 +418,7 @@
       "shares": 23800,
       "price": 5030.0,
       "market_value": 119714000.0,
-      "holding_ratio_pct": 3.255
+      "holding_ratio_pct": 3.157
     },
     {
       "code": "4519",
@@ -430,7 +430,7 @@
       "shares": 14600,
       "price": 7208.0,
       "market_value": 105236800.0,
-      "holding_ratio_pct": 2.861
+      "holding_ratio_pct": 2.775
     },
     {
       "code": "4543",
@@ -442,7 +442,7 @@
       "shares": 37800,
       "price": 2763.0,
       "market_value": 104441400.0,
-      "holding_ratio_pct": 2.84
+      "holding_ratio_pct": 2.754
     },
     {
       "code": "8830",
@@ -454,7 +454,7 @@
       "shares": 26500,
       "price": 3694.0,
       "market_value": 97891000.0,
-      "holding_ratio_pct": 2.662
+      "holding_ratio_pct": 2.581
     },
     {
       "code": "7741",
@@ -467,7 +467,7 @@
       "shares": 3600,
       "price": 24745.0,
       "market_value": 89082000.0,
-      "holding_ratio_pct": 2.422
+      "holding_ratio_pct": 2.349
     },
     {
       "code": "6501",
@@ -480,7 +480,7 @@
       "shares": 14800,
       "price": 5882.0,
       "market_value": 87053600.0,
-      "holding_ratio_pct": 2.367
+      "holding_ratio_pct": 2.295
     },
     {
       "code": "1605",
@@ -492,7 +492,7 @@
       "shares": 24400,
       "price": 3339.0,
       "market_value": 81471600.0,
-      "holding_ratio_pct": 2.215
+      "holding_ratio_pct": 2.148
     },
     {
       "code": "6954",
@@ -504,7 +504,7 @@
       "shares": 12600,
       "price": 6125.0,
       "market_value": 77175000.0,
-      "holding_ratio_pct": 2.098
+      "holding_ratio_pct": 2.035
     },
     {
       "code": "5423",
@@ -517,7 +517,7 @@
       "shares": 43800,
       "price": 1692.0,
       "market_value": 74109600.0,
-      "holding_ratio_pct": 2.015
+      "holding_ratio_pct": 1.954
     },
     {
       "code": "6005",
@@ -530,7 +530,7 @@
       "shares": 25300,
       "price": 2916.5,
       "market_value": 73787450.0,
-      "holding_ratio_pct": 2.006
+      "holding_ratio_pct": 1.946
     },
     {
       "code": "4403",
@@ -543,7 +543,7 @@
       "shares": 25700,
       "price": 2688.0,
       "market_value": 69081600.0,
-      "holding_ratio_pct": 1.878
+      "holding_ratio_pct": 1.822
     },
     {
       "code": "5101",
@@ -556,7 +556,7 @@
       "shares": 9100,
       "price": 7552.0,
       "market_value": 68723200.0,
-      "holding_ratio_pct": 1.869
+      "holding_ratio_pct": 1.812
     },
     {
       "code": "4507",
@@ -568,7 +568,7 @@
       "shares": 20500,
       "price": 3315.0,
       "market_value": 67957500.0,
-      "holding_ratio_pct": 1.848
+      "holding_ratio_pct": 1.792
     },
     {
       "code": "2726",
@@ -580,7 +580,7 @@
       "shares": 48800,
       "price": 1352.0,
       "market_value": 65977600.0,
-      "holding_ratio_pct": 1.794
+      "holding_ratio_pct": 1.74
     },
     {
       "code": "7550",
@@ -593,7 +593,7 @@
       "shares": 5100,
       "price": 11760.0,
       "market_value": 59976000.0,
-      "holding_ratio_pct": 1.631
+      "holding_ratio_pct": 1.581
     },
     {
       "code": "5631",
@@ -606,7 +606,7 @@
       "shares": 10300,
       "price": 5595.0,
       "market_value": 57628500.0,
-      "holding_ratio_pct": 1.567
+      "holding_ratio_pct": 1.52
     },
     {
       "code": "9830",
@@ -619,7 +619,7 @@
       "shares": 23300,
       "price": 2410.5,
       "market_value": 56164650.0,
-      "holding_ratio_pct": 1.527
+      "holding_ratio_pct": 1.481
     },
     {
       "code": "6961",
@@ -631,7 +631,7 @@
       "shares": 5900,
       "price": 9390.0,
       "market_value": 55401000.0,
-      "holding_ratio_pct": 1.506
+      "holding_ratio_pct": 1.461
     },
     {
       "code": "4919",
@@ -644,7 +644,7 @@
       "shares": 14200,
       "price": 3752.0,
       "market_value": 53278400.0,
-      "holding_ratio_pct": 1.449
+      "holding_ratio_pct": 1.405
     },
     {
       "code": "7730",
@@ -656,7 +656,7 @@
       "shares": 33900,
       "price": 1571.0,
       "market_value": 53256900.0,
-      "holding_ratio_pct": 1.448
+      "holding_ratio_pct": 1.404
     },
     {
       "code": "1944",
@@ -669,7 +669,7 @@
       "shares": 7500,
       "price": 6778.0,
       "market_value": 50835000.0,
-      "holding_ratio_pct": 1.382
+      "holding_ratio_pct": 1.34
     },
     {
       "code": "3891",
@@ -682,7 +682,7 @@
       "shares": 8600,
       "price": 5690.0,
       "market_value": 48934000.0,
-      "holding_ratio_pct": 1.331
+      "holding_ratio_pct": 1.29
     },
     {
       "code": "3038",
@@ -694,7 +694,7 @@
       "shares": 17100,
       "price": 2750.5,
       "market_value": 47033550.0,
-      "holding_ratio_pct": 1.279
+      "holding_ratio_pct": 1.24
     },
     {
       "code": "4684",
@@ -706,7 +706,7 @@
       "shares": 6400,
       "price": 6833.0,
       "market_value": 43731200.0,
-      "holding_ratio_pct": 1.189
+      "holding_ratio_pct": 1.153
     },
     {
       "code": "8053",
@@ -718,7 +718,7 @@
       "shares": 25300,
       "price": 1675.5,
       "market_value": 42390150.0,
-      "holding_ratio_pct": 1.153
+      "holding_ratio_pct": 1.118
     },
     {
       "code": "6098",
@@ -731,7 +731,7 @@
       "shares": 2600,
       "price": 16100.0,
       "market_value": 41860000.0,
-      "holding_ratio_pct": 1.138
+      "holding_ratio_pct": 1.104
     },
     {
       "code": "6367",
@@ -744,7 +744,7 @@
       "shares": 1700,
       "price": 23455.0,
       "market_value": 39873500.0,
-      "holding_ratio_pct": 1.084
+      "holding_ratio_pct": 1.051
     },
     {
       "code": "3563",
@@ -757,7 +757,7 @@
       "shares": 7800,
       "price": 4777.0,
       "market_value": 37260600.0,
-      "holding_ratio_pct": 1.013
+      "holding_ratio_pct": 0.982
     },
     {
       "code": "3774",
@@ -770,7 +770,7 @@
       "shares": 8300,
       "price": 4269.0,
       "market_value": 35432700.0,
-      "holding_ratio_pct": 0.963
+      "holding_ratio_pct": 0.934
     },
     {
       "code": "8766",
@@ -782,7 +782,7 @@
       "shares": 42400,
       "price": 586.1,
       "market_value": 24850640.0,
-      "holding_ratio_pct": 0.676
+      "holding_ratio_pct": 0.655
     },
     {
       "code": "1925",
@@ -794,7 +794,7 @@
       "shares": 9200,
       "price": 2362.5,
       "market_value": 21735000.0,
-      "holding_ratio_pct": 0.591
+      "holding_ratio_pct": 0.573
     },
     {
       "code": "6480",
@@ -807,7 +807,7 @@
       "shares": 12200,
       "price": 1774.0,
       "market_value": 21642800.0,
-      "holding_ratio_pct": 0.588
+      "holding_ratio_pct": 0.571
     },
     {
       "code": "5076",
@@ -819,7 +819,7 @@
       "shares": 8300,
       "price": 2439.5,
       "market_value": 20247850.0,
-      "holding_ratio_pct": 0.551
+      "holding_ratio_pct": 0.534
     },
     {
       "code": "4661",
@@ -832,7 +832,7 @@
       "shares": 5400,
       "price": 3496.0,
       "market_value": 18878400.0,
-      "holding_ratio_pct": 0.513
+      "holding_ratio_pct": 0.498
     },
     {
       "code": "4063",
@@ -845,7 +845,7 @@
       "shares": 3300,
       "price": 5508.0,
       "market_value": 18176400.0,
-      "holding_ratio_pct": 0.494
+      "holding_ratio_pct": 0.479
     },
     {
       "code": "8111",
@@ -858,7 +858,7 @@
       "shares": 8800,
       "price": 2027.5,
       "market_value": 17842000.0,
-      "holding_ratio_pct": 0.485
+      "holding_ratio_pct": 0.47
     },
     {
       "code": "6845",
@@ -871,7 +871,7 @@
       "shares": 10000,
       "price": 1690.0,
       "market_value": 16900000.0,
-      "holding_ratio_pct": 0.46
+      "holding_ratio_pct": 0.446
     },
     {
       "code": "8750",
@@ -883,7 +883,7 @@
       "shares": 9000,
       "price": 1793.5,
       "market_value": 16141500.0,
-      "holding_ratio_pct": 0.439
+      "holding_ratio_pct": 0.426
     },
     {
       "code": "6088",
@@ -895,7 +895,7 @@
       "shares": 24000,
       "price": 669.0,
       "market_value": 16056000.0,
-      "holding_ratio_pct": 0.437
+      "holding_ratio_pct": 0.423
     },
     {
       "code": "8306",
@@ -907,7 +907,7 @@
       "shares": 5000,
       "price": 3070.0,
       "market_value": 15350000.0,
-      "holding_ratio_pct": 0.417
+      "holding_ratio_pct": 0.405
     },
     {
       "code": "4022",
@@ -920,7 +920,7 @@
       "shares": 8700,
       "price": 1534.0,
       "market_value": 13345800.0,
-      "holding_ratio_pct": 0.363
+      "holding_ratio_pct": 0.352
     },
     {
       "code": "6134",
@@ -933,7 +933,7 @@
       "shares": 2500,
       "price": 5313.0,
       "market_value": 13282500.0,
-      "holding_ratio_pct": 0.361
+      "holding_ratio_pct": 0.35
     },
     {
       "code": "6055",
@@ -945,7 +945,7 @@
       "shares": 7200,
       "price": 1747.0,
       "market_value": 12578400.0,
-      "holding_ratio_pct": 0.342
+      "holding_ratio_pct": 0.332
     },
     {
       "code": "4666",
@@ -958,7 +958,7 @@
       "shares": 6800,
       "price": 1826.0,
       "market_value": 12416800.0,
-      "holding_ratio_pct": 0.338
+      "holding_ratio_pct": 0.327
     },
     {
       "code": "5991",
@@ -971,7 +971,7 @@
       "shares": 4100,
       "price": 2946.5,
       "market_value": 12080650.0,
-      "holding_ratio_pct": 0.328
+      "holding_ratio_pct": 0.319
     },
     {
       "code": "6504",
@@ -984,7 +984,7 @@
       "shares": 900,
       "price": 12625.0,
       "market_value": 11362500.0,
-      "holding_ratio_pct": 0.309
+      "holding_ratio_pct": 0.3
     },
     {
       "code": "6301",
@@ -997,7 +997,7 @@
       "shares": 1800,
       "price": 6168.0,
       "market_value": 11102400.0,
-      "holding_ratio_pct": 0.302
+      "holding_ratio_pct": 0.293
     },
     {
       "code": "6981",
@@ -1010,7 +1010,7 @@
       "shares": 1800,
       "price": 5190.0,
       "market_value": 9342000.0,
-      "holding_ratio_pct": 0.254
+      "holding_ratio_pct": 0.246
     },
     {
       "code": "8015",
@@ -1023,7 +1023,7 @@
       "shares": 1300,
       "price": 6254.0,
       "market_value": 8130200.0,
-      "holding_ratio_pct": 0.221
+      "holding_ratio_pct": 0.214
     },
     {
       "code": "4686",
@@ -1035,7 +1035,7 @@
       "shares": 1600,
       "price": 4995.0,
       "market_value": 7992000.0,
-      "holding_ratio_pct": 0.217
+      "holding_ratio_pct": 0.211
     },
     {
       "code": "5334",
@@ -1048,7 +1048,7 @@
       "shares": 2000,
       "price": 3899.0,
       "market_value": 7798000.0,
-      "holding_ratio_pct": 0.212
+      "holding_ratio_pct": 0.206
     },
     {
       "code": "8001",
@@ -1061,7 +1061,7 @@
       "shares": 3300,
       "price": 2353.5,
       "market_value": 7766550.0,
-      "holding_ratio_pct": 0.211
+      "holding_ratio_pct": 0.205
     },
     {
       "code": "9983",
@@ -1074,7 +1074,7 @@
       "shares": 100,
       "price": 75420.0,
       "market_value": 7542000.0,
-      "holding_ratio_pct": 0.205
+      "holding_ratio_pct": 0.199
     },
     {
       "code": "6762",
@@ -1087,7 +1087,7 @@
       "shares": 1800,
       "price": 2645.5,
       "market_value": 4761900.0,
-      "holding_ratio_pct": 0.129
+      "holding_ratio_pct": 0.126
     },
     {
       "code": "6361",
@@ -1100,7 +1100,7 @@
       "shares": 1200,
       "price": 3627.0,
       "market_value": 4352400.0,
-      "holding_ratio_pct": 0.118
+      "holding_ratio_pct": 0.115
     },
     {
       "code": "7532",
@@ -1113,7 +1113,7 @@
       "shares": 5600,
       "price": 749.3,
       "market_value": 4196080.0,
-      "holding_ratio_pct": 0.114
+      "holding_ratio_pct": 0.111
     },
     {
       "code": "2875",
@@ -1126,7 +1126,7 @@
       "shares": 300,
       "price": 11000.0,
       "market_value": 3300000.0,
-      "holding_ratio_pct": 0.09
+      "holding_ratio_pct": 0.087
     },
     {
       "code": "6857",
@@ -1138,7 +1138,7 @@
       "shares": 100,
       "price": 26340.0,
       "market_value": 2634000.0,
-      "holding_ratio_pct": 0.072
+      "holding_ratio_pct": 0.069
     },
     {
       "code": "9984",
@@ -1151,7 +1151,7 @@
       "shares": 600,
       "price": 4335.0,
       "market_value": 2601000.0,
-      "holding_ratio_pct": 0.071
+      "holding_ratio_pct": 0.069
     },
     {
       "code": "8035",
@@ -1163,7 +1163,7 @@
       "shares": 100,
       "price": 7987.0,
       "market_value": 798700.0,
-      "holding_ratio_pct": 0.022
+      "holding_ratio_pct": 0.021
     }
   ],
   "periods": {
@@ -1181,16 +1181,16 @@
         "added_count": 0,
         "removed_count": 0,
         "total_equity_value": 3677682170.0,
-        "cash_jpy": 0.0,
-        "cash_ratio_pct": null,
+        "cash_jpy": 114795293.0,
+        "cash_ratio_pct": 3.027,
         "reported_total_nav": null,
-        "total_fund_value": 3677682170.0,
+        "total_fund_value": 3792477463.0,
         "prev_cash_jpy": 107011154.0,
-        "cash_diff_jpy": null,
+        "cash_diff_jpy": 7784139.0,
         "prev_cash_ratio_pct": 2.817,
-        "cash_ratio_diff_pt": null,
+        "cash_ratio_diff_pt": 0.21,
         "prev_total_fund_value": 3798999274.0,
-        "nav_diff_jpy": -121317104.0
+        "nav_diff_jpy": -6521811.0
       },
       "items": [
         {
@@ -1206,7 +1206,7 @@
           "diff_pct": 0.0,
           "price": 3339.0,
           "market_value": 81471600.0,
-          "holding_ratio_pct": 2.215,
+          "holding_ratio_pct": 2.148,
           "status": "unchanged"
         },
         {
@@ -1222,7 +1222,7 @@
           "diff_pct": 0.0,
           "price": 5030.0,
           "market_value": 119714000.0,
-          "holding_ratio_pct": 3.255,
+          "holding_ratio_pct": 3.157,
           "status": "unchanged"
         },
         {
@@ -1238,7 +1238,7 @@
           "diff_pct": 0.0,
           "price": 2362.5,
           "market_value": 21735000.0,
-          "holding_ratio_pct": 0.591,
+          "holding_ratio_pct": 0.573,
           "status": "unchanged"
         },
         {
@@ -1255,7 +1255,7 @@
           "diff_pct": 0.0,
           "price": 6778.0,
           "market_value": 50835000.0,
-          "holding_ratio_pct": 1.382,
+          "holding_ratio_pct": 1.34,
           "status": "unchanged"
         },
         {
@@ -1271,7 +1271,7 @@
           "diff_pct": 0.0,
           "price": 1352.0,
           "market_value": 65977600.0,
-          "holding_ratio_pct": 1.794,
+          "holding_ratio_pct": 1.74,
           "status": "unchanged"
         },
         {
@@ -1287,7 +1287,7 @@
           "diff_pct": 0.0,
           "price": 8560.0,
           "market_value": 212288000.0,
-          "holding_ratio_pct": 5.772,
+          "holding_ratio_pct": 5.598,
           "status": "unchanged"
         },
         {
@@ -1304,7 +1304,7 @@
           "diff_pct": 0.0,
           "price": 11000.0,
           "market_value": 3300000.0,
-          "holding_ratio_pct": 0.09,
+          "holding_ratio_pct": 0.087,
           "status": "unchanged"
         },
         {
@@ -1320,7 +1320,7 @@
           "diff_pct": 0.0,
           "price": 2750.5,
           "market_value": 47033550.0,
-          "holding_ratio_pct": 1.279,
+          "holding_ratio_pct": 1.24,
           "status": "unchanged"
         },
         {
@@ -1337,7 +1337,7 @@
           "diff_pct": 0.0,
           "price": 2299.0,
           "market_value": 243234200.0,
-          "holding_ratio_pct": 6.614,
+          "holding_ratio_pct": 6.414,
           "status": "unchanged"
         },
         {
@@ -1354,7 +1354,7 @@
           "diff_pct": 0.0,
           "price": 4777.0,
           "market_value": 37260600.0,
-          "holding_ratio_pct": 1.013,
+          "holding_ratio_pct": 0.982,
           "status": "unchanged"
         },
         {
@@ -1371,7 +1371,7 @@
           "diff_pct": 0.0,
           "price": 4269.0,
           "market_value": 35432700.0,
-          "holding_ratio_pct": 0.963,
+          "holding_ratio_pct": 0.934,
           "status": "unchanged"
         },
         {
@@ -1388,7 +1388,7 @@
           "diff_pct": 0.0,
           "price": 5690.0,
           "market_value": 48934000.0,
-          "holding_ratio_pct": 1.331,
+          "holding_ratio_pct": 1.29,
           "status": "unchanged"
         },
         {
@@ -1405,7 +1405,7 @@
           "diff_pct": 0.0,
           "price": 1534.0,
           "market_value": 13345800.0,
-          "holding_ratio_pct": 0.363,
+          "holding_ratio_pct": 0.352,
           "status": "unchanged"
         },
         {
@@ -1422,7 +1422,7 @@
           "diff_pct": 0.0,
           "price": 5508.0,
           "market_value": 18176400.0,
-          "holding_ratio_pct": 0.494,
+          "holding_ratio_pct": 0.479,
           "status": "unchanged"
         },
         {
@@ -1439,7 +1439,7 @@
           "diff_pct": 0.0,
           "price": 2688.0,
           "market_value": 69081600.0,
-          "holding_ratio_pct": 1.878,
+          "holding_ratio_pct": 1.822,
           "status": "unchanged"
         },
         {
@@ -1455,7 +1455,7 @@
           "diff_pct": 0.0,
           "price": 3315.0,
           "market_value": 67957500.0,
-          "holding_ratio_pct": 1.848,
+          "holding_ratio_pct": 1.792,
           "status": "unchanged"
         },
         {
@@ -1471,7 +1471,7 @@
           "diff_pct": 0.0,
           "price": 7208.0,
           "market_value": 105236800.0,
-          "holding_ratio_pct": 2.861,
+          "holding_ratio_pct": 2.775,
           "status": "unchanged"
         },
         {
@@ -1487,7 +1487,7 @@
           "diff_pct": 0.0,
           "price": 2763.0,
           "market_value": 104441400.0,
-          "holding_ratio_pct": 2.84,
+          "holding_ratio_pct": 2.754,
           "status": "unchanged"
         },
         {
@@ -1503,7 +1503,7 @@
           "diff_pct": 0.0,
           "price": 3053.0,
           "market_value": 124562400.0,
-          "holding_ratio_pct": 3.387,
+          "holding_ratio_pct": 3.284,
           "status": "unchanged"
         },
         {
@@ -1520,7 +1520,7 @@
           "diff_pct": 0.0,
           "price": 3496.0,
           "market_value": 18878400.0,
-          "holding_ratio_pct": 0.513,
+          "holding_ratio_pct": 0.498,
           "status": "unchanged"
         },
         {
@@ -1537,7 +1537,7 @@
           "diff_pct": 0.0,
           "price": 1826.0,
           "market_value": 12416800.0,
-          "holding_ratio_pct": 0.338,
+          "holding_ratio_pct": 0.327,
           "status": "unchanged"
         },
         {
@@ -1553,7 +1553,7 @@
           "diff_pct": 0.0,
           "price": 6833.0,
           "market_value": 43731200.0,
-          "holding_ratio_pct": 1.189,
+          "holding_ratio_pct": 1.153,
           "status": "unchanged"
         },
         {
@@ -1569,7 +1569,7 @@
           "diff_pct": 0.0,
           "price": 4995.0,
           "market_value": 7992000.0,
-          "holding_ratio_pct": 0.217,
+          "holding_ratio_pct": 0.211,
           "status": "unchanged"
         },
         {
@@ -1586,7 +1586,7 @@
           "diff_pct": 0.0,
           "price": 3752.0,
           "market_value": 53278400.0,
-          "holding_ratio_pct": 1.449,
+          "holding_ratio_pct": 1.405,
           "status": "unchanged"
         },
         {
@@ -1602,7 +1602,7 @@
           "diff_pct": 0.0,
           "price": 2439.5,
           "market_value": 20247850.0,
-          "holding_ratio_pct": 0.551,
+          "holding_ratio_pct": 0.534,
           "status": "unchanged"
         },
         {
@@ -1619,7 +1619,7 @@
           "diff_pct": 0.0,
           "price": 7552.0,
           "market_value": 68723200.0,
-          "holding_ratio_pct": 1.869,
+          "holding_ratio_pct": 1.812,
           "status": "unchanged"
         },
         {
@@ -1636,7 +1636,7 @@
           "diff_pct": 0.0,
           "price": 3899.0,
           "market_value": 7798000.0,
-          "holding_ratio_pct": 0.212,
+          "holding_ratio_pct": 0.206,
           "status": "unchanged"
         },
         {
@@ -1653,7 +1653,7 @@
           "diff_pct": 0.0,
           "price": 1692.0,
           "market_value": 74109600.0,
-          "holding_ratio_pct": 2.015,
+          "holding_ratio_pct": 1.954,
           "status": "unchanged"
         },
         {
@@ -1670,7 +1670,7 @@
           "diff_pct": 0.0,
           "price": 5595.0,
           "market_value": 57628500.0,
-          "holding_ratio_pct": 1.567,
+          "holding_ratio_pct": 1.52,
           "status": "unchanged"
         },
         {
@@ -1687,7 +1687,7 @@
           "diff_pct": 0.0,
           "price": 2946.5,
           "market_value": 12080650.0,
-          "holding_ratio_pct": 0.328,
+          "holding_ratio_pct": 0.319,
           "status": "unchanged"
         },
         {
@@ -1704,7 +1704,7 @@
           "diff_pct": 0.0,
           "price": 2916.5,
           "market_value": 73787450.0,
-          "holding_ratio_pct": 2.006,
+          "holding_ratio_pct": 1.946,
           "status": "unchanged"
         },
         {
@@ -1720,7 +1720,7 @@
           "diff_pct": 0.0,
           "price": 1747.0,
           "market_value": 12578400.0,
-          "holding_ratio_pct": 0.342,
+          "holding_ratio_pct": 0.332,
           "status": "unchanged"
         },
         {
@@ -1736,7 +1736,7 @@
           "diff_pct": 0.0,
           "price": 669.0,
           "market_value": 16056000.0,
-          "holding_ratio_pct": 0.437,
+          "holding_ratio_pct": 0.423,
           "status": "unchanged"
         },
         {
@@ -1753,7 +1753,7 @@
           "diff_pct": 0.0,
           "price": 16100.0,
           "market_value": 41860000.0,
-          "holding_ratio_pct": 1.138,
+          "holding_ratio_pct": 1.104,
           "status": "unchanged"
         },
         {
@@ -1770,7 +1770,7 @@
           "diff_pct": 0.0,
           "price": 5313.0,
           "market_value": 13282500.0,
-          "holding_ratio_pct": 0.361,
+          "holding_ratio_pct": 0.35,
           "status": "unchanged"
         },
         {
@@ -1787,7 +1787,7 @@
           "diff_pct": 0.0,
           "price": 6168.0,
           "market_value": 11102400.0,
-          "holding_ratio_pct": 0.302,
+          "holding_ratio_pct": 0.293,
           "status": "unchanged"
         },
         {
@@ -1804,7 +1804,7 @@
           "diff_pct": 0.0,
           "price": 3627.0,
           "market_value": 4352400.0,
-          "holding_ratio_pct": 0.118,
+          "holding_ratio_pct": 0.115,
           "status": "unchanged"
         },
         {
@@ -1821,7 +1821,7 @@
           "diff_pct": 0.0,
           "price": 23455.0,
           "market_value": 39873500.0,
-          "holding_ratio_pct": 1.084,
+          "holding_ratio_pct": 1.051,
           "status": "unchanged"
         },
         {
@@ -1838,7 +1838,7 @@
           "diff_pct": 0.0,
           "price": 1774.0,
           "market_value": 21642800.0,
-          "holding_ratio_pct": 0.588,
+          "holding_ratio_pct": 0.571,
           "status": "unchanged"
         },
         {
@@ -1855,7 +1855,7 @@
           "diff_pct": 0.0,
           "price": 5882.0,
           "market_value": 87053600.0,
-          "holding_ratio_pct": 2.367,
+          "holding_ratio_pct": 2.295,
           "status": "unchanged"
         },
         {
@@ -1872,7 +1872,7 @@
           "diff_pct": 0.0,
           "price": 12625.0,
           "market_value": 11362500.0,
-          "holding_ratio_pct": 0.309,
+          "holding_ratio_pct": 0.3,
           "status": "unchanged"
         },
         {
@@ -1889,7 +1889,7 @@
           "diff_pct": 0.0,
           "price": 4148.0,
           "market_value": 119877200.0,
-          "holding_ratio_pct": 3.26,
+          "holding_ratio_pct": 3.161,
           "status": "unchanged"
         },
         {
@@ -1906,7 +1906,7 @@
           "diff_pct": 0.0,
           "price": 4233.0,
           "market_value": 140958900.0,
-          "holding_ratio_pct": 3.833,
+          "holding_ratio_pct": 3.717,
           "status": "unchanged"
         },
         {
@@ -1923,7 +1923,7 @@
           "diff_pct": 0.0,
           "price": 2645.5,
           "market_value": 4761900.0,
-          "holding_ratio_pct": 0.129,
+          "holding_ratio_pct": 0.126,
           "status": "unchanged"
         },
         {
@@ -1940,7 +1940,7 @@
           "diff_pct": 0.0,
           "price": 1690.0,
           "market_value": 16900000.0,
-          "holding_ratio_pct": 0.46,
+          "holding_ratio_pct": 0.446,
           "status": "unchanged"
         },
         {
@@ -1956,7 +1956,7 @@
           "diff_pct": 0.0,
           "price": 26340.0,
           "market_value": 2634000.0,
-          "holding_ratio_pct": 0.072,
+          "holding_ratio_pct": 0.069,
           "status": "unchanged"
         },
         {
@@ -1973,7 +1973,7 @@
           "diff_pct": 0.0,
           "price": 15565.0,
           "market_value": 126076500.0,
-          "holding_ratio_pct": 3.428,
+          "holding_ratio_pct": 3.324,
           "status": "unchanged"
         },
         {
@@ -1989,7 +1989,7 @@
           "diff_pct": 0.0,
           "price": 6125.0,
           "market_value": 77175000.0,
-          "holding_ratio_pct": 2.098,
+          "holding_ratio_pct": 2.035,
           "status": "unchanged"
         },
         {
@@ -2005,7 +2005,7 @@
           "diff_pct": 0.0,
           "price": 9390.0,
           "market_value": 55401000.0,
-          "holding_ratio_pct": 1.506,
+          "holding_ratio_pct": 1.461,
           "status": "unchanged"
         },
         {
@@ -2022,7 +2022,7 @@
           "diff_pct": 0.0,
           "price": 5190.0,
           "market_value": 9342000.0,
-          "holding_ratio_pct": 0.254,
+          "holding_ratio_pct": 0.246,
           "status": "unchanged"
         },
         {
@@ -2038,7 +2038,7 @@
           "diff_pct": 0.0,
           "price": 2234.0,
           "market_value": 127338000.0,
-          "holding_ratio_pct": 3.462,
+          "holding_ratio_pct": 3.358,
           "status": "unchanged"
         },
         {
@@ -2055,7 +2055,7 @@
           "diff_pct": 0.0,
           "price": 3551.0,
           "market_value": 185717300.0,
-          "holding_ratio_pct": 5.05,
+          "holding_ratio_pct": 4.897,
           "status": "unchanged"
         },
         {
@@ -2072,7 +2072,7 @@
           "diff_pct": 0.0,
           "price": 749.3,
           "market_value": 4196080.0,
-          "holding_ratio_pct": 0.114,
+          "holding_ratio_pct": 0.111,
           "status": "unchanged"
         },
         {
@@ -2089,7 +2089,7 @@
           "diff_pct": 0.0,
           "price": 11760.0,
           "market_value": 59976000.0,
-          "holding_ratio_pct": 1.631,
+          "holding_ratio_pct": 1.581,
           "status": "unchanged"
         },
         {
@@ -2105,7 +2105,7 @@
           "diff_pct": 0.0,
           "price": 1571.0,
           "market_value": 53256900.0,
-          "holding_ratio_pct": 1.448,
+          "holding_ratio_pct": 1.404,
           "status": "unchanged"
         },
         {
@@ -2122,7 +2122,7 @@
           "diff_pct": 0.0,
           "price": 24745.0,
           "market_value": 89082000.0,
-          "holding_ratio_pct": 2.422,
+          "holding_ratio_pct": 2.349,
           "status": "unchanged"
         },
         {
@@ -2138,7 +2138,7 @@
           "diff_pct": 0.0,
           "price": 3857.0,
           "market_value": 127666700.0,
-          "holding_ratio_pct": 3.471,
+          "holding_ratio_pct": 3.366,
           "status": "unchanged"
         },
         {
@@ -2155,7 +2155,7 @@
           "diff_pct": 0.0,
           "price": 2353.5,
           "market_value": 7766550.0,
-          "holding_ratio_pct": 0.211,
+          "holding_ratio_pct": 0.205,
           "status": "unchanged"
         },
         {
@@ -2172,7 +2172,7 @@
           "diff_pct": 0.0,
           "price": 6254.0,
           "market_value": 8130200.0,
-          "holding_ratio_pct": 0.221,
+          "holding_ratio_pct": 0.214,
           "status": "unchanged"
         },
         {
@@ -2188,7 +2188,7 @@
           "diff_pct": 0.0,
           "price": 7987.0,
           "market_value": 798700.0,
-          "holding_ratio_pct": 0.022,
+          "holding_ratio_pct": 0.021,
           "status": "unchanged"
         },
         {
@@ -2204,7 +2204,7 @@
           "diff_pct": 0.0,
           "price": 1675.5,
           "market_value": 42390150.0,
-          "holding_ratio_pct": 1.153,
+          "holding_ratio_pct": 1.118,
           "status": "unchanged"
         },
         {
@@ -2221,7 +2221,7 @@
           "diff_pct": 0.0,
           "price": 2027.5,
           "market_value": 17842000.0,
-          "holding_ratio_pct": 0.485,
+          "holding_ratio_pct": 0.47,
           "status": "unchanged"
         },
         {
@@ -2237,7 +2237,7 @@
           "diff_pct": 0.0,
           "price": 3070.0,
           "market_value": 15350000.0,
-          "holding_ratio_pct": 0.417,
+          "holding_ratio_pct": 0.405,
           "status": "unchanged"
         },
         {
@@ -2253,7 +2253,7 @@
           "diff_pct": 0.0,
           "price": 1793.5,
           "market_value": 16141500.0,
-          "holding_ratio_pct": 0.439,
+          "holding_ratio_pct": 0.426,
           "status": "unchanged"
         },
         {
@@ -2269,7 +2269,7 @@
           "diff_pct": 0.0,
           "price": 586.1,
           "market_value": 24850640.0,
-          "holding_ratio_pct": 0.676,
+          "holding_ratio_pct": 0.655,
           "status": "unchanged"
         },
         {
@@ -2285,7 +2285,7 @@
           "diff_pct": 0.0,
           "price": 3694.0,
           "market_value": 97891000.0,
-          "holding_ratio_pct": 2.662,
+          "holding_ratio_pct": 2.581,
           "status": "unchanged"
         },
         {
@@ -2302,7 +2302,7 @@
           "diff_pct": 0.0,
           "price": 2410.5,
           "market_value": 56164650.0,
-          "holding_ratio_pct": 1.527,
+          "holding_ratio_pct": 1.481,
           "status": "unchanged"
         },
         {
@@ -2319,7 +2319,7 @@
           "diff_pct": 0.0,
           "price": 75420.0,
           "market_value": 7542000.0,
-          "holding_ratio_pct": 0.205,
+          "holding_ratio_pct": 0.199,
           "status": "unchanged"
         },
         {
@@ -2336,7 +2336,7 @@
           "diff_pct": 0.0,
           "price": 4335.0,
           "market_value": 2601000.0,
-          "holding_ratio_pct": 0.071,
+          "holding_ratio_pct": 0.069,
           "status": "unchanged"
         }
       ],
@@ -2359,16 +2359,16 @@
         "added_count": 1,
         "removed_count": 1,
         "total_equity_value": 3677682170.0,
-        "cash_jpy": 0.0,
-        "cash_ratio_pct": null,
+        "cash_jpy": 114795293.0,
+        "cash_ratio_pct": 3.027,
         "reported_total_nav": null,
-        "total_fund_value": 3677682170.0,
+        "total_fund_value": 3792477463.0,
         "prev_cash_jpy": 86919429.0,
-        "cash_diff_jpy": null,
+        "cash_diff_jpy": 27875864.0,
         "prev_cash_ratio_pct": 2.301,
-        "cash_ratio_diff_pt": null,
+        "cash_ratio_diff_pt": 0.726,
         "prev_total_fund_value": 3776724299.0,
-        "nav_diff_jpy": -99042129.0
+        "nav_diff_jpy": 15753164.0
       },
       "items": [
         {
@@ -2384,7 +2384,7 @@
           "diff_pct": -4.314,
           "price": 3339.0,
           "market_value": 81471600.0,
-          "holding_ratio_pct": 2.215,
+          "holding_ratio_pct": 2.148,
           "status": "decreased"
         },
         {
@@ -2400,7 +2400,7 @@
           "diff_pct": 0.0,
           "price": 5030.0,
           "market_value": 119714000.0,
-          "holding_ratio_pct": 3.255,
+          "holding_ratio_pct": 3.157,
           "status": "unchanged"
         },
         {
@@ -2416,7 +2416,7 @@
           "diff_pct": 0.0,
           "price": 2362.5,
           "market_value": 21735000.0,
-          "holding_ratio_pct": 0.591,
+          "holding_ratio_pct": 0.573,
           "status": "unchanged"
         },
         {
@@ -2433,7 +2433,7 @@
           "diff_pct": 0.0,
           "price": 6778.0,
           "market_value": 50835000.0,
-          "holding_ratio_pct": 1.382,
+          "holding_ratio_pct": 1.34,
           "status": "unchanged"
         },
         {
@@ -2449,7 +2449,7 @@
           "diff_pct": 0.0,
           "price": 1352.0,
           "market_value": 65977600.0,
-          "holding_ratio_pct": 1.794,
+          "holding_ratio_pct": 1.74,
           "status": "unchanged"
         },
         {
@@ -2465,7 +2465,7 @@
           "diff_pct": 3.333,
           "price": 8560.0,
           "market_value": 212288000.0,
-          "holding_ratio_pct": 5.772,
+          "holding_ratio_pct": 5.598,
           "status": "increased"
         },
         {
@@ -2482,7 +2482,7 @@
           "diff_pct": 0.0,
           "price": 11000.0,
           "market_value": 3300000.0,
-          "holding_ratio_pct": 0.09,
+          "holding_ratio_pct": 0.087,
           "status": "unchanged"
         },
         {
@@ -2498,7 +2498,7 @@
           "diff_pct": 0.0,
           "price": 2750.5,
           "market_value": 47033550.0,
-          "holding_ratio_pct": 1.279,
+          "holding_ratio_pct": 1.24,
           "status": "unchanged"
         },
         {
@@ -2515,7 +2515,7 @@
           "diff_pct": 0.0,
           "price": 2299.0,
           "market_value": 243234200.0,
-          "holding_ratio_pct": 6.614,
+          "holding_ratio_pct": 6.414,
           "status": "unchanged"
         },
         {
@@ -2532,7 +2532,7 @@
           "diff_pct": 41.818,
           "price": 4777.0,
           "market_value": 37260600.0,
-          "holding_ratio_pct": 1.013,
+          "holding_ratio_pct": 0.982,
           "status": "increased"
         },
         {
@@ -2549,7 +2549,7 @@
           "diff_pct": 0.0,
           "price": 4269.0,
           "market_value": 35432700.0,
-          "holding_ratio_pct": 0.963,
+          "holding_ratio_pct": 0.934,
           "status": "unchanged"
         },
         {
@@ -2566,7 +2566,7 @@
           "diff_pct": 0.0,
           "price": 5690.0,
           "market_value": 48934000.0,
-          "holding_ratio_pct": 1.331,
+          "holding_ratio_pct": 1.29,
           "status": "unchanged"
         },
         {
@@ -2583,7 +2583,7 @@
           "diff_pct": -29.839,
           "price": 1534.0,
           "market_value": 13345800.0,
-          "holding_ratio_pct": 0.363,
+          "holding_ratio_pct": 0.352,
           "status": "decreased"
         },
         {
@@ -2600,7 +2600,7 @@
           "diff_pct": 0.0,
           "price": 5508.0,
           "market_value": 18176400.0,
-          "holding_ratio_pct": 0.494,
+          "holding_ratio_pct": 0.479,
           "status": "unchanged"
         },
         {
@@ -2617,7 +2617,7 @@
           "diff_pct": 0.0,
           "price": 2688.0,
           "market_value": 69081600.0,
-          "holding_ratio_pct": 1.878,
+          "holding_ratio_pct": 1.822,
           "status": "unchanged"
         },
         {
@@ -2633,7 +2633,7 @@
           "diff_pct": null,
           "price": 3315.0,
           "market_value": 67957500.0,
-          "holding_ratio_pct": 1.848,
+          "holding_ratio_pct": 1.792,
           "status": "added"
         },
         {
@@ -2649,7 +2649,7 @@
           "diff_pct": 8.148,
           "price": 7208.0,
           "market_value": 105236800.0,
-          "holding_ratio_pct": 2.861,
+          "holding_ratio_pct": 2.775,
           "status": "increased"
         },
         {
@@ -2665,7 +2665,7 @@
           "diff_pct": -3.077,
           "price": 2763.0,
           "market_value": 104441400.0,
-          "holding_ratio_pct": 2.84,
+          "holding_ratio_pct": 2.754,
           "status": "decreased"
         },
         {
@@ -2681,7 +2681,7 @@
           "diff_pct": 14.93,
           "price": 3053.0,
           "market_value": 124562400.0,
-          "holding_ratio_pct": 3.387,
+          "holding_ratio_pct": 3.284,
           "status": "increased"
         },
         {
@@ -2698,7 +2698,7 @@
           "diff_pct": 184.211,
           "price": 3496.0,
           "market_value": 18878400.0,
-          "holding_ratio_pct": 0.513,
+          "holding_ratio_pct": 0.498,
           "status": "increased"
         },
         {
@@ -2715,7 +2715,7 @@
           "diff_pct": 0.0,
           "price": 1826.0,
           "market_value": 12416800.0,
-          "holding_ratio_pct": 0.338,
+          "holding_ratio_pct": 0.327,
           "status": "unchanged"
         },
         {
@@ -2731,7 +2731,7 @@
           "diff_pct": -57.616,
           "price": 6833.0,
           "market_value": 43731200.0,
-          "holding_ratio_pct": 1.189,
+          "holding_ratio_pct": 1.153,
           "status": "decreased"
         },
         {
@@ -2747,7 +2747,7 @@
           "diff_pct": 0.0,
           "price": 4995.0,
           "market_value": 7992000.0,
-          "holding_ratio_pct": 0.217,
+          "holding_ratio_pct": 0.211,
           "status": "unchanged"
         },
         {
@@ -2764,7 +2764,7 @@
           "diff_pct": -14.458,
           "price": 3752.0,
           "market_value": 53278400.0,
-          "holding_ratio_pct": 1.449,
+          "holding_ratio_pct": 1.405,
           "status": "decreased"
         },
         {
@@ -2780,7 +2780,7 @@
           "diff_pct": 0.0,
           "price": 2439.5,
           "market_value": 20247850.0,
-          "holding_ratio_pct": 0.551,
+          "holding_ratio_pct": 0.534,
           "status": "unchanged"
         },
         {
@@ -2797,7 +2797,7 @@
           "diff_pct": 0.0,
           "price": 7552.0,
           "market_value": 68723200.0,
-          "holding_ratio_pct": 1.869,
+          "holding_ratio_pct": 1.812,
           "status": "unchanged"
         },
         {
@@ -2814,7 +2814,7 @@
           "diff_pct": -68.254,
           "price": 3899.0,
           "market_value": 7798000.0,
-          "holding_ratio_pct": 0.212,
+          "holding_ratio_pct": 0.206,
           "status": "decreased"
         },
         {
@@ -2831,7 +2831,7 @@
           "diff_pct": 0.0,
           "price": 1692.0,
           "market_value": 74109600.0,
-          "holding_ratio_pct": 2.015,
+          "holding_ratio_pct": 1.954,
           "status": "unchanged"
         },
         {
@@ -2848,7 +2848,7 @@
           "diff_pct": -25.899,
           "price": 5595.0,
           "market_value": 57628500.0,
-          "holding_ratio_pct": 1.567,
+          "holding_ratio_pct": 1.52,
           "status": "decreased"
         },
         {
@@ -2879,7 +2879,7 @@
           "diff_pct": 0.0,
           "price": 2946.5,
           "market_value": 12080650.0,
-          "holding_ratio_pct": 0.328,
+          "holding_ratio_pct": 0.319,
           "status": "unchanged"
         },
         {
@@ -2896,7 +2896,7 @@
           "diff_pct": 2.846,
           "price": 2916.5,
           "market_value": 73787450.0,
-          "holding_ratio_pct": 2.006,
+          "holding_ratio_pct": 1.946,
           "status": "increased"
         },
         {
@@ -2912,7 +2912,7 @@
           "diff_pct": 0.0,
           "price": 1747.0,
           "market_value": 12578400.0,
-          "holding_ratio_pct": 0.342,
+          "holding_ratio_pct": 0.332,
           "status": "unchanged"
         },
         {
@@ -2928,7 +2928,7 @@
           "diff_pct": 0.0,
           "price": 669.0,
           "market_value": 16056000.0,
-          "holding_ratio_pct": 0.437,
+          "holding_ratio_pct": 0.423,
           "status": "unchanged"
         },
         {
@@ -2945,7 +2945,7 @@
           "diff_pct": -31.579,
           "price": 16100.0,
           "market_value": 41860000.0,
-          "holding_ratio_pct": 1.138,
+          "holding_ratio_pct": 1.104,
           "status": "decreased"
         },
         {
@@ -2962,7 +2962,7 @@
           "diff_pct": 0.0,
           "price": 5313.0,
           "market_value": 13282500.0,
-          "holding_ratio_pct": 0.361,
+          "holding_ratio_pct": 0.35,
           "status": "unchanged"
         },
         {
@@ -2979,7 +2979,7 @@
           "diff_pct": 0.0,
           "price": 6168.0,
           "market_value": 11102400.0,
-          "holding_ratio_pct": 0.302,
+          "holding_ratio_pct": 0.293,
           "status": "unchanged"
         },
         {
@@ -2996,7 +2996,7 @@
           "diff_pct": 0.0,
           "price": 3627.0,
           "market_value": 4352400.0,
-          "holding_ratio_pct": 0.118,
+          "holding_ratio_pct": 0.115,
           "status": "unchanged"
         },
         {
@@ -3013,7 +3013,7 @@
           "diff_pct": 13.333,
           "price": 23455.0,
           "market_value": 39873500.0,
-          "holding_ratio_pct": 1.084,
+          "holding_ratio_pct": 1.051,
           "status": "increased"
         },
         {
@@ -3030,7 +3030,7 @@
           "diff_pct": -8.271,
           "price": 1774.0,
           "market_value": 21642800.0,
-          "holding_ratio_pct": 0.588,
+          "holding_ratio_pct": 0.571,
           "status": "decreased"
         },
         {
@@ -3047,7 +3047,7 @@
           "diff_pct": -6.329,
           "price": 5882.0,
           "market_value": 87053600.0,
-          "holding_ratio_pct": 2.367,
+          "holding_ratio_pct": 2.295,
           "status": "decreased"
         },
         {
@@ -3064,7 +3064,7 @@
           "diff_pct": 0.0,
           "price": 12625.0,
           "market_value": 11362500.0,
-          "holding_ratio_pct": 0.309,
+          "holding_ratio_pct": 0.3,
           "status": "unchanged"
         },
         {
@@ -3081,7 +3081,7 @@
           "diff_pct": 0.0,
           "price": 4148.0,
           "market_value": 119877200.0,
-          "holding_ratio_pct": 3.26,
+          "holding_ratio_pct": 3.161,
           "status": "unchanged"
         },
         {
@@ -3098,7 +3098,7 @@
           "diff_pct": -5.128,
           "price": 4233.0,
           "market_value": 140958900.0,
-          "holding_ratio_pct": 3.833,
+          "holding_ratio_pct": 3.717,
           "status": "decreased"
         },
         {
@@ -3115,7 +3115,7 @@
           "diff_pct": 0.0,
           "price": 2645.5,
           "market_value": 4761900.0,
-          "holding_ratio_pct": 0.129,
+          "holding_ratio_pct": 0.126,
           "status": "unchanged"
         },
         {
@@ -3132,7 +3132,7 @@
           "diff_pct": 0.0,
           "price": 1690.0,
           "market_value": 16900000.0,
-          "holding_ratio_pct": 0.46,
+          "holding_ratio_pct": 0.446,
           "status": "unchanged"
         },
         {
@@ -3148,7 +3148,7 @@
           "diff_pct": -75.0,
           "price": 26340.0,
           "market_value": 2634000.0,
-          "holding_ratio_pct": 0.072,
+          "holding_ratio_pct": 0.069,
           "status": "decreased"
         },
         {
@@ -3165,7 +3165,7 @@
           "diff_pct": 1.25,
           "price": 15565.0,
           "market_value": 126076500.0,
-          "holding_ratio_pct": 3.428,
+          "holding_ratio_pct": 3.324,
           "status": "increased"
         },
         {
@@ -3181,7 +3181,7 @@
           "diff_pct": 0.0,
           "price": 6125.0,
           "market_value": 77175000.0,
-          "holding_ratio_pct": 2.098,
+          "holding_ratio_pct": 2.035,
           "status": "unchanged"
         },
         {
@@ -3197,7 +3197,7 @@
           "diff_pct": 0.0,
           "price": 9390.0,
           "market_value": 55401000.0,
-          "holding_ratio_pct": 1.506,
+          "holding_ratio_pct": 1.461,
           "status": "unchanged"
         },
         {
@@ -3214,7 +3214,7 @@
           "diff_pct": -33.333,
           "price": 5190.0,
           "market_value": 9342000.0,
-          "holding_ratio_pct": 0.254,
+          "holding_ratio_pct": 0.246,
           "status": "decreased"
         },
         {
@@ -3230,7 +3230,7 @@
           "diff_pct": 0.0,
           "price": 2234.0,
           "market_value": 127338000.0,
-          "holding_ratio_pct": 3.462,
+          "holding_ratio_pct": 3.358,
           "status": "unchanged"
         },
         {
@@ -3247,7 +3247,7 @@
           "diff_pct": -5.082,
           "price": 3551.0,
           "market_value": 185717300.0,
-          "holding_ratio_pct": 5.05,
+          "holding_ratio_pct": 4.897,
           "status": "decreased"
         },
         {
@@ -3264,7 +3264,7 @@
           "diff_pct": 0.0,
           "price": 749.3,
           "market_value": 4196080.0,
-          "holding_ratio_pct": 0.114,
+          "holding_ratio_pct": 0.111,
           "status": "unchanged"
         },
         {
@@ -3281,7 +3281,7 @@
           "diff_pct": 6.25,
           "price": 11760.0,
           "market_value": 59976000.0,
-          "holding_ratio_pct": 1.631,
+          "holding_ratio_pct": 1.581,
           "status": "increased"
         },
         {
@@ -3297,7 +3297,7 @@
           "diff_pct": 10.423,
           "price": 1571.0,
           "market_value": 53256900.0,
-          "holding_ratio_pct": 1.448,
+          "holding_ratio_pct": 1.404,
           "status": "increased"
         },
         {
@@ -3314,7 +3314,7 @@
           "diff_pct": 227.273,
           "price": 24745.0,
           "market_value": 89082000.0,
-          "holding_ratio_pct": 2.422,
+          "holding_ratio_pct": 2.349,
           "status": "increased"
         },
         {
@@ -3330,7 +3330,7 @@
           "diff_pct": 7.818,
           "price": 3857.0,
           "market_value": 127666700.0,
-          "holding_ratio_pct": 3.471,
+          "holding_ratio_pct": 3.366,
           "status": "increased"
         },
         {
@@ -3347,7 +3347,7 @@
           "diff_pct": -59.756,
           "price": 2353.5,
           "market_value": 7766550.0,
-          "holding_ratio_pct": 0.211,
+          "holding_ratio_pct": 0.205,
           "status": "decreased"
         },
         {
@@ -3364,7 +3364,7 @@
           "diff_pct": -31.579,
           "price": 6254.0,
           "market_value": 8130200.0,
-          "holding_ratio_pct": 0.221,
+          "holding_ratio_pct": 0.214,
           "status": "decreased"
         },
         {
@@ -3380,7 +3380,7 @@
           "diff_pct": -92.857,
           "price": 7987.0,
           "market_value": 798700.0,
-          "holding_ratio_pct": 0.022,
+          "holding_ratio_pct": 0.021,
           "status": "decreased"
         },
         {
@@ -3396,7 +3396,7 @@
           "diff_pct": -15.385,
           "price": 1675.5,
           "market_value": 42390150.0,
-          "holding_ratio_pct": 1.153,
+          "holding_ratio_pct": 1.118,
           "status": "decreased"
         },
         {
@@ -3413,7 +3413,7 @@
           "diff_pct": 0.0,
           "price": 2027.5,
           "market_value": 17842000.0,
-          "holding_ratio_pct": 0.485,
+          "holding_ratio_pct": 0.47,
           "status": "unchanged"
         },
         {
@@ -3429,7 +3429,7 @@
           "diff_pct": -43.182,
           "price": 3070.0,
           "market_value": 15350000.0,
-          "holding_ratio_pct": 0.417,
+          "holding_ratio_pct": 0.405,
           "status": "decreased"
         },
         {
@@ -3445,7 +3445,7 @@
           "diff_pct": 0.0,
           "price": 1793.5,
           "market_value": 16141500.0,
-          "holding_ratio_pct": 0.439,
+          "holding_ratio_pct": 0.426,
           "status": "unchanged"
         },
         {
@@ -3461,7 +3461,7 @@
           "diff_pct": -10.549,
           "price": 586.1,
           "market_value": 24850640.0,
-          "holding_ratio_pct": 0.676,
+          "holding_ratio_pct": 0.655,
           "status": "decreased"
         },
         {
@@ -3477,7 +3477,7 @@
           "diff_pct": 0.0,
           "price": 3694.0,
           "market_value": 97891000.0,
-          "holding_ratio_pct": 2.662,
+          "holding_ratio_pct": 2.581,
           "status": "unchanged"
         },
         {
@@ -3494,7 +3494,7 @@
           "diff_pct": 0.0,
           "price": 2410.5,
           "market_value": 56164650.0,
-          "holding_ratio_pct": 1.527,
+          "holding_ratio_pct": 1.481,
           "status": "unchanged"
         },
         {
@@ -3511,7 +3511,7 @@
           "diff_pct": 0.0,
           "price": 75420.0,
           "market_value": 7542000.0,
-          "holding_ratio_pct": 0.205,
+          "holding_ratio_pct": 0.199,
           "status": "unchanged"
         },
         {
@@ -3528,7 +3528,7 @@
           "diff_pct": 0.0,
           "price": 4335.0,
           "market_value": 2601000.0,
-          "holding_ratio_pct": 0.071,
+          "holding_ratio_pct": 0.069,
           "status": "unchanged"
         }
       ],
@@ -3546,7 +3546,7 @@
           "diff_pct": 14.93,
           "price": 3053.0,
           "market_value": 124562400.0,
-          "holding_ratio_pct": 3.387,
+          "holding_ratio_pct": 3.284,
           "status": "increased"
         },
         {
@@ -3563,7 +3563,7 @@
           "diff_pct": 184.211,
           "price": 3496.0,
           "market_value": 18878400.0,
-          "holding_ratio_pct": 0.513,
+          "holding_ratio_pct": 0.498,
           "status": "increased"
         },
         {
@@ -3579,7 +3579,7 @@
           "diff_pct": 10.423,
           "price": 1571.0,
           "market_value": 53256900.0,
-          "holding_ratio_pct": 1.448,
+          "holding_ratio_pct": 1.404,
           "status": "increased"
         },
         {
@@ -3596,7 +3596,7 @@
           "diff_pct": 227.273,
           "price": 24745.0,
           "market_value": 89082000.0,
-          "holding_ratio_pct": 2.422,
+          "holding_ratio_pct": 2.349,
           "status": "increased"
         },
         {
@@ -3612,7 +3612,7 @@
           "diff_pct": 7.818,
           "price": 3857.0,
           "market_value": 127666700.0,
-          "holding_ratio_pct": 3.471,
+          "holding_ratio_pct": 3.366,
           "status": "increased"
         },
         {
@@ -3629,7 +3629,7 @@
           "diff_pct": 41.818,
           "price": 4777.0,
           "market_value": 37260600.0,
-          "holding_ratio_pct": 1.013,
+          "holding_ratio_pct": 0.982,
           "status": "increased"
         },
         {
@@ -3645,7 +3645,7 @@
           "diff_pct": 8.148,
           "price": 7208.0,
           "market_value": 105236800.0,
-          "holding_ratio_pct": 2.861,
+          "holding_ratio_pct": 2.775,
           "status": "increased"
         },
         {
@@ -3661,7 +3661,7 @@
           "diff_pct": 3.333,
           "price": 8560.0,
           "market_value": 212288000.0,
-          "holding_ratio_pct": 5.772,
+          "holding_ratio_pct": 5.598,
           "status": "increased"
         },
         {
@@ -3678,7 +3678,7 @@
           "diff_pct": 2.846,
           "price": 2916.5,
           "market_value": 73787450.0,
-          "holding_ratio_pct": 2.006,
+          "holding_ratio_pct": 1.946,
           "status": "increased"
         },
         {
@@ -3695,7 +3695,7 @@
           "diff_pct": 6.25,
           "price": 11760.0,
           "market_value": 59976000.0,
-          "holding_ratio_pct": 1.631,
+          "holding_ratio_pct": 1.581,
           "status": "increased"
         },
         {
@@ -3712,7 +3712,7 @@
           "diff_pct": 13.333,
           "price": 23455.0,
           "market_value": 39873500.0,
-          "holding_ratio_pct": 1.084,
+          "holding_ratio_pct": 1.051,
           "status": "increased"
         },
         {
@@ -3729,7 +3729,7 @@
           "diff_pct": 1.25,
           "price": 15565.0,
           "market_value": 126076500.0,
-          "holding_ratio_pct": 3.428,
+          "holding_ratio_pct": 3.324,
           "status": "increased"
         }
       ],
@@ -3747,7 +3747,7 @@
           "diff_pct": -57.616,
           "price": 6833.0,
           "market_value": 43731200.0,
-          "holding_ratio_pct": 1.189,
+          "holding_ratio_pct": 1.153,
           "status": "decreased"
         },
         {
@@ -3763,7 +3763,7 @@
           "diff_pct": -10.549,
           "price": 586.1,
           "market_value": 24850640.0,
-          "holding_ratio_pct": 0.676,
+          "holding_ratio_pct": 0.655,
           "status": "decreased"
         },
         {
@@ -3780,7 +3780,7 @@
           "diff_pct": -59.756,
           "price": 2353.5,
           "market_value": 7766550.0,
-          "holding_ratio_pct": 0.211,
+          "holding_ratio_pct": 0.205,
           "status": "decreased"
         },
         {
@@ -3796,7 +3796,7 @@
           "diff_pct": -15.385,
           "price": 1675.5,
           "market_value": 42390150.0,
-          "holding_ratio_pct": 1.153,
+          "holding_ratio_pct": 1.118,
           "status": "decreased"
         },
         {
@@ -3813,7 +3813,7 @@
           "diff_pct": -68.254,
           "price": 3899.0,
           "market_value": 7798000.0,
-          "holding_ratio_pct": 0.212,
+          "holding_ratio_pct": 0.206,
           "status": "decreased"
         },
         {
@@ -3829,7 +3829,7 @@
           "diff_pct": -43.182,
           "price": 3070.0,
           "market_value": 15350000.0,
-          "holding_ratio_pct": 0.417,
+          "holding_ratio_pct": 0.405,
           "status": "decreased"
         },
         {
@@ -3846,7 +3846,7 @@
           "diff_pct": -29.839,
           "price": 1534.0,
           "market_value": 13345800.0,
-          "holding_ratio_pct": 0.363,
+          "holding_ratio_pct": 0.352,
           "status": "decreased"
         },
         {
@@ -3863,7 +3863,7 @@
           "diff_pct": -25.899,
           "price": 5595.0,
           "market_value": 57628500.0,
-          "holding_ratio_pct": 1.567,
+          "holding_ratio_pct": 1.52,
           "status": "decreased"
         },
         {
@@ -3880,7 +3880,7 @@
           "diff_pct": -5.082,
           "price": 3551.0,
           "market_value": 185717300.0,
-          "holding_ratio_pct": 5.05,
+          "holding_ratio_pct": 4.897,
           "status": "decreased"
         },
         {
@@ -3897,7 +3897,7 @@
           "diff_pct": -14.458,
           "price": 3752.0,
           "market_value": 53278400.0,
-          "holding_ratio_pct": 1.449,
+          "holding_ratio_pct": 1.405,
           "status": "decreased"
         },
         {
@@ -3914,7 +3914,7 @@
           "diff_pct": -5.128,
           "price": 4233.0,
           "market_value": 140958900.0,
-          "holding_ratio_pct": 3.833,
+          "holding_ratio_pct": 3.717,
           "status": "decreased"
         },
         {
@@ -3930,7 +3930,7 @@
           "diff_pct": -92.857,
           "price": 7987.0,
           "market_value": 798700.0,
-          "holding_ratio_pct": 0.022,
+          "holding_ratio_pct": 0.021,
           "status": "decreased"
         },
         {
@@ -3946,7 +3946,7 @@
           "diff_pct": -3.077,
           "price": 2763.0,
           "market_value": 104441400.0,
-          "holding_ratio_pct": 2.84,
+          "holding_ratio_pct": 2.754,
           "status": "decreased"
         },
         {
@@ -3963,7 +3963,7 @@
           "diff_pct": -31.579,
           "price": 16100.0,
           "market_value": 41860000.0,
-          "holding_ratio_pct": 1.138,
+          "holding_ratio_pct": 1.104,
           "status": "decreased"
         },
         {
@@ -3979,7 +3979,7 @@
           "diff_pct": -4.314,
           "price": 3339.0,
           "market_value": 81471600.0,
-          "holding_ratio_pct": 2.215,
+          "holding_ratio_pct": 2.148,
           "status": "decreased"
         },
         {
@@ -3996,7 +3996,7 @@
           "diff_pct": -8.271,
           "price": 1774.0,
           "market_value": 21642800.0,
-          "holding_ratio_pct": 0.588,
+          "holding_ratio_pct": 0.571,
           "status": "decreased"
         },
         {
@@ -4013,7 +4013,7 @@
           "diff_pct": -6.329,
           "price": 5882.0,
           "market_value": 87053600.0,
-          "holding_ratio_pct": 2.367,
+          "holding_ratio_pct": 2.295,
           "status": "decreased"
         },
         {
@@ -4030,7 +4030,7 @@
           "diff_pct": -33.333,
           "price": 5190.0,
           "market_value": 9342000.0,
-          "holding_ratio_pct": 0.254,
+          "holding_ratio_pct": 0.246,
           "status": "decreased"
         },
         {
@@ -4047,7 +4047,7 @@
           "diff_pct": -31.579,
           "price": 6254.0,
           "market_value": 8130200.0,
-          "holding_ratio_pct": 0.221,
+          "holding_ratio_pct": 0.214,
           "status": "decreased"
         },
         {
@@ -4063,7 +4063,7 @@
           "diff_pct": -75.0,
           "price": 26340.0,
           "market_value": 2634000.0,
-          "holding_ratio_pct": 0.072,
+          "holding_ratio_pct": 0.069,
           "status": "decreased"
         }
       ],
@@ -4081,7 +4081,7 @@
           "diff_pct": null,
           "price": 3315.0,
           "market_value": 67957500.0,
-          "holding_ratio_pct": 1.848,
+          "holding_ratio_pct": 1.792,
           "status": "added"
         }
       ],
@@ -4116,16 +4116,16 @@
         "added_count": 2,
         "removed_count": 3,
         "total_equity_value": 3677682170.0,
-        "cash_jpy": 0.0,
-        "cash_ratio_pct": null,
+        "cash_jpy": 114795293.0,
+        "cash_ratio_pct": 3.027,
         "reported_total_nav": null,
-        "total_fund_value": 3677682170.0,
+        "total_fund_value": 3792477463.0,
         "prev_cash_jpy": 242717799.0,
-        "cash_diff_jpy": null,
+        "cash_diff_jpy": -127922506.0,
         "prev_cash_ratio_pct": 6.426,
-        "cash_ratio_diff_pt": null,
+        "cash_ratio_diff_pt": -3.399,
         "prev_total_fund_value": 3777061059.0,
-        "nav_diff_jpy": -99378889.0
+        "nav_diff_jpy": 15416404.0
       },
       "items": [
         {
@@ -4141,7 +4141,7 @@
           "diff_pct": 3.39,
           "price": 3339.0,
           "market_value": 81471600.0,
-          "holding_ratio_pct": 2.215,
+          "holding_ratio_pct": 2.148,
           "status": "increased"
         },
         {
@@ -4157,7 +4157,7 @@
           "diff_pct": 25.263,
           "price": 5030.0,
           "market_value": 119714000.0,
-          "holding_ratio_pct": 3.255,
+          "holding_ratio_pct": 3.157,
           "status": "increased"
         },
         {
@@ -4173,7 +4173,7 @@
           "diff_pct": 0.0,
           "price": 2362.5,
           "market_value": 21735000.0,
-          "holding_ratio_pct": 0.591,
+          "holding_ratio_pct": 0.573,
           "status": "unchanged"
         },
         {
@@ -4190,7 +4190,7 @@
           "diff_pct": -2.597,
           "price": 6778.0,
           "market_value": 50835000.0,
-          "holding_ratio_pct": 1.382,
+          "holding_ratio_pct": 1.34,
           "status": "decreased"
         },
         {
@@ -4206,7 +4206,7 @@
           "diff_pct": 7.253,
           "price": 1352.0,
           "market_value": 65977600.0,
-          "holding_ratio_pct": 1.794,
+          "holding_ratio_pct": 1.74,
           "status": "increased"
         },
         {
@@ -4222,7 +4222,7 @@
           "diff_pct": 3.333,
           "price": 8560.0,
           "market_value": 212288000.0,
-          "holding_ratio_pct": 5.772,
+          "holding_ratio_pct": 5.598,
           "status": "increased"
         },
         {
@@ -4239,7 +4239,7 @@
           "diff_pct": 0.0,
           "price": 11000.0,
           "market_value": 3300000.0,
-          "holding_ratio_pct": 0.09,
+          "holding_ratio_pct": 0.087,
           "status": "unchanged"
         },
         {
@@ -4255,7 +4255,7 @@
           "diff_pct": 0.0,
           "price": 2750.5,
           "market_value": 47033550.0,
-          "holding_ratio_pct": 1.279,
+          "holding_ratio_pct": 1.24,
           "status": "unchanged"
         },
         {
@@ -4272,7 +4272,7 @@
           "diff_pct": -4.08,
           "price": 2299.0,
           "market_value": 243234200.0,
-          "holding_ratio_pct": 6.614,
+          "holding_ratio_pct": 6.414,
           "status": "decreased"
         },
         {
@@ -4289,7 +4289,7 @@
           "diff_pct": 41.818,
           "price": 4777.0,
           "market_value": 37260600.0,
-          "holding_ratio_pct": 1.013,
+          "holding_ratio_pct": 0.982,
           "status": "increased"
         },
         {
@@ -4306,7 +4306,7 @@
           "diff_pct": 5.063,
           "price": 4269.0,
           "market_value": 35432700.0,
-          "holding_ratio_pct": 0.963,
+          "holding_ratio_pct": 0.934,
           "status": "increased"
         },
         {
@@ -4323,7 +4323,7 @@
           "diff_pct": 11.688,
           "price": 5690.0,
           "market_value": 48934000.0,
-          "holding_ratio_pct": 1.331,
+          "holding_ratio_pct": 1.29,
           "status": "increased"
         },
         {
@@ -4340,7 +4340,7 @@
           "diff_pct": -29.839,
           "price": 1534.0,
           "market_value": 13345800.0,
-          "holding_ratio_pct": 0.363,
+          "holding_ratio_pct": 0.352,
           "status": "decreased"
         },
         {
@@ -4357,7 +4357,7 @@
           "diff_pct": 0.0,
           "price": 5508.0,
           "market_value": 18176400.0,
-          "holding_ratio_pct": 0.494,
+          "holding_ratio_pct": 0.479,
           "status": "unchanged"
         },
         {
@@ -4374,7 +4374,7 @@
           "diff_pct": 0.0,
           "price": 2688.0,
           "market_value": 69081600.0,
-          "holding_ratio_pct": 1.878,
+          "holding_ratio_pct": 1.822,
           "status": "unchanged"
         },
         {
@@ -4390,7 +4390,7 @@
           "diff_pct": null,
           "price": 3315.0,
           "market_value": 67957500.0,
-          "holding_ratio_pct": 1.848,
+          "holding_ratio_pct": 1.792,
           "status": "added"
         },
         {
@@ -4406,7 +4406,7 @@
           "diff_pct": 8.148,
           "price": 7208.0,
           "market_value": 105236800.0,
-          "holding_ratio_pct": 2.861,
+          "holding_ratio_pct": 2.775,
           "status": "increased"
         },
         {
@@ -4422,7 +4422,7 @@
           "diff_pct": 6.18,
           "price": 2763.0,
           "market_value": 104441400.0,
-          "holding_ratio_pct": 2.84,
+          "holding_ratio_pct": 2.754,
           "status": "increased"
         },
         {
@@ -4438,7 +4438,7 @@
           "diff_pct": 53.962,
           "price": 3053.0,
           "market_value": 124562400.0,
-          "holding_ratio_pct": 3.387,
+          "holding_ratio_pct": 3.284,
           "status": "increased"
         },
         {
@@ -4455,7 +4455,7 @@
           "diff_pct": 184.211,
           "price": 3496.0,
           "market_value": 18878400.0,
-          "holding_ratio_pct": 0.513,
+          "holding_ratio_pct": 0.498,
           "status": "increased"
         },
         {
@@ -4472,7 +4472,7 @@
           "diff_pct": 0.0,
           "price": 1826.0,
           "market_value": 12416800.0,
-          "holding_ratio_pct": 0.338,
+          "holding_ratio_pct": 0.327,
           "status": "unchanged"
         },
         {
@@ -4488,7 +4488,7 @@
           "diff_pct": -68.627,
           "price": 6833.0,
           "market_value": 43731200.0,
-          "holding_ratio_pct": 1.189,
+          "holding_ratio_pct": 1.153,
           "status": "decreased"
         },
         {
@@ -4504,7 +4504,7 @@
           "diff_pct": 0.0,
           "price": 4995.0,
           "market_value": 7992000.0,
-          "holding_ratio_pct": 0.217,
+          "holding_ratio_pct": 0.211,
           "status": "unchanged"
         },
         {
@@ -4521,7 +4521,7 @@
           "diff_pct": -16.959,
           "price": 3752.0,
           "market_value": 53278400.0,
-          "holding_ratio_pct": 1.449,
+          "holding_ratio_pct": 1.405,
           "status": "decreased"
         },
         {
@@ -4537,7 +4537,7 @@
           "diff_pct": 0.0,
           "price": 2439.5,
           "market_value": 20247850.0,
-          "holding_ratio_pct": 0.551,
+          "holding_ratio_pct": 0.534,
           "status": "unchanged"
         },
         {
@@ -4554,7 +4554,7 @@
           "diff_pct": 3.409,
           "price": 7552.0,
           "market_value": 68723200.0,
-          "holding_ratio_pct": 1.869,
+          "holding_ratio_pct": 1.812,
           "status": "increased"
         },
         {
@@ -4571,7 +4571,7 @@
           "diff_pct": -68.254,
           "price": 3899.0,
           "market_value": 7798000.0,
-          "holding_ratio_pct": 0.212,
+          "holding_ratio_pct": 0.206,
           "status": "decreased"
         },
         {
@@ -4588,7 +4588,7 @@
           "diff_pct": 19.346,
           "price": 1692.0,
           "market_value": 74109600.0,
-          "holding_ratio_pct": 2.015,
+          "holding_ratio_pct": 1.954,
           "status": "increased"
         },
         {
@@ -4605,7 +4605,7 @@
           "diff_pct": -29.452,
           "price": 5595.0,
           "market_value": 57628500.0,
-          "holding_ratio_pct": 1.567,
+          "holding_ratio_pct": 1.52,
           "status": "decreased"
         },
         {
@@ -4636,7 +4636,7 @@
           "diff_pct": 0.0,
           "price": 2946.5,
           "market_value": 12080650.0,
-          "holding_ratio_pct": 0.328,
+          "holding_ratio_pct": 0.319,
           "status": "unchanged"
         },
         {
@@ -4653,7 +4653,7 @@
           "diff_pct": 7.203,
           "price": 2916.5,
           "market_value": 73787450.0,
-          "holding_ratio_pct": 2.006,
+          "holding_ratio_pct": 1.946,
           "status": "increased"
         },
         {
@@ -4669,7 +4669,7 @@
           "diff_pct": 0.0,
           "price": 1747.0,
           "market_value": 12578400.0,
-          "holding_ratio_pct": 0.342,
+          "holding_ratio_pct": 0.332,
           "status": "unchanged"
         },
         {
@@ -4685,7 +4685,7 @@
           "diff_pct": 0.0,
           "price": 669.0,
           "market_value": 16056000.0,
-          "holding_ratio_pct": 0.437,
+          "holding_ratio_pct": 0.423,
           "status": "unchanged"
         },
         {
@@ -4702,7 +4702,7 @@
           "diff_pct": -50.0,
           "price": 16100.0,
           "market_value": 41860000.0,
-          "holding_ratio_pct": 1.138,
+          "holding_ratio_pct": 1.104,
           "status": "decreased"
         },
         {
@@ -4719,7 +4719,7 @@
           "diff_pct": 212.5,
           "price": 5313.0,
           "market_value": 13282500.0,
-          "holding_ratio_pct": 0.361,
+          "holding_ratio_pct": 0.35,
           "status": "increased"
         },
         {
@@ -4736,7 +4736,7 @@
           "diff_pct": 63.636,
           "price": 6168.0,
           "market_value": 11102400.0,
-          "holding_ratio_pct": 0.302,
+          "holding_ratio_pct": 0.293,
           "status": "increased"
         },
         {
@@ -4753,7 +4753,7 @@
           "diff_pct": 0.0,
           "price": 3627.0,
           "market_value": 4352400.0,
-          "holding_ratio_pct": 0.118,
+          "holding_ratio_pct": 0.115,
           "status": "unchanged"
         },
         {
@@ -4770,7 +4770,7 @@
           "diff_pct": 13.333,
           "price": 23455.0,
           "market_value": 39873500.0,
-          "holding_ratio_pct": 1.084,
+          "holding_ratio_pct": 1.051,
           "status": "increased"
         },
         {
@@ -4787,7 +4787,7 @@
           "diff_pct": 171.111,
           "price": 1774.0,
           "market_value": 21642800.0,
-          "holding_ratio_pct": 0.588,
+          "holding_ratio_pct": 0.571,
           "status": "increased"
         },
         {
@@ -4804,7 +4804,7 @@
           "diff_pct": -22.917,
           "price": 5882.0,
           "market_value": 87053600.0,
-          "holding_ratio_pct": 2.367,
+          "holding_ratio_pct": 2.295,
           "status": "decreased"
         },
         {
@@ -4821,7 +4821,7 @@
           "diff_pct": 0.0,
           "price": 12625.0,
           "market_value": 11362500.0,
-          "holding_ratio_pct": 0.309,
+          "holding_ratio_pct": 0.3,
           "status": "unchanged"
         },
         {
@@ -4838,7 +4838,7 @@
           "diff_pct": 0.347,
           "price": 4148.0,
           "market_value": 119877200.0,
-          "holding_ratio_pct": 3.26,
+          "holding_ratio_pct": 3.161,
           "status": "increased"
         },
         {
@@ -4855,7 +4855,7 @@
           "diff_pct": 0.0,
           "price": 4233.0,
           "market_value": 140958900.0,
-          "holding_ratio_pct": 3.833,
+          "holding_ratio_pct": 3.717,
           "status": "unchanged"
         },
         {
@@ -4872,7 +4872,7 @@
           "diff_pct": 0.0,
           "price": 2645.5,
           "market_value": 4761900.0,
-          "holding_ratio_pct": 0.129,
+          "holding_ratio_pct": 0.126,
           "status": "unchanged"
         },
         {
@@ -4889,7 +4889,7 @@
           "diff_pct": 0.0,
           "price": 1690.0,
           "market_value": 16900000.0,
-          "holding_ratio_pct": 0.46,
+          "holding_ratio_pct": 0.446,
           "status": "unchanged"
         },
         {
@@ -4905,7 +4905,7 @@
           "diff_pct": null,
           "price": 26340.0,
           "market_value": 2634000.0,
-          "holding_ratio_pct": 0.072,
+          "holding_ratio_pct": 0.069,
           "status": "added"
         },
         {
@@ -4922,7 +4922,7 @@
           "diff_pct": -4.706,
           "price": 15565.0,
           "market_value": 126076500.0,
-          "holding_ratio_pct": 3.428,
+          "holding_ratio_pct": 3.324,
           "status": "decreased"
         },
         {
@@ -4952,7 +4952,7 @@
           "diff_pct": -8.696,
           "price": 6125.0,
           "market_value": 77175000.0,
-          "holding_ratio_pct": 2.098,
+          "holding_ratio_pct": 2.035,
           "status": "decreased"
         },
         {
@@ -4968,7 +4968,7 @@
           "diff_pct": 78.788,
           "price": 9390.0,
           "market_value": 55401000.0,
-          "holding_ratio_pct": 1.506,
+          "holding_ratio_pct": 1.461,
           "status": "increased"
         },
         {
@@ -4985,7 +4985,7 @@
           "diff_pct": -52.632,
           "price": 5190.0,
           "market_value": 9342000.0,
-          "holding_ratio_pct": 0.254,
+          "holding_ratio_pct": 0.246,
           "status": "decreased"
         },
         {
@@ -5001,7 +5001,7 @@
           "diff_pct": 6.343,
           "price": 2234.0,
           "market_value": 127338000.0,
-          "holding_ratio_pct": 3.462,
+          "holding_ratio_pct": 3.358,
           "status": "increased"
         },
         {
@@ -5018,7 +5018,7 @@
           "diff_pct": -6.104,
           "price": 3551.0,
           "market_value": 185717300.0,
-          "holding_ratio_pct": 5.05,
+          "holding_ratio_pct": 4.897,
           "status": "decreased"
         },
         {
@@ -5035,7 +5035,7 @@
           "diff_pct": 0.0,
           "price": 749.3,
           "market_value": 4196080.0,
-          "holding_ratio_pct": 0.114,
+          "holding_ratio_pct": 0.111,
           "status": "unchanged"
         },
         {
@@ -5052,7 +5052,7 @@
           "diff_pct": 45.714,
           "price": 11760.0,
           "market_value": 59976000.0,
-          "holding_ratio_pct": 1.631,
+          "holding_ratio_pct": 1.581,
           "status": "increased"
         },
         {
@@ -5068,7 +5068,7 @@
           "diff_pct": 23.723,
           "price": 1571.0,
           "market_value": 53256900.0,
-          "holding_ratio_pct": 1.448,
+          "holding_ratio_pct": 1.404,
           "status": "increased"
         },
         {
@@ -5085,7 +5085,7 @@
           "diff_pct": 227.273,
           "price": 24745.0,
           "market_value": 89082000.0,
-          "holding_ratio_pct": 2.422,
+          "holding_ratio_pct": 2.349,
           "status": "increased"
         },
         {
@@ -5101,7 +5101,7 @@
           "diff_pct": 84.916,
           "price": 3857.0,
           "market_value": 127666700.0,
-          "holding_ratio_pct": 3.471,
+          "holding_ratio_pct": 3.366,
           "status": "increased"
         },
         {
@@ -5118,7 +5118,7 @@
           "diff_pct": -79.503,
           "price": 2353.5,
           "market_value": 7766550.0,
-          "holding_ratio_pct": 0.211,
+          "holding_ratio_pct": 0.205,
           "status": "decreased"
         },
         {
@@ -5135,7 +5135,7 @@
           "diff_pct": -56.667,
           "price": 6254.0,
           "market_value": 8130200.0,
-          "holding_ratio_pct": 0.221,
+          "holding_ratio_pct": 0.214,
           "status": "decreased"
         },
         {
@@ -5151,7 +5151,7 @@
           "diff_pct": -97.674,
           "price": 7987.0,
           "market_value": 798700.0,
-          "holding_ratio_pct": 0.022,
+          "holding_ratio_pct": 0.021,
           "status": "decreased"
         },
         {
@@ -5167,7 +5167,7 @@
           "diff_pct": -14.237,
           "price": 1675.5,
           "market_value": 42390150.0,
-          "holding_ratio_pct": 1.153,
+          "holding_ratio_pct": 1.118,
           "status": "decreased"
         },
         {
@@ -5184,7 +5184,7 @@
           "diff_pct": 33.333,
           "price": 2027.5,
           "market_value": 17842000.0,
-          "holding_ratio_pct": 0.485,
+          "holding_ratio_pct": 0.47,
           "status": "increased"
         },
         {
@@ -5200,7 +5200,7 @@
           "diff_pct": 316.667,
           "price": 3070.0,
           "market_value": 15350000.0,
-          "holding_ratio_pct": 0.417,
+          "holding_ratio_pct": 0.405,
           "status": "increased"
         },
         {
@@ -5216,7 +5216,7 @@
           "diff_pct": 0.0,
           "price": 1793.5,
           "market_value": 16141500.0,
-          "holding_ratio_pct": 0.439,
+          "holding_ratio_pct": 0.426,
           "status": "unchanged"
         },
         {
@@ -5232,7 +5232,7 @@
           "diff_pct": 28.097,
           "price": 586.1,
           "market_value": 24850640.0,
-          "holding_ratio_pct": 0.676,
+          "holding_ratio_pct": 0.655,
           "status": "increased"
         },
         {
@@ -5248,7 +5248,7 @@
           "diff_pct": 143.119,
           "price": 3694.0,
           "market_value": 97891000.0,
-          "holding_ratio_pct": 2.662,
+          "holding_ratio_pct": 2.581,
           "status": "increased"
         },
         {
@@ -5279,7 +5279,7 @@
           "diff_pct": 0.0,
           "price": 2410.5,
           "market_value": 56164650.0,
-          "holding_ratio_pct": 1.527,
+          "holding_ratio_pct": 1.481,
           "status": "unchanged"
         },
         {
@@ -5296,7 +5296,7 @@
           "diff_pct": 0.0,
           "price": 75420.0,
           "market_value": 7542000.0,
-          "holding_ratio_pct": 0.205,
+          "holding_ratio_pct": 0.199,
           "status": "unchanged"
         },
         {
@@ -5313,7 +5313,7 @@
           "diff_pct": -79.31,
           "price": 4335.0,
           "market_value": 2601000.0,
-          "holding_ratio_pct": 0.071,
+          "holding_ratio_pct": 0.069,
           "status": "decreased"
         }
       ],
@@ -5331,7 +5331,7 @@
           "diff_pct": 143.119,
           "price": 3694.0,
           "market_value": 97891000.0,
-          "holding_ratio_pct": 2.662,
+          "holding_ratio_pct": 2.581,
           "status": "increased"
         },
         {
@@ -5347,7 +5347,7 @@
           "diff_pct": 84.916,
           "price": 3857.0,
           "market_value": 127666700.0,
-          "holding_ratio_pct": 3.471,
+          "holding_ratio_pct": 3.366,
           "status": "increased"
         },
         {
@@ -5363,7 +5363,7 @@
           "diff_pct": 53.962,
           "price": 3053.0,
           "market_value": 124562400.0,
-          "holding_ratio_pct": 3.387,
+          "holding_ratio_pct": 3.284,
           "status": "increased"
         },
         {
@@ -5379,7 +5379,7 @@
           "diff_pct": 28.097,
           "price": 586.1,
           "market_value": 24850640.0,
-          "holding_ratio_pct": 0.676,
+          "holding_ratio_pct": 0.655,
           "status": "increased"
         },
         {
@@ -5396,7 +5396,7 @@
           "diff_pct": 171.111,
           "price": 1774.0,
           "market_value": 21642800.0,
-          "holding_ratio_pct": 0.588,
+          "holding_ratio_pct": 0.571,
           "status": "increased"
         },
         {
@@ -5413,7 +5413,7 @@
           "diff_pct": 19.346,
           "price": 1692.0,
           "market_value": 74109600.0,
-          "holding_ratio_pct": 2.015,
+          "holding_ratio_pct": 1.954,
           "status": "increased"
         },
         {
@@ -5429,7 +5429,7 @@
           "diff_pct": 23.723,
           "price": 1571.0,
           "market_value": 53256900.0,
-          "holding_ratio_pct": 1.448,
+          "holding_ratio_pct": 1.404,
           "status": "increased"
         },
         {
@@ -5445,7 +5445,7 @@
           "diff_pct": 25.263,
           "price": 5030.0,
           "market_value": 119714000.0,
-          "holding_ratio_pct": 3.255,
+          "holding_ratio_pct": 3.157,
           "status": "increased"
         },
         {
@@ -5461,7 +5461,7 @@
           "diff_pct": 316.667,
           "price": 3070.0,
           "market_value": 15350000.0,
-          "holding_ratio_pct": 0.417,
+          "holding_ratio_pct": 0.405,
           "status": "increased"
         },
         {
@@ -5478,7 +5478,7 @@
           "diff_pct": 184.211,
           "price": 3496.0,
           "market_value": 18878400.0,
-          "holding_ratio_pct": 0.513,
+          "holding_ratio_pct": 0.498,
           "status": "increased"
         },
         {
@@ -5494,7 +5494,7 @@
           "diff_pct": 6.343,
           "price": 2234.0,
           "market_value": 127338000.0,
-          "holding_ratio_pct": 3.462,
+          "holding_ratio_pct": 3.358,
           "status": "increased"
         },
         {
@@ -5510,7 +5510,7 @@
           "diff_pct": 7.253,
           "price": 1352.0,
           "market_value": 65977600.0,
-          "holding_ratio_pct": 1.794,
+          "holding_ratio_pct": 1.74,
           "status": "increased"
         },
         {
@@ -5526,7 +5526,7 @@
           "diff_pct": 78.788,
           "price": 9390.0,
           "market_value": 55401000.0,
-          "holding_ratio_pct": 1.506,
+          "holding_ratio_pct": 1.461,
           "status": "increased"
         },
         {
@@ -5543,7 +5543,7 @@
           "diff_pct": 227.273,
           "price": 24745.0,
           "market_value": 89082000.0,
-          "holding_ratio_pct": 2.422,
+          "holding_ratio_pct": 2.349,
           "status": "increased"
         },
         {
@@ -5560,7 +5560,7 @@
           "diff_pct": 41.818,
           "price": 4777.0,
           "market_value": 37260600.0,
-          "holding_ratio_pct": 1.013,
+          "holding_ratio_pct": 0.982,
           "status": "increased"
         },
         {
@@ -5576,7 +5576,7 @@
           "diff_pct": 6.18,
           "price": 2763.0,
           "market_value": 104441400.0,
-          "holding_ratio_pct": 2.84,
+          "holding_ratio_pct": 2.754,
           "status": "increased"
         },
         {
@@ -5593,7 +5593,7 @@
           "diff_pct": 33.333,
           "price": 2027.5,
           "market_value": 17842000.0,
-          "holding_ratio_pct": 0.485,
+          "holding_ratio_pct": 0.47,
           "status": "increased"
         },
         {
@@ -5610,7 +5610,7 @@
           "diff_pct": 7.203,
           "price": 2916.5,
           "market_value": 73787450.0,
-          "holding_ratio_pct": 2.006,
+          "holding_ratio_pct": 1.946,
           "status": "increased"
         },
         {
@@ -5627,7 +5627,7 @@
           "diff_pct": 212.5,
           "price": 5313.0,
           "market_value": 13282500.0,
-          "holding_ratio_pct": 0.361,
+          "holding_ratio_pct": 0.35,
           "status": "increased"
         },
         {
@@ -5644,7 +5644,7 @@
           "diff_pct": 45.714,
           "price": 11760.0,
           "market_value": 59976000.0,
-          "holding_ratio_pct": 1.631,
+          "holding_ratio_pct": 1.581,
           "status": "increased"
         },
         {
@@ -5660,7 +5660,7 @@
           "diff_pct": 8.148,
           "price": 7208.0,
           "market_value": 105236800.0,
-          "holding_ratio_pct": 2.861,
+          "holding_ratio_pct": 2.775,
           "status": "increased"
         },
         {
@@ -5677,7 +5677,7 @@
           "diff_pct": 11.688,
           "price": 5690.0,
           "market_value": 48934000.0,
-          "holding_ratio_pct": 1.331,
+          "holding_ratio_pct": 1.29,
           "status": "increased"
         },
         {
@@ -5693,7 +5693,7 @@
           "diff_pct": 3.333,
           "price": 8560.0,
           "market_value": 212288000.0,
-          "holding_ratio_pct": 5.772,
+          "holding_ratio_pct": 5.598,
           "status": "increased"
         },
         {
@@ -5709,7 +5709,7 @@
           "diff_pct": 3.39,
           "price": 3339.0,
           "market_value": 81471600.0,
-          "holding_ratio_pct": 2.215,
+          "holding_ratio_pct": 2.148,
           "status": "increased"
         },
         {
@@ -5726,7 +5726,7 @@
           "diff_pct": 63.636,
           "price": 6168.0,
           "market_value": 11102400.0,
-          "holding_ratio_pct": 0.302,
+          "holding_ratio_pct": 0.293,
           "status": "increased"
         },
         {
@@ -5743,7 +5743,7 @@
           "diff_pct": 5.063,
           "price": 4269.0,
           "market_value": 35432700.0,
-          "holding_ratio_pct": 0.963,
+          "holding_ratio_pct": 0.934,
           "status": "increased"
         },
         {
@@ -5760,7 +5760,7 @@
           "diff_pct": 3.409,
           "price": 7552.0,
           "market_value": 68723200.0,
-          "holding_ratio_pct": 1.869,
+          "holding_ratio_pct": 1.812,
           "status": "increased"
         },
         {
@@ -5777,7 +5777,7 @@
           "diff_pct": 13.333,
           "price": 23455.0,
           "market_value": 39873500.0,
-          "holding_ratio_pct": 1.084,
+          "holding_ratio_pct": 1.051,
           "status": "increased"
         },
         {
@@ -5794,7 +5794,7 @@
           "diff_pct": 0.347,
           "price": 4148.0,
           "market_value": 119877200.0,
-          "holding_ratio_pct": 3.26,
+          "holding_ratio_pct": 3.161,
           "status": "increased"
         }
       ],
@@ -5812,7 +5812,7 @@
           "diff_pct": -68.627,
           "price": 6833.0,
           "market_value": 43731200.0,
-          "holding_ratio_pct": 1.189,
+          "holding_ratio_pct": 1.153,
           "status": "decreased"
         },
         {
@@ -5829,7 +5829,7 @@
           "diff_pct": -79.503,
           "price": 2353.5,
           "market_value": 7766550.0,
-          "holding_ratio_pct": 0.211,
+          "holding_ratio_pct": 0.205,
           "status": "decreased"
         },
         {
@@ -5846,7 +5846,7 @@
           "diff_pct": -4.08,
           "price": 2299.0,
           "market_value": 243234200.0,
-          "holding_ratio_pct": 6.614,
+          "holding_ratio_pct": 6.414,
           "status": "decreased"
         },
         {
@@ -5863,7 +5863,7 @@
           "diff_pct": -22.917,
           "price": 5882.0,
           "market_value": 87053600.0,
-          "holding_ratio_pct": 2.367,
+          "holding_ratio_pct": 2.295,
           "status": "decreased"
         },
         {
@@ -5880,7 +5880,7 @@
           "diff_pct": -68.254,
           "price": 3899.0,
           "market_value": 7798000.0,
-          "holding_ratio_pct": 0.212,
+          "holding_ratio_pct": 0.206,
           "status": "decreased"
         },
         {
@@ -5897,7 +5897,7 @@
           "diff_pct": -29.452,
           "price": 5595.0,
           "market_value": 57628500.0,
-          "holding_ratio_pct": 1.567,
+          "holding_ratio_pct": 1.52,
           "status": "decreased"
         },
         {
@@ -5913,7 +5913,7 @@
           "diff_pct": -97.674,
           "price": 7987.0,
           "market_value": 798700.0,
-          "holding_ratio_pct": 0.022,
+          "holding_ratio_pct": 0.021,
           "status": "decreased"
         },
         {
@@ -5929,7 +5929,7 @@
           "diff_pct": -14.237,
           "price": 1675.5,
           "market_value": 42390150.0,
-          "holding_ratio_pct": 1.153,
+          "holding_ratio_pct": 1.118,
           "status": "decreased"
         },
         {
@@ -5946,7 +5946,7 @@
           "diff_pct": -29.839,
           "price": 1534.0,
           "market_value": 13345800.0,
-          "holding_ratio_pct": 0.363,
+          "holding_ratio_pct": 0.352,
           "status": "decreased"
         },
         {
@@ -5963,7 +5963,7 @@
           "diff_pct": -6.104,
           "price": 3551.0,
           "market_value": 185717300.0,
-          "holding_ratio_pct": 5.05,
+          "holding_ratio_pct": 4.897,
           "status": "decreased"
         },
         {
@@ -5980,7 +5980,7 @@
           "diff_pct": -16.959,
           "price": 3752.0,
           "market_value": 53278400.0,
-          "holding_ratio_pct": 1.449,
+          "holding_ratio_pct": 1.405,
           "status": "decreased"
         },
         {
@@ -5997,7 +5997,7 @@
           "diff_pct": -50.0,
           "price": 16100.0,
           "market_value": 41860000.0,
-          "holding_ratio_pct": 1.138,
+          "holding_ratio_pct": 1.104,
           "status": "decreased"
         },
         {
@@ -6014,7 +6014,7 @@
           "diff_pct": -79.31,
           "price": 4335.0,
           "market_value": 2601000.0,
-          "holding_ratio_pct": 0.071,
+          "holding_ratio_pct": 0.069,
           "status": "decreased"
         },
         {
@@ -6031,7 +6031,7 @@
           "diff_pct": -52.632,
           "price": 5190.0,
           "market_value": 9342000.0,
-          "holding_ratio_pct": 0.254,
+          "holding_ratio_pct": 0.246,
           "status": "decreased"
         },
         {
@@ -6048,7 +6048,7 @@
           "diff_pct": -56.667,
           "price": 6254.0,
           "market_value": 8130200.0,
-          "holding_ratio_pct": 0.221,
+          "holding_ratio_pct": 0.214,
           "status": "decreased"
         },
         {
@@ -6064,7 +6064,7 @@
           "diff_pct": -8.696,
           "price": 6125.0,
           "market_value": 77175000.0,
-          "holding_ratio_pct": 2.098,
+          "holding_ratio_pct": 2.035,
           "status": "decreased"
         },
         {
@@ -6081,7 +6081,7 @@
           "diff_pct": -4.706,
           "price": 15565.0,
           "market_value": 126076500.0,
-          "holding_ratio_pct": 3.428,
+          "holding_ratio_pct": 3.324,
           "status": "decreased"
         },
         {
@@ -6098,7 +6098,7 @@
           "diff_pct": -2.597,
           "price": 6778.0,
           "market_value": 50835000.0,
-          "holding_ratio_pct": 1.382,
+          "holding_ratio_pct": 1.34,
           "status": "decreased"
         }
       ],
@@ -6116,7 +6116,7 @@
           "diff_pct": null,
           "price": 3315.0,
           "market_value": 67957500.0,
-          "holding_ratio_pct": 1.848,
+          "holding_ratio_pct": 1.792,
           "status": "added"
         },
         {
@@ -6132,7 +6132,7 @@
           "diff_pct": null,
           "price": 26340.0,
           "market_value": 2634000.0,
-          "holding_ratio_pct": 0.072,
+          "holding_ratio_pct": 0.069,
           "status": "added"
         }
       ],
@@ -6195,16 +6195,16 @@
         "added_count": 2,
         "removed_count": 3,
         "total_equity_value": 3677682170.0,
-        "cash_jpy": 0.0,
-        "cash_ratio_pct": null,
+        "cash_jpy": 114795293.0,
+        "cash_ratio_pct": 3.027,
         "reported_total_nav": null,
-        "total_fund_value": 3677682170.0,
+        "total_fund_value": 3792477463.0,
         "prev_cash_jpy": 103406604.0,
-        "cash_diff_jpy": null,
+        "cash_diff_jpy": 11388689.0,
         "prev_cash_ratio_pct": 2.769,
-        "cash_ratio_diff_pt": null,
+        "cash_ratio_diff_pt": 0.258,
         "prev_total_fund_value": 3735092784.0,
-        "nav_diff_jpy": -57410614.0
+        "nav_diff_jpy": 57384679.0
       },
       "items": [
         {
@@ -6220,7 +6220,7 @@
           "diff_pct": 38.636,
           "price": 3339.0,
           "market_value": 81471600.0,
-          "holding_ratio_pct": 2.215,
+          "holding_ratio_pct": 2.148,
           "status": "increased"
         },
         {
@@ -6236,7 +6236,7 @@
           "diff_pct": 25.263,
           "price": 5030.0,
           "market_value": 119714000.0,
-          "holding_ratio_pct": 3.255,
+          "holding_ratio_pct": 3.157,
           "status": "increased"
         },
         {
@@ -6252,7 +6252,7 @@
           "diff_pct": 0.0,
           "price": 2362.5,
           "market_value": 21735000.0,
-          "holding_ratio_pct": 0.591,
+          "holding_ratio_pct": 0.573,
           "status": "unchanged"
         },
         {
@@ -6269,7 +6269,7 @@
           "diff_pct": -2.597,
           "price": 6778.0,
           "market_value": 50835000.0,
-          "holding_ratio_pct": 1.382,
+          "holding_ratio_pct": 1.34,
           "status": "decreased"
         },
         {
@@ -6285,7 +6285,7 @@
           "diff_pct": 7.253,
           "price": 1352.0,
           "market_value": 65977600.0,
-          "holding_ratio_pct": 1.794,
+          "holding_ratio_pct": 1.74,
           "status": "increased"
         },
         {
@@ -6301,7 +6301,7 @@
           "diff_pct": -13.889,
           "price": 8560.0,
           "market_value": 212288000.0,
-          "holding_ratio_pct": 5.772,
+          "holding_ratio_pct": 5.598,
           "status": "decreased"
         },
         {
@@ -6318,7 +6318,7 @@
           "diff_pct": 0.0,
           "price": 11000.0,
           "market_value": 3300000.0,
-          "holding_ratio_pct": 0.09,
+          "holding_ratio_pct": 0.087,
           "status": "unchanged"
         },
         {
@@ -6334,7 +6334,7 @@
           "diff_pct": 0.0,
           "price": 2750.5,
           "market_value": 47033550.0,
-          "holding_ratio_pct": 1.279,
+          "holding_ratio_pct": 1.24,
           "status": "unchanged"
         },
         {
@@ -6351,7 +6351,7 @@
           "diff_pct": -4.08,
           "price": 2299.0,
           "market_value": 243234200.0,
-          "holding_ratio_pct": 6.614,
+          "holding_ratio_pct": 6.414,
           "status": "decreased"
         },
         {
@@ -6368,7 +6368,7 @@
           "diff_pct": 41.818,
           "price": 4777.0,
           "market_value": 37260600.0,
-          "holding_ratio_pct": 1.013,
+          "holding_ratio_pct": 0.982,
           "status": "increased"
         },
         {
@@ -6385,7 +6385,7 @@
           "diff_pct": 29.688,
           "price": 4269.0,
           "market_value": 35432700.0,
-          "holding_ratio_pct": 0.963,
+          "holding_ratio_pct": 0.934,
           "status": "increased"
         },
         {
@@ -6402,7 +6402,7 @@
           "diff_pct": 244.0,
           "price": 5690.0,
           "market_value": 48934000.0,
-          "holding_ratio_pct": 1.331,
+          "holding_ratio_pct": 1.29,
           "status": "increased"
         },
         {
@@ -6419,7 +6419,7 @@
           "diff_pct": -29.839,
           "price": 1534.0,
           "market_value": 13345800.0,
-          "holding_ratio_pct": 0.363,
+          "holding_ratio_pct": 0.352,
           "status": "decreased"
         },
         {
@@ -6436,7 +6436,7 @@
           "diff_pct": 0.0,
           "price": 5508.0,
           "market_value": 18176400.0,
-          "holding_ratio_pct": 0.494,
+          "holding_ratio_pct": 0.479,
           "status": "unchanged"
         },
         {
@@ -6453,7 +6453,7 @@
           "diff_pct": 0.0,
           "price": 2688.0,
           "market_value": 69081600.0,
-          "holding_ratio_pct": 1.878,
+          "holding_ratio_pct": 1.822,
           "status": "unchanged"
         },
         {
@@ -6469,7 +6469,7 @@
           "diff_pct": null,
           "price": 3315.0,
           "market_value": 67957500.0,
-          "holding_ratio_pct": 1.848,
+          "holding_ratio_pct": 1.792,
           "status": "added"
         },
         {
@@ -6485,7 +6485,7 @@
           "diff_pct": 8.148,
           "price": 7208.0,
           "market_value": 105236800.0,
-          "holding_ratio_pct": 2.861,
+          "holding_ratio_pct": 2.775,
           "status": "increased"
         },
         {
@@ -6501,7 +6501,7 @@
           "diff_pct": 75.0,
           "price": 2763.0,
           "market_value": 104441400.0,
-          "holding_ratio_pct": 2.84,
+          "holding_ratio_pct": 2.754,
           "status": "increased"
         },
         {
@@ -6517,7 +6517,7 @@
           "diff_pct": 79.736,
           "price": 3053.0,
           "market_value": 124562400.0,
-          "holding_ratio_pct": 3.387,
+          "holding_ratio_pct": 3.284,
           "status": "increased"
         },
         {
@@ -6534,7 +6534,7 @@
           "diff_pct": 184.211,
           "price": 3496.0,
           "market_value": 18878400.0,
-          "holding_ratio_pct": 0.513,
+          "holding_ratio_pct": 0.498,
           "status": "increased"
         },
         {
@@ -6551,7 +6551,7 @@
           "diff_pct": 0.0,
           "price": 1826.0,
           "market_value": 12416800.0,
-          "holding_ratio_pct": 0.338,
+          "holding_ratio_pct": 0.327,
           "status": "unchanged"
         },
         {
@@ -6567,7 +6567,7 @@
           "diff_pct": -71.681,
           "price": 6833.0,
           "market_value": 43731200.0,
-          "holding_ratio_pct": 1.189,
+          "holding_ratio_pct": 1.153,
           "status": "decreased"
         },
         {
@@ -6583,7 +6583,7 @@
           "diff_pct": 0.0,
           "price": 4995.0,
           "market_value": 7992000.0,
-          "holding_ratio_pct": 0.217,
+          "holding_ratio_pct": 0.211,
           "status": "unchanged"
         },
         {
@@ -6600,7 +6600,7 @@
           "diff_pct": -16.959,
           "price": 3752.0,
           "market_value": 53278400.0,
-          "holding_ratio_pct": 1.449,
+          "holding_ratio_pct": 1.405,
           "status": "decreased"
         },
         {
@@ -6616,7 +6616,7 @@
           "diff_pct": 0.0,
           "price": 2439.5,
           "market_value": 20247850.0,
-          "holding_ratio_pct": 0.551,
+          "holding_ratio_pct": 0.534,
           "status": "unchanged"
         },
         {
@@ -6633,7 +6633,7 @@
           "diff_pct": 3.409,
           "price": 7552.0,
           "market_value": 68723200.0,
-          "holding_ratio_pct": 1.869,
+          "holding_ratio_pct": 1.812,
           "status": "increased"
         },
         {
@@ -6650,7 +6650,7 @@
           "diff_pct": -68.254,
           "price": 3899.0,
           "market_value": 7798000.0,
-          "holding_ratio_pct": 0.212,
+          "holding_ratio_pct": 0.206,
           "status": "decreased"
         },
         {
@@ -6667,7 +6667,7 @@
           "diff_pct": 36.875,
           "price": 1692.0,
           "market_value": 74109600.0,
-          "holding_ratio_pct": 2.015,
+          "holding_ratio_pct": 1.954,
           "status": "increased"
         },
         {
@@ -6684,7 +6684,7 @@
           "diff_pct": -29.452,
           "price": 5595.0,
           "market_value": 57628500.0,
-          "holding_ratio_pct": 1.567,
+          "holding_ratio_pct": 1.52,
           "status": "decreased"
         },
         {
@@ -6715,7 +6715,7 @@
           "diff_pct": -14.583,
           "price": 2946.5,
           "market_value": 12080650.0,
-          "holding_ratio_pct": 0.328,
+          "holding_ratio_pct": 0.319,
           "status": "decreased"
         },
         {
@@ -6732,7 +6732,7 @@
           "diff_pct": 12.946,
           "price": 2916.5,
           "market_value": 73787450.0,
-          "holding_ratio_pct": 2.006,
+          "holding_ratio_pct": 1.946,
           "status": "increased"
         },
         {
@@ -6748,7 +6748,7 @@
           "diff_pct": 0.0,
           "price": 1747.0,
           "market_value": 12578400.0,
-          "holding_ratio_pct": 0.342,
+          "holding_ratio_pct": 0.332,
           "status": "unchanged"
         },
         {
@@ -6764,7 +6764,7 @@
           "diff_pct": 14.833,
           "price": 669.0,
           "market_value": 16056000.0,
-          "holding_ratio_pct": 0.437,
+          "holding_ratio_pct": 0.423,
           "status": "increased"
         },
         {
@@ -6781,7 +6781,7 @@
           "diff_pct": -65.333,
           "price": 16100.0,
           "market_value": 41860000.0,
-          "holding_ratio_pct": 1.138,
+          "holding_ratio_pct": 1.104,
           "status": "decreased"
         },
         {
@@ -6798,7 +6798,7 @@
           "diff_pct": 212.5,
           "price": 5313.0,
           "market_value": 13282500.0,
-          "holding_ratio_pct": 0.361,
+          "holding_ratio_pct": 0.35,
           "status": "increased"
         },
         {
@@ -6815,7 +6815,7 @@
           "diff_pct": 63.636,
           "price": 6168.0,
           "market_value": 11102400.0,
-          "holding_ratio_pct": 0.302,
+          "holding_ratio_pct": 0.293,
           "status": "increased"
         },
         {
@@ -6832,7 +6832,7 @@
           "diff_pct": 0.0,
           "price": 3627.0,
           "market_value": 4352400.0,
-          "holding_ratio_pct": 0.118,
+          "holding_ratio_pct": 0.115,
           "status": "unchanged"
         },
         {
@@ -6849,7 +6849,7 @@
           "diff_pct": 13.333,
           "price": 23455.0,
           "market_value": 39873500.0,
-          "holding_ratio_pct": 1.084,
+          "holding_ratio_pct": 1.051,
           "status": "increased"
         },
         {
@@ -6866,7 +6866,7 @@
           "diff_pct": 171.111,
           "price": 1774.0,
           "market_value": 21642800.0,
-          "holding_ratio_pct": 0.588,
+          "holding_ratio_pct": 0.571,
           "status": "increased"
         },
         {
@@ -6883,7 +6883,7 @@
           "diff_pct": -51.634,
           "price": 5882.0,
           "market_value": 87053600.0,
-          "holding_ratio_pct": 2.367,
+          "holding_ratio_pct": 2.295,
           "status": "decreased"
         },
         {
@@ -6900,7 +6900,7 @@
           "diff_pct": -40.0,
           "price": 12625.0,
           "market_value": 11362500.0,
-          "holding_ratio_pct": 0.309,
+          "holding_ratio_pct": 0.3,
           "status": "decreased"
         },
         {
@@ -6917,7 +6917,7 @@
           "diff_pct": -7.074,
           "price": 4148.0,
           "market_value": 119877200.0,
-          "holding_ratio_pct": 3.26,
+          "holding_ratio_pct": 3.161,
           "status": "decreased"
         },
         {
@@ -6934,7 +6934,7 @@
           "diff_pct": 12.5,
           "price": 4233.0,
           "market_value": 140958900.0,
-          "holding_ratio_pct": 3.833,
+          "holding_ratio_pct": 3.717,
           "status": "increased"
         },
         {
@@ -6951,7 +6951,7 @@
           "diff_pct": 0.0,
           "price": 2645.5,
           "market_value": 4761900.0,
-          "holding_ratio_pct": 0.129,
+          "holding_ratio_pct": 0.126,
           "status": "unchanged"
         },
         {
@@ -6968,7 +6968,7 @@
           "diff_pct": 0.0,
           "price": 1690.0,
           "market_value": 16900000.0,
-          "holding_ratio_pct": 0.46,
+          "holding_ratio_pct": 0.446,
           "status": "unchanged"
         },
         {
@@ -6984,7 +6984,7 @@
           "diff_pct": null,
           "price": 26340.0,
           "market_value": 2634000.0,
-          "holding_ratio_pct": 0.072,
+          "holding_ratio_pct": 0.069,
           "status": "added"
         },
         {
@@ -7001,7 +7001,7 @@
           "diff_pct": -18.182,
           "price": 15565.0,
           "market_value": 126076500.0,
-          "holding_ratio_pct": 3.428,
+          "holding_ratio_pct": 3.324,
           "status": "decreased"
         },
         {
@@ -7031,7 +7031,7 @@
           "diff_pct": -8.696,
           "price": 6125.0,
           "market_value": 77175000.0,
-          "holding_ratio_pct": 2.098,
+          "holding_ratio_pct": 2.035,
           "status": "decreased"
         },
         {
@@ -7047,7 +7047,7 @@
           "diff_pct": 883.333,
           "price": 9390.0,
           "market_value": 55401000.0,
-          "holding_ratio_pct": 1.506,
+          "holding_ratio_pct": 1.461,
           "status": "increased"
         },
         {
@@ -7064,7 +7064,7 @@
           "diff_pct": -52.632,
           "price": 5190.0,
           "market_value": 9342000.0,
-          "holding_ratio_pct": 0.254,
+          "holding_ratio_pct": 0.246,
           "status": "decreased"
         },
         {
@@ -7080,7 +7080,7 @@
           "diff_pct": 13.32,
           "price": 2234.0,
           "market_value": 127338000.0,
-          "holding_ratio_pct": 3.462,
+          "holding_ratio_pct": 3.358,
           "status": "increased"
         },
         {
@@ -7097,7 +7097,7 @@
           "diff_pct": -31.003,
           "price": 3551.0,
           "market_value": 185717300.0,
-          "holding_ratio_pct": 5.05,
+          "holding_ratio_pct": 4.897,
           "status": "decreased"
         },
         {
@@ -7114,7 +7114,7 @@
           "diff_pct": 0.0,
           "price": 749.3,
           "market_value": 4196080.0,
-          "holding_ratio_pct": 0.114,
+          "holding_ratio_pct": 0.111,
           "status": "unchanged"
         },
         {
@@ -7131,7 +7131,7 @@
           "diff_pct": 50.0,
           "price": 11760.0,
           "market_value": 59976000.0,
-          "holding_ratio_pct": 1.631,
+          "holding_ratio_pct": 1.581,
           "status": "increased"
         },
         {
@@ -7147,7 +7147,7 @@
           "diff_pct": 23.723,
           "price": 1571.0,
           "market_value": 53256900.0,
-          "holding_ratio_pct": 1.448,
+          "holding_ratio_pct": 1.404,
           "status": "increased"
         },
         {
@@ -7164,7 +7164,7 @@
           "diff_pct": 111.765,
           "price": 24745.0,
           "market_value": 89082000.0,
-          "holding_ratio_pct": 2.422,
+          "holding_ratio_pct": 2.349,
           "status": "increased"
         },
         {
@@ -7180,7 +7180,7 @@
           "diff_pct": 84.916,
           "price": 3857.0,
           "market_value": 127666700.0,
-          "holding_ratio_pct": 3.471,
+          "holding_ratio_pct": 3.366,
           "status": "increased"
         },
         {
@@ -7197,7 +7197,7 @@
           "diff_pct": -84.434,
           "price": 2353.5,
           "market_value": 7766550.0,
-          "holding_ratio_pct": 0.211,
+          "holding_ratio_pct": 0.205,
           "status": "decreased"
         },
         {
@@ -7214,7 +7214,7 @@
           "diff_pct": -69.767,
           "price": 6254.0,
           "market_value": 8130200.0,
-          "holding_ratio_pct": 0.221,
+          "holding_ratio_pct": 0.214,
           "status": "decreased"
         },
         {
@@ -7230,7 +7230,7 @@
           "diff_pct": -98.182,
           "price": 7987.0,
           "market_value": 798700.0,
-          "holding_ratio_pct": 0.022,
+          "holding_ratio_pct": 0.021,
           "status": "decreased"
         },
         {
@@ -7246,7 +7246,7 @@
           "diff_pct": -14.237,
           "price": 1675.5,
           "market_value": 42390150.0,
-          "holding_ratio_pct": 1.153,
+          "holding_ratio_pct": 1.118,
           "status": "decreased"
         },
         {
@@ -7263,7 +7263,7 @@
           "diff_pct": 33.333,
           "price": 2027.5,
           "market_value": 17842000.0,
-          "holding_ratio_pct": 0.485,
+          "holding_ratio_pct": 0.47,
           "status": "increased"
         },
         {
@@ -7279,7 +7279,7 @@
           "diff_pct": 316.667,
           "price": 3070.0,
           "market_value": 15350000.0,
-          "holding_ratio_pct": 0.417,
+          "holding_ratio_pct": 0.405,
           "status": "increased"
         },
         {
@@ -7295,7 +7295,7 @@
           "diff_pct": 0.0,
           "price": 1793.5,
           "market_value": 16141500.0,
-          "holding_ratio_pct": 0.439,
+          "holding_ratio_pct": 0.426,
           "status": "unchanged"
         },
         {
@@ -7311,7 +7311,7 @@
           "diff_pct": 28.097,
           "price": 586.1,
           "market_value": 24850640.0,
-          "holding_ratio_pct": 0.676,
+          "holding_ratio_pct": 0.655,
           "status": "increased"
         },
         {
@@ -7327,7 +7327,7 @@
           "diff_pct": 440.816,
           "price": 3694.0,
           "market_value": 97891000.0,
-          "holding_ratio_pct": 2.662,
+          "holding_ratio_pct": 2.581,
           "status": "increased"
         },
         {
@@ -7358,7 +7358,7 @@
           "diff_pct": 0.0,
           "price": 2410.5,
           "market_value": 56164650.0,
-          "holding_ratio_pct": 1.527,
+          "holding_ratio_pct": 1.481,
           "status": "unchanged"
         },
         {
@@ -7375,7 +7375,7 @@
           "diff_pct": 0.0,
           "price": 75420.0,
           "market_value": 7542000.0,
-          "holding_ratio_pct": 0.205,
+          "holding_ratio_pct": 0.199,
           "status": "unchanged"
         },
         {
@@ -7392,7 +7392,7 @@
           "diff_pct": -85.366,
           "price": 4335.0,
           "market_value": 2601000.0,
-          "holding_ratio_pct": 0.071,
+          "holding_ratio_pct": 0.069,
           "status": "decreased"
         }
       ],
@@ -7410,7 +7410,7 @@
           "diff_pct": 440.816,
           "price": 3694.0,
           "market_value": 97891000.0,
-          "holding_ratio_pct": 2.662,
+          "holding_ratio_pct": 2.581,
           "status": "increased"
         },
         {
@@ -7426,7 +7426,7 @@
           "diff_pct": 79.736,
           "price": 3053.0,
           "market_value": 124562400.0,
-          "holding_ratio_pct": 3.387,
+          "holding_ratio_pct": 3.284,
           "status": "increased"
         },
         {
@@ -7442,7 +7442,7 @@
           "diff_pct": 75.0,
           "price": 2763.0,
           "market_value": 104441400.0,
-          "holding_ratio_pct": 2.84,
+          "holding_ratio_pct": 2.754,
           "status": "increased"
         },
         {
@@ -7458,7 +7458,7 @@
           "diff_pct": 84.916,
           "price": 3857.0,
           "market_value": 127666700.0,
-          "holding_ratio_pct": 3.471,
+          "holding_ratio_pct": 3.366,
           "status": "increased"
         },
         {
@@ -7475,7 +7475,7 @@
           "diff_pct": 36.875,
           "price": 1692.0,
           "market_value": 74109600.0,
-          "holding_ratio_pct": 2.015,
+          "holding_ratio_pct": 1.954,
           "status": "increased"
         },
         {
@@ -7491,7 +7491,7 @@
           "diff_pct": 28.097,
           "price": 586.1,
           "market_value": 24850640.0,
-          "holding_ratio_pct": 0.676,
+          "holding_ratio_pct": 0.655,
           "status": "increased"
         },
         {
@@ -7508,7 +7508,7 @@
           "diff_pct": 171.111,
           "price": 1774.0,
           "market_value": 21642800.0,
-          "holding_ratio_pct": 0.588,
+          "holding_ratio_pct": 0.571,
           "status": "increased"
         },
         {
@@ -7524,7 +7524,7 @@
           "diff_pct": 38.636,
           "price": 3339.0,
           "market_value": 81471600.0,
-          "holding_ratio_pct": 2.215,
+          "holding_ratio_pct": 2.148,
           "status": "increased"
         },
         {
@@ -7540,7 +7540,7 @@
           "diff_pct": 13.32,
           "price": 2234.0,
           "market_value": 127338000.0,
-          "holding_ratio_pct": 3.462,
+          "holding_ratio_pct": 3.358,
           "status": "increased"
         },
         {
@@ -7556,7 +7556,7 @@
           "diff_pct": 23.723,
           "price": 1571.0,
           "market_value": 53256900.0,
-          "holding_ratio_pct": 1.448,
+          "holding_ratio_pct": 1.404,
           "status": "increased"
         },
         {
@@ -7573,7 +7573,7 @@
           "diff_pct": 244.0,
           "price": 5690.0,
           "market_value": 48934000.0,
-          "holding_ratio_pct": 1.331,
+          "holding_ratio_pct": 1.29,
           "status": "increased"
         },
         {
@@ -7589,7 +7589,7 @@
           "diff_pct": 883.333,
           "price": 9390.0,
           "market_value": 55401000.0,
-          "holding_ratio_pct": 1.506,
+          "holding_ratio_pct": 1.461,
           "status": "increased"
         },
         {
@@ -7605,7 +7605,7 @@
           "diff_pct": 25.263,
           "price": 5030.0,
           "market_value": 119714000.0,
-          "holding_ratio_pct": 3.255,
+          "holding_ratio_pct": 3.157,
           "status": "increased"
         },
         {
@@ -7621,7 +7621,7 @@
           "diff_pct": 316.667,
           "price": 3070.0,
           "market_value": 15350000.0,
-          "holding_ratio_pct": 0.417,
+          "holding_ratio_pct": 0.405,
           "status": "increased"
         },
         {
@@ -7638,7 +7638,7 @@
           "diff_pct": 12.5,
           "price": 4233.0,
           "market_value": 140958900.0,
-          "holding_ratio_pct": 3.833,
+          "holding_ratio_pct": 3.717,
           "status": "increased"
         },
         {
@@ -7655,7 +7655,7 @@
           "diff_pct": 184.211,
           "price": 3496.0,
           "market_value": 18878400.0,
-          "holding_ratio_pct": 0.513,
+          "holding_ratio_pct": 0.498,
           "status": "increased"
         },
         {
@@ -7671,7 +7671,7 @@
           "diff_pct": 7.253,
           "price": 1352.0,
           "market_value": 65977600.0,
-          "holding_ratio_pct": 1.794,
+          "holding_ratio_pct": 1.74,
           "status": "increased"
         },
         {
@@ -7687,7 +7687,7 @@
           "diff_pct": 14.833,
           "price": 669.0,
           "market_value": 16056000.0,
-          "holding_ratio_pct": 0.437,
+          "holding_ratio_pct": 0.423,
           "status": "increased"
         },
         {
@@ -7704,7 +7704,7 @@
           "diff_pct": 12.946,
           "price": 2916.5,
           "market_value": 73787450.0,
-          "holding_ratio_pct": 2.006,
+          "holding_ratio_pct": 1.946,
           "status": "increased"
         },
         {
@@ -7721,7 +7721,7 @@
           "diff_pct": 41.818,
           "price": 4777.0,
           "market_value": 37260600.0,
-          "holding_ratio_pct": 1.013,
+          "holding_ratio_pct": 0.982,
           "status": "increased"
         },
         {
@@ -7738,7 +7738,7 @@
           "diff_pct": 33.333,
           "price": 2027.5,
           "market_value": 17842000.0,
-          "holding_ratio_pct": 0.485,
+          "holding_ratio_pct": 0.47,
           "status": "increased"
         },
         {
@@ -7755,7 +7755,7 @@
           "diff_pct": 111.765,
           "price": 24745.0,
           "market_value": 89082000.0,
-          "holding_ratio_pct": 2.422,
+          "holding_ratio_pct": 2.349,
           "status": "increased"
         },
         {
@@ -7772,7 +7772,7 @@
           "diff_pct": 29.688,
           "price": 4269.0,
           "market_value": 35432700.0,
-          "holding_ratio_pct": 0.963,
+          "holding_ratio_pct": 0.934,
           "status": "increased"
         },
         {
@@ -7789,7 +7789,7 @@
           "diff_pct": 50.0,
           "price": 11760.0,
           "market_value": 59976000.0,
-          "holding_ratio_pct": 1.631,
+          "holding_ratio_pct": 1.581,
           "status": "increased"
         },
         {
@@ -7806,7 +7806,7 @@
           "diff_pct": 212.5,
           "price": 5313.0,
           "market_value": 13282500.0,
-          "holding_ratio_pct": 0.361,
+          "holding_ratio_pct": 0.35,
           "status": "increased"
         },
         {
@@ -7822,7 +7822,7 @@
           "diff_pct": 8.148,
           "price": 7208.0,
           "market_value": 105236800.0,
-          "holding_ratio_pct": 2.861,
+          "holding_ratio_pct": 2.775,
           "status": "increased"
         },
         {
@@ -7839,7 +7839,7 @@
           "diff_pct": 63.636,
           "price": 6168.0,
           "market_value": 11102400.0,
-          "holding_ratio_pct": 0.302,
+          "holding_ratio_pct": 0.293,
           "status": "increased"
         },
         {
@@ -7856,7 +7856,7 @@
           "diff_pct": 3.409,
           "price": 7552.0,
           "market_value": 68723200.0,
-          "holding_ratio_pct": 1.869,
+          "holding_ratio_pct": 1.812,
           "status": "increased"
         },
         {
@@ -7873,7 +7873,7 @@
           "diff_pct": 13.333,
           "price": 23455.0,
           "market_value": 39873500.0,
-          "holding_ratio_pct": 1.084,
+          "holding_ratio_pct": 1.051,
           "status": "increased"
         }
       ],
@@ -7892,7 +7892,7 @@
           "diff_pct": -31.003,
           "price": 3551.0,
           "market_value": 185717300.0,
-          "holding_ratio_pct": 5.05,
+          "holding_ratio_pct": 4.897,
           "status": "decreased"
         },
         {
@@ -7909,7 +7909,7 @@
           "diff_pct": -84.434,
           "price": 2353.5,
           "market_value": 7766550.0,
-          "holding_ratio_pct": 0.211,
+          "holding_ratio_pct": 0.205,
           "status": "decreased"
         },
         {
@@ -7925,7 +7925,7 @@
           "diff_pct": -71.681,
           "price": 6833.0,
           "market_value": 43731200.0,
-          "holding_ratio_pct": 1.189,
+          "holding_ratio_pct": 1.153,
           "status": "decreased"
         },
         {
@@ -7942,7 +7942,7 @@
           "diff_pct": -51.634,
           "price": 5882.0,
           "market_value": 87053600.0,
-          "holding_ratio_pct": 2.367,
+          "holding_ratio_pct": 2.295,
           "status": "decreased"
         },
         {
@@ -7958,7 +7958,7 @@
           "diff_pct": -98.182,
           "price": 7987.0,
           "market_value": 798700.0,
-          "holding_ratio_pct": 0.022,
+          "holding_ratio_pct": 0.021,
           "status": "decreased"
         },
         {
@@ -7975,7 +7975,7 @@
           "diff_pct": -65.333,
           "price": 16100.0,
           "market_value": 41860000.0,
-          "holding_ratio_pct": 1.138,
+          "holding_ratio_pct": 1.104,
           "status": "decreased"
         },
         {
@@ -7992,7 +7992,7 @@
           "diff_pct": -4.08,
           "price": 2299.0,
           "market_value": 243234200.0,
-          "holding_ratio_pct": 6.614,
+          "holding_ratio_pct": 6.414,
           "status": "decreased"
         },
         {
@@ -8009,7 +8009,7 @@
           "diff_pct": -68.254,
           "price": 3899.0,
           "market_value": 7798000.0,
-          "holding_ratio_pct": 0.212,
+          "holding_ratio_pct": 0.206,
           "status": "decreased"
         },
         {
@@ -8026,7 +8026,7 @@
           "diff_pct": -29.452,
           "price": 5595.0,
           "market_value": 57628500.0,
-          "holding_ratio_pct": 1.567,
+          "holding_ratio_pct": 1.52,
           "status": "decreased"
         },
         {
@@ -8042,7 +8042,7 @@
           "diff_pct": -14.237,
           "price": 1675.5,
           "market_value": 42390150.0,
-          "holding_ratio_pct": 1.153,
+          "holding_ratio_pct": 1.118,
           "status": "decreased"
         },
         {
@@ -8058,7 +8058,7 @@
           "diff_pct": -13.889,
           "price": 8560.0,
           "market_value": 212288000.0,
-          "holding_ratio_pct": 5.772,
+          "holding_ratio_pct": 5.598,
           "status": "decreased"
         },
         {
@@ -8075,7 +8075,7 @@
           "diff_pct": -29.839,
           "price": 1534.0,
           "market_value": 13345800.0,
-          "holding_ratio_pct": 0.363,
+          "holding_ratio_pct": 0.352,
           "status": "decreased"
         },
         {
@@ -8092,7 +8092,7 @@
           "diff_pct": -85.366,
           "price": 4335.0,
           "market_value": 2601000.0,
-          "holding_ratio_pct": 0.071,
+          "holding_ratio_pct": 0.069,
           "status": "decreased"
         },
         {
@@ -8109,7 +8109,7 @@
           "diff_pct": -69.767,
           "price": 6254.0,
           "market_value": 8130200.0,
-          "holding_ratio_pct": 0.221,
+          "holding_ratio_pct": 0.214,
           "status": "decreased"
         },
         {
@@ -8126,7 +8126,7 @@
           "diff_pct": -16.959,
           "price": 3752.0,
           "market_value": 53278400.0,
-          "holding_ratio_pct": 1.449,
+          "holding_ratio_pct": 1.405,
           "status": "decreased"
         },
         {
@@ -8143,7 +8143,7 @@
           "diff_pct": -7.074,
           "price": 4148.0,
           "market_value": 119877200.0,
-          "holding_ratio_pct": 3.26,
+          "holding_ratio_pct": 3.161,
           "status": "decreased"
         },
         {
@@ -8160,7 +8160,7 @@
           "diff_pct": -52.632,
           "price": 5190.0,
           "market_value": 9342000.0,
-          "holding_ratio_pct": 0.254,
+          "holding_ratio_pct": 0.246,
           "status": "decreased"
         },
         {
@@ -8177,7 +8177,7 @@
           "diff_pct": -18.182,
           "price": 15565.0,
           "market_value": 126076500.0,
-          "holding_ratio_pct": 3.428,
+          "holding_ratio_pct": 3.324,
           "status": "decreased"
         },
         {
@@ -8193,7 +8193,7 @@
           "diff_pct": -8.696,
           "price": 6125.0,
           "market_value": 77175000.0,
-          "holding_ratio_pct": 2.098,
+          "holding_ratio_pct": 2.035,
           "status": "decreased"
         },
         {
@@ -8210,7 +8210,7 @@
           "diff_pct": -14.583,
           "price": 2946.5,
           "market_value": 12080650.0,
-          "holding_ratio_pct": 0.328,
+          "holding_ratio_pct": 0.319,
           "status": "decreased"
         },
         {
@@ -8227,7 +8227,7 @@
           "diff_pct": -40.0,
           "price": 12625.0,
           "market_value": 11362500.0,
-          "holding_ratio_pct": 0.309,
+          "holding_ratio_pct": 0.3,
           "status": "decreased"
         },
         {
@@ -8244,7 +8244,7 @@
           "diff_pct": -2.597,
           "price": 6778.0,
           "market_value": 50835000.0,
-          "holding_ratio_pct": 1.382,
+          "holding_ratio_pct": 1.34,
           "status": "decreased"
         }
       ],
@@ -8262,7 +8262,7 @@
           "diff_pct": null,
           "price": 3315.0,
           "market_value": 67957500.0,
-          "holding_ratio_pct": 1.848,
+          "holding_ratio_pct": 1.792,
           "status": "added"
         },
         {
@@ -8278,7 +8278,7 @@
           "diff_pct": null,
           "price": 26340.0,
           "market_value": 2634000.0,
-          "holding_ratio_pct": 0.072,
+          "holding_ratio_pct": 0.069,
           "status": "added"
         }
       ],
@@ -8473,7 +8473,7 @@
       3781934240.0,
       3805657558.0,
       3798999274.0,
-      3677682170.0
+      3792477463.0
     ],
     "equity_value": [
       3853181720.0,
@@ -8619,7 +8619,7 @@
       240125860.0,
       157455288.0,
       107011154.0,
-      null
+      114795293.0
     ],
     "cash_ratio_pct": [
       4.71,
@@ -8692,7 +8692,7 @@
       6.349,
       4.137,
       2.817,
-      null
+      3.027
     ],
     "stocks": {
       "1605": {
@@ -8841,7 +8841,7 @@
           2.182,
           2.167,
           2.175,
-          2.215
+          2.148
         ],
         "price": [
           3930.0,
@@ -9063,7 +9063,7 @@
           3.189,
           3.169,
           3.151,
-          3.255
+          3.157
         ],
         "price": [
           4897.0,
@@ -9285,7 +9285,7 @@
           0.57,
           0.568,
           0.57,
-          0.591
+          0.573
         ],
         "price": [
           4598.0,
@@ -9507,7 +9507,7 @@
           1.313,
           1.325,
           1.33,
-          1.382
+          1.34
         ],
         "price": [
           6756.0,
@@ -9729,7 +9729,7 @@
           1.757,
           1.752,
           1.747,
-          1.794
+          1.74
         ],
         "price": [
           null,
@@ -9951,7 +9951,7 @@
           5.832,
           5.625,
           5.775,
-          5.772
+          5.598
         ],
         "price": [
           54030.0,
@@ -10173,7 +10173,7 @@
           0.088,
           0.088,
           0.087,
-          0.09
+          0.087
         ],
         "price": [
           null,
@@ -10395,7 +10395,7 @@
           1.231,
           1.231,
           1.232,
-          1.279
+          1.24
         ],
         "price": [
           2965.5,
@@ -10617,7 +10617,7 @@
           6.443,
           6.441,
           6.543,
-          6.614
+          6.414
         ],
         "price": [
           1906.5,
@@ -10839,7 +10839,7 @@
           0.989,
           0.984,
           0.972,
-          1.013
+          0.982
         ],
         "price": [
           5171.0,
@@ -11283,7 +11283,7 @@
           0.911,
           0.916,
           0.939,
-          0.963
+          0.934
         ],
         "price": [
           null,
@@ -11505,7 +11505,7 @@
           1.287,
           1.311,
           1.286,
-          1.331
+          1.29
         ],
         "price": [
           6200.0,
@@ -11727,7 +11727,7 @@
           0.401,
           0.42,
           0.351,
-          0.363
+          0.352
         ],
         "price": [
           1830.0,
@@ -12171,7 +12171,7 @@
           0.481,
           0.478,
           0.476,
-          0.494
+          0.479
         ],
         "price": [
           5738.0,
@@ -12393,7 +12393,7 @@
           1.809,
           1.814,
           1.807,
-          1.878
+          1.822
         ],
         "price": [
           2599.0,
@@ -12837,7 +12837,7 @@
           0.0,
           1.192,
           1.792,
-          1.848
+          1.792
         ],
         "price": [
           null,
@@ -13059,7 +13059,7 @@
           2.799,
           2.79,
           2.795,
-          2.861
+          2.775
         ],
         "price": [
           6422.0,
@@ -13281,7 +13281,7 @@
           2.711,
           2.72,
           2.764,
-          2.84
+          2.754
         ],
         "price": [
           null,
@@ -13503,7 +13503,7 @@
           3.199,
           3.234,
           3.249,
-          3.387
+          3.284
         ],
         "price": [
           2772.0,
@@ -13725,7 +13725,7 @@
           0.176,
           0.175,
           0.498,
-          0.513
+          0.498
         ],
         "price": [
           3085.0,
@@ -13947,7 +13947,7 @@
           0.327,
           0.331,
           0.333,
-          0.338
+          0.327
         ],
         "price": [
           1950.0,
@@ -14169,7 +14169,7 @@
           1.312,
           1.296,
           1.165,
-          1.189
+          1.153
         ],
         "price": [
           4893.0,
@@ -14391,7 +14391,7 @@
           0.208,
           0.208,
           0.211,
-          0.217
+          0.211
         ],
         "price": [
           4270.0,
@@ -14613,7 +14613,7 @@
           1.41,
           1.412,
           1.413,
-          1.449
+          1.405
         ],
         "price": [
           3130.0,
@@ -14835,7 +14835,7 @@
           0.527,
           0.527,
           0.53,
-          0.551
+          0.534
         ],
         "price": [
           2768.0,
@@ -15057,7 +15057,7 @@
           1.823,
           1.841,
           1.84,
-          1.869
+          1.812
         ],
         "price": [
           null,
@@ -15279,7 +15279,7 @@
           0.204,
           0.207,
           0.205,
-          0.212
+          0.206
         ],
         "price": [
           null,
@@ -15501,7 +15501,7 @@
           1.919,
           1.924,
           1.939,
-          2.015
+          1.954
         ],
         "price": [
           null,
@@ -15723,7 +15723,7 @@
           1.954,
           1.504,
           1.47,
-          1.567
+          1.52
         ],
         "price": [
           6966.0,
@@ -16167,7 +16167,7 @@
           0.316,
           0.321,
           0.316,
-          0.328
+          0.319
         ],
         "price": [
           null,
@@ -16389,7 +16389,7 @@
           1.889,
           1.9,
           1.94,
-          2.006
+          1.946
         ],
         "price": [
           3005.0,
@@ -16611,7 +16611,7 @@
           0.33,
           0.33,
           0.328,
-          0.342
+          0.332
         ],
         "price": [
           2088.0,
@@ -16833,7 +16833,7 @@
           0.418,
           0.416,
           0.421,
-          0.437
+          0.423
         ],
         "price": [
           null,
@@ -17055,7 +17055,7 @@
           1.126,
           1.113,
           1.12,
-          1.138
+          1.104
         ],
         "price": [
           15500.0,
@@ -17277,7 +17277,7 @@
           0.352,
           0.356,
           0.347,
-          0.361
+          0.35
         ],
         "price": [
           6705.0,
@@ -17943,7 +17943,7 @@
           0.292,
           0.292,
           0.291,
-          0.302
+          0.293
         ],
         "price": [
           7114.0,
@@ -18387,7 +18387,7 @@
           0.117,
           0.118,
           0.116,
-          0.118
+          0.115
         ],
         "price": [
           4247.0,
@@ -18609,7 +18609,7 @@
           1.054,
           1.044,
           1.049,
-          1.084
+          1.051
         ],
         "price": [
           20780.0,
@@ -18831,7 +18831,7 @@
           0.551,
           0.573,
           0.567,
-          0.588
+          0.571
         ],
         "price": [
           1600.0,
@@ -19053,7 +19053,7 @@
           2.265,
           2.286,
           2.297,
-          2.367
+          2.295
         ],
         "price": [
           5199.0,
@@ -19275,7 +19275,7 @@
           0.296,
           0.3,
           0.294,
-          0.309
+          0.3
         ],
         "price": [
           12650.0,
@@ -19497,7 +19497,7 @@
           3.094,
           3.132,
           3.191,
-          3.26
+          3.161
         ],
         "price": [
           3749.0,
@@ -19719,7 +19719,7 @@
           3.753,
           3.729,
           3.735,
-          3.833
+          3.717
         ],
         "price": [
           3632.0,
@@ -19941,7 +19941,7 @@
           0.121,
           0.126,
           0.124,
-          0.129
+          0.126
         ],
         "price": [
           2808.5,
@@ -20163,7 +20163,7 @@
           0.441,
           0.444,
           0.442,
-          0.46
+          0.446
         ],
         "price": [
           1437.0,
@@ -20385,7 +20385,7 @@
           0.072,
           0.072,
           0.07,
-          0.072
+          0.069
         ],
         "price": [
           31720.0,
@@ -20607,7 +20607,7 @@
           3.235,
           3.291,
           3.301,
-          3.428
+          3.324
         ],
         "price": [
           76000.0,
@@ -21051,7 +21051,7 @@
           2.01,
           2.063,
           2.029,
-          2.098
+          2.035
         ],
         "price": [
           5735.0,
@@ -21273,7 +21273,7 @@
           1.424,
           1.431,
           1.441,
-          1.506
+          1.461
         ],
         "price": [
           9730.0,
@@ -21495,7 +21495,7 @@
           0.253,
           0.253,
           0.247,
-          0.254
+          0.246
         ],
         "price": [
           7352.0,
@@ -21939,7 +21939,7 @@
           3.319,
           3.349,
           3.328,
-          3.462
+          3.358
         ],
         "price": [
           2190.0,
@@ -22161,7 +22161,7 @@
           4.971,
           4.88,
           4.873,
-          5.05
+          4.897
         ],
         "price": [
           3031.0,
@@ -22605,7 +22605,7 @@
           0.11,
           0.11,
           0.109,
-          0.114
+          0.111
         ],
         "price": [
           726.1,
@@ -22827,7 +22827,7 @@
           1.596,
           1.587,
           1.575,
-          1.631
+          1.581
         ],
         "price": [
           11235.0,
@@ -23049,7 +23049,7 @@
           1.265,
           1.267,
           1.395,
-          1.448
+          1.404
         ],
         "price": [
           1422.0,
@@ -23271,7 +23271,7 @@
           0.718,
           2.145,
           2.362,
-          2.422
+          2.349
         ],
         "price": [
           22690.0,
@@ -23937,7 +23937,7 @@
           3.407,
           3.458,
           3.405,
-          3.471
+          3.366
         ],
         "price": [
           3989.0,
@@ -24159,7 +24159,7 @@
           0.204,
           0.202,
           0.202,
-          0.211
+          0.205
         ],
         "price": [
           2294.0,
@@ -24603,7 +24603,7 @@
           0.213,
           0.213,
           0.213,
-          0.221
+          0.214
         ],
         "price": [
           7553.0,
@@ -24825,7 +24825,7 @@
           0.021,
           0.021,
           0.021,
-          0.022
+          0.021
         ],
         "price": [
           51460.0,
@@ -25047,7 +25047,7 @@
           1.098,
           1.108,
           1.107,
-          1.153
+          1.118
         ],
         "price": [
           1822.0,
@@ -25269,7 +25269,7 @@
           0.469,
           0.47,
           0.471,
-          0.485
+          0.47
         ],
         "price": [
           2090.0,
@@ -25491,7 +25491,7 @@
           0.401,
           0.402,
           0.4,
-          0.417
+          0.405
         ],
         "price": [
           3661.0,
@@ -25713,7 +25713,7 @@
           0.42,
           0.421,
           0.42,
-          0.439
+          0.426
         ],
         "price": [
           1883.0,
@@ -25935,7 +25935,7 @@
           0.65,
           0.646,
           0.651,
-          0.676
+          0.655
         ],
         "price": [
           7970.0,
@@ -26157,7 +26157,7 @@
           2.565,
           2.563,
           2.568,
-          2.662
+          2.581
         ],
         "price": [
           3211.0,
@@ -26823,7 +26823,7 @@
           1.479,
           1.494,
           1.498,
-          1.527
+          1.481
         ],
         "price": [
           2369.0,
@@ -27045,7 +27045,7 @@
           0.202,
           0.2,
           0.201,
-          0.205
+          0.199
         ],
         "price": [
           66480.0,
@@ -27267,7 +27267,7 @@
           0.07,
           0.071,
           0.07,
-          0.071
+          0.069
         ],
         "price": [
           6540.0,
