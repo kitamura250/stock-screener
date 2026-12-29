@@ -64,10 +64,8 @@ jobs:
 
       - name: Update 2083 fund data and merge history
         if: github.event_name != 'schedule' || steps.check.outputs.skip_fund != 'true'
-        run: |
-          python update_2083.py
-          python import_2083_history.py
-
+        run: python update_2083.py
+        
       - name: Commit and push updated JSONs
         if: github.event_name != 'schedule' || steps.check.outputs.skip_signals != 'true' || steps.check.outputs.skip_fund != 'true'
         run: |
