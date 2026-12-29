@@ -233,13 +233,20 @@ def fetch_csv_bytes(url: str, retries: int = 3, timeout: int = 30) -> bytes:
                 raw = resp.read()
                 if not raw or len(raw) < 50:
                     raise RuntimeError(f"取得データが空または小さすぎます（{len(raw)} bytes）")
-                head_lower = raw[:256].decode("utf-8", errors="ignore").lower()
+                head_text = raw[:1024].decode("utf-8", errors="ignore")
+                head_lower = head_text.lower()
                 if "<html" in head_lower or "<!doctype html" in head_lower:
-                    raise RuntimeError("CSVではなくHTMLページが返されました（アクセス制限またはメンテナンスの可能性）")
+                    title_m = re.search(r"<title[^>]*>(.*?)</title>", head_text, flags=re.IGNORECASE | re.DOTALL)
+                    hint = (
+                        re.sub(r"\s+", " ", title_m.group(1)).strip()[:100]
+                        if title_m
+                        else re.sub(r"\s+", " ", head_text).strip()[:100]
+                    )
+                    raise RuntimeError(f"CSVではなくHTMLページが返されました（内容ヒント: {hint}）")
                 return raw
         except (urllib.error.HTTPError, urllib.error.URLError, TimeoutError, RuntimeError) as exc:
             last_err = exc
-            print(f"[WARN] 取得失敗 ({attempt}/{retries}): {exc}", file=sys.stderr)
+            print(f"[WARN] 取得失敗 ({attempt}/{retries}): {exc}", file=sys.stderr, flush=True)
             if attempt < retries:
                 time.sleep(3 * attempt)
     raise RuntimeError(f"PCF CSVの取得に失敗しました: {last_err}")
@@ -263,10 +270,10 @@ def load_name_map() -> dict[str, str]:
                             name = v.get("name_ja") or v.get("name") or v.get("jp_name")
                             if name:
                                 out[ck] = str(name).strip()
-                    print(f"[INFO] 銘柄名辞書を読込: {path} ({len(out)}件)")
+                    print(f"[INFO] 銘柄名辞書を読込: {path} ({len(out)}件)", flush=True)
                     return out
             except Exception as exc:
-                print(f"[WARN] 銘柄名辞書をスキップ ({path}): {exc}")
+                print(f"[WARN] 銘柄名辞書をスキップ ({path}): {exc}", flush=True)
     return {}
 
 
@@ -282,10 +289,10 @@ def load_sector_theme_map() -> dict[str, dict]:
                             sector = str(v.get("sector") or "未分類").strip() or "未分類"
                             themes = [str(t) for t in v.get("themes", [])] if isinstance(v.get("themes"), list) else []
                             out[norm_code(k)] = {"sector": sector, "themes": themes}
-                    print(f"[INFO] 業種・テーマ辞書を読込: {path} ({len(out)}件)")
+                    print(f"[INFO] 業種・テーマ辞書を読込: {path} ({len(out)}件)", flush=True)
                     return out
             except Exception as exc:
-                print(f"[WARN] 業種・テーマ辞書をスキップ ({path}): {exc}")
+                print(f"[WARN] 業種・テーマ辞書をスキップ ({path}): {exc}", flush=True)
     return {}
 
 
@@ -362,7 +369,7 @@ def find_col_index(headers: list[str], exact_keys: list[str], partial_keys: list
 
 def load_history_csv(path: Path) -> dict[str, dict]:
     if not path.is_file():
-        print(f"[INFO] 履歴CSVが見つからないためスキップ: {path}")
+        print(f"[INFO] 履歴CSVが見つからないためスキップ: {path}", flush=True)
         return {}
 
     text = read_text_auto(path)
@@ -461,7 +468,7 @@ def load_history_csv(path: Path) -> dict[str, dict]:
             reported_cash_ratio=e["reported_cash_ratio"],
             source="history_csv",
         )
-    print(f"[INFO] 履歴CSV読込完了: {path} ({len(snapshots)}営業日分)")
+    print(f"[INFO] 履歴CSV読込完了: {path} ({len(snapshots)}営業日分)", flush=True)
     return snapshots
 
 
@@ -724,15 +731,15 @@ def load_raw_csvs(raw_dir: Path) -> dict[str, dict]:
         stem_date = parse_date(re.sub(r"^2083[-_\s]+", "", p.stem))
         snap = parse_ice_pcf_csv_bytes(p.read_bytes(), fallback_date=stem_date)
         if snap is None:
-            print(f"[WARN] raw CSVから明細を検出できなかったためスキップ: {p.name}")
+            print(f"[WARN] raw CSVから明細を検出できなかったためスキップ: {p.name}", flush=True)
             continue
         snap_date = stem_date or snap["date"]
         if not snap_date:
-            print(f"[WARN] 日付を特定できないraw CSVをスキップ: {p.name}")
+            print(f"[WARN] 日付を特定できないraw CSVをスキップ: {p.name}", flush=True)
             continue
         snap["date"] = snap_date
         snapshots[snap_date] = snap
-    print(f"[INFO] raw_2083 CSV読込完了: {len(snapshots)}営業日分")
+    print(f"[INFO] raw_2083 CSV読込完了: {len(snapshots)}営業日分", flush=True)
     return snapshots
 
 
@@ -892,39 +899,48 @@ def main() -> None:
 
     today_jst = datetime.now(JST).date().isoformat()
 
-    # 1. 最新 PCF CSV を取得して data/raw_2083/ に保存（--offline 時はスキップ）
+    # 1. 最新 PCF CSV を取得して data/raw_2083/ に保存（失敗時・--offline 時は保存済みCSVで続行）
     if not offline:
-        print(f"[INFO] 取得開始: {SOURCE_URL}")
-        raw_bytes = fetch_csv_bytes(SOURCE_URL)
-        parsed = parse_ice_pcf_csv_bytes(raw_bytes, fallback_date=today_jst)
-        if parsed is None:
-            raise RuntimeError("取得したCSVから組入銘柄の明細を検出できませんでした。")
+        print(f"[INFO] 取得開始: {SOURCE_URL}", flush=True)
+        try:
+            raw_bytes = fetch_csv_bytes(SOURCE_URL)
+            parsed = parse_ice_pcf_csv_bytes(raw_bytes, fallback_date=today_jst)
+            if parsed is None:
+                raise RuntimeError("取得したCSVから組入銘柄の明細を検出できませんでした。")
 
-        target_date = parsed["date"] or today_jst
-        existing_files = sorted(RAW_DIR.glob("*.csv"))
-        skip_save = False
-        if not parsed["has_explicit_date"] and existing_files:
-            latest_existing = existing_files[-1]
-            existing_hash = hashlib.sha256(latest_existing.read_bytes()).hexdigest()
-            if existing_hash == parsed["sha256"]:
+            target_date = parsed["date"] or today_jst
+            existing_files = sorted(RAW_DIR.glob("*.csv"))
+            skip_save = False
+            if not parsed["has_explicit_date"] and existing_files:
+                latest_existing = existing_files[-1]
+                existing_hash = hashlib.sha256(latest_existing.read_bytes()).hexdigest()
+                if existing_hash == parsed["sha256"]:
+                    print(
+                        f"[INFO] 直近ファイル（{latest_existing.name}）と完全に同一内容のため、"
+                        "重複日付での新規保存をスキップしました。",
+                        flush=True,
+                    )
+                    skip_save = True
+
+            if not skip_save:
+                out_csv = RAW_DIR / f"{target_date}.csv"
+                out_csv.write_bytes(raw_bytes)
+                cash_log = f"{parsed['cash_jpy']:,.0f}円" if parsed["cash_jpy"] is not None else "未取得"
+                so_log = f"{parsed['shares_outstanding']:,.0f}口" if parsed["shares_outstanding"] else "未取得"
                 print(
-                    f"[INFO] 直近ファイル（{latest_existing.name}）と完全に同一内容のため、"
-                    "重複日付での新規保存をスキップしました。"
+                    f"[INFO] CSV保存完了: {out_csv} "
+                    f"(基準日={target_date}, 文字コード={parsed['encoding']}, "
+                    f"銘柄数={len(parsed['holdings'])}, 現金={cash_log}, 発行済口数={so_log})",
+                    flush=True,
                 )
-                skip_save = True
-
-        if not skip_save:
-            out_csv = RAW_DIR / f"{target_date}.csv"
-            out_csv.write_bytes(raw_bytes)
-            cash_log = f"{parsed['cash_jpy']:,.0f}円" if parsed["cash_jpy"] is not None else "未取得"
-            so_log = f"{parsed['shares_outstanding']:,.0f}口" if parsed["shares_outstanding"] else "未取得"
+        except Exception as exc:
             print(
-                f"[INFO] CSV保存完了: {out_csv} "
-                f"(基準日={target_date}, 文字コード={parsed['encoding']}, "
-                f"銘柄数={len(parsed['holdings'])}, 現金={cash_log}, 発行済口数={so_log})"
+                f"[WARN] 最新CSVの取得をスキップし、保存済みCSVからJSONを再生成します: {exc}",
+                file=sys.stderr,
+                flush=True,
             )
     else:
-        print("[INFO] オフラインモード: 保存済みCSVからJSONを再生成します。")
+        print("[INFO] オフラインモード: 保存済みCSVからJSONを再生成します。", flush=True)
 
     # 2. 辞書と全履歴を読み込み、日次 raw CSV とマージ
     name_map = load_name_map()
@@ -1049,7 +1065,8 @@ def main() -> None:
         f"株式={latest_snap['total_equity_value']:,.0f}円 | "
         f"現金={cash_str} | "
         f"NAV={latest_snap['total_fund_value']:,.0f}円 | "
-        f"現金比率={latest_snap['cash_ratio_pct']}%"
+        f"現金比率={latest_snap['cash_ratio_pct']}%",
+        flush=True,
     )
 
 
