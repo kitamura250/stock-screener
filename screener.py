@@ -25,10 +25,10 @@ SECTOR_THEME_MAP_PATHS = [DATA_DIR / "sector_theme_map.json", Path("sector_theme
 
 # JSONサイズ肥大化防止用のチャート履歴付与上限（全銘柄のサマリー行は保持）
 CHART_TAIL_DAYS = 45
-MAX_CHART_EXIT = 100
-MAX_CHART_PRE_BREAK = 60
-MAX_CHART_NEW_RED = 60
-MAX_CHART_TREND = 30
+MAX_CHART_EXIT = 2000
+MAX_CHART_PRE_BREAK = 2000
+MAX_CHART_NEW_RED = 2000
+MAX_CHART_TREND = 2000
 
 
 # ==========================================
