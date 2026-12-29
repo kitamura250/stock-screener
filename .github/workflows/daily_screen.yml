@@ -2,7 +2,7 @@ name: Daily TSE & 2083 Sync
 
 on:
   schedule:
-    - cron: '0 10 * * 1-5'   # 日本時間 19:00（月〜金）
+    - cron: '0 10 * * 1-5'   # 日本時間 19:00（月〜金・予備）
     - cron: '43 10 * * 1-5'  # 日本時間 19:43（月〜金・予備）
   workflow_dispatch:
 
@@ -57,19 +57,10 @@ jobs:
 
       - name: Install packages for screener
         if: github.event_name != 'schedule' || steps.check.outputs.skip_signals != 'true'
-        run: |
-          PKGS="yfinance pandas numpy requests openpyxl xlrd"
-          if [ "$SEND_EMAIL" = "true" ]; then
-            PKGS="$PKGS matplotlib"
-          fi
-          pip install --disable-pip-version-check $PKGS
+        run: pip install --disable-pip-version-check yfinance pandas numpy requests openpyxl xlrd
 
       - name: Run TSE screening
         if: github.event_name != 'schedule' || steps.check.outputs.skip_signals != 'true'
-        env:
-          GMAIL_USER: ${{ secrets.GMAIL_USER }}
-          GMAIL_APP_PASSWORD: ${{ secrets.GMAIL_APP_PASS }}
-          TO_EMAIL: ${{ secrets.TO_EMAIL }}
         run: python screener.py
 
       - name: Update 2083 fund data and merge history
