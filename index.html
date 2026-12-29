@@ -439,6 +439,7 @@
   .table-wrap {
     overflow-x: auto;
     -webkit-overflow-scrolling: touch;
+    max-width: 100%;
   }
   .table-wrap.scroll-y {
     max-height: 70vh;
@@ -453,6 +454,7 @@
     min-width: 680px;
   }
   table.compact { min-width: 480px; }
+  table.history-table { min-width: 340px; }
   th, td {
     padding: 8px 9px;
     border-bottom: 1px solid #edf0f5;
@@ -680,8 +682,9 @@
     display: none;
     align-items: center;
     justify-content: center;
-    padding: 16px;
+    padding: 12px;
     z-index: 1000;
+    overscroll-behavior: contain;
   }
   .modal-backdrop.open { display: flex; }
   .modal {
@@ -689,13 +692,15 @@
     border-radius: 12px;
     max-width: 920px;
     width: 100%;
-    max-height: 92vh;
+    max-height: 86dvh;
     overflow-y: auto;
+    overflow-x: hidden;
+    -webkit-overflow-scrolling: touch;
     box-shadow: 0 20px 50px rgba(15, 23, 42, 0.25);
     border: 1px solid var(--border);
   }
   .modal-head {
-    padding: 14px 18px;
+    padding: 12px 16px;
     border-bottom: 1px solid var(--border);
     display: flex;
     justify-content: space-between;
@@ -712,8 +717,12 @@
     line-height: 1;
     padding: 4px 10px;
     border-radius: 8px;
+    flex-shrink: 0;
+    min-width: 36px;
+    min-height: 36px;
+    justify-content: center;
   }
-  .modal-body { padding: 14px 18px 20px; }
+  .modal-body { padding: 14px 16px 20px; min-width: 0; }
   .modal-metrics {
     display: grid;
     grid-template-columns: repeat(auto-fit, minmax(125px, 1fr));
@@ -1023,7 +1032,7 @@
 
 <!-- DETAIL MODAL -->
 <div class="modal-backdrop" id="detailModal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
-  <div class="modal">
+  <div class="modal" id="detailModalDialog">
     <div class="modal-head">
       <div>
         <h3 class="modal-title" id="modalTitle">-</h3>
@@ -1749,7 +1758,6 @@
       ? `<path d="${buildLinePath(seriesB, xFn, yFn)}" fill="none" stroke="#e8710a" stroke-width="1.6" stroke-dasharray="5,3"/>`
       : '';
 
-    // Latest point dot
     let latestDot = '';
     for (let i = n - 1; i >= 0; i--) {
       if (isNum(seriesA[i])) {
@@ -2366,7 +2374,7 @@
           <span class="card-sub">保存日数: ${dates.length}日</span>
         </div>
         <div class="table-wrap">
-          <table class="compact">
+          <table class="compact history-table">
             <thead><tr><th>基準日</th><th class="num">株数</th><th class="num">比率</th><th class="num">基準株価</th></tr></thead>
             <tbody>${rows}</tbody>
           </table>
@@ -2423,7 +2431,11 @@
       </div>
       ${s && s.has_chart ? renderSignalChartSVG(s) : '<div class="notice info">この銘柄の45日チャート履歴は現在の signals.json に含まれていません（対象外またはチャート上限超過）。</div>'}
       ${h ? renderFundHistoryBlock(h.code) : ''}
+      <div style="margin-top:14px;display:flex;justify-content:flex-end;">
+        <button type="button" id="modalBottomCloseBtn">閉じる</button>
+      </div>
     `;
+    document.getElementById('modalBottomCloseBtn')?.addEventListener('click', closeModal);
 
     if (s && s.has_chart && (s.hist_close || []).length >= 2) {
       const overlay = document.getElementById('hoverOverlay');
@@ -2462,7 +2474,9 @@
       });
     }
 
+    const dialog = document.getElementById('detailModalDialog');
     document.getElementById('detailModal').classList.add('open');
+    if (dialog) dialog.scrollTop = 0;
   }
 
   function closeModal() {
