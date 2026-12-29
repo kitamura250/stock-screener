@@ -442,7 +442,8 @@ def export_signals_json(
         f"(最新取引日={latest_date_str}, ユニーク銘柄={len(items)}, "
         f"本命={len(exit_inst_hits)}, 離脱={len(exit_only_hits)}, "
         f"予備軍={len(pre_break_hits)}, 新規警戒={len(new_red_hits)}, "
-        f"滞在合計={active_red_total})"
+        f"滞在合計={active_red_total})",
+        flush=True,
     )
 
 
@@ -450,11 +451,11 @@ def export_signals_json(
 # 5. 全銘柄スクリーニング実行
 # ==========================================
 def run_screening():
-    print("Fetching TSE tickers...")
+    print("Fetching TSE tickers...", flush=True)
     ticker_map = get_all_tse_tickers()
     sector_theme_map = load_sector_theme_map()
     tickers = list(ticker_map.keys())
-    print("Total tickers:", len(tickers))
+    print("Total tickers:", len(tickers), flush=True)
 
     chunk_size = 500
     exit_inst_hits = []
@@ -465,6 +466,10 @@ def run_screening():
 
     scanned_count = 0
     eligible_count = 0
+    missing_count = 0
+    short_history_count = 0
+    error_count = 0
+    error_samples = []
     active_red_total = 0
     active_red_sector_counts = Counter()
     active_red_theme_counts = Counter()
@@ -472,7 +477,7 @@ def run_screening():
 
     for i in range(0, len(tickers), chunk_size):
         chunk = tickers[i:i + chunk_size]
-        print(f"Scanning {i+1} to {min(i+chunk_size, len(tickers))}")
+        print(f"Scanning {i+1} to {min(i+chunk_size, len(tickers))}", flush=True)
 
         data = yf.download(
             chunk,
@@ -486,9 +491,11 @@ def run_screening():
         for ticker in chunk:
             try:
                 if ticker not in data:
+                    missing_count += 1
                     continue
                 df = data[ticker].dropna()
                 if len(df) < 105:
+                    short_history_count += 1
                     continue
 
                 scanned_count += 1
@@ -632,8 +639,24 @@ def run_screening():
                 else:
                     trend_inst_hits.append(record)
 
-            except Exception:
+            except Exception as exc:
+                error_count += 1
+                if len(error_samples) < 5:
+                    msg = str(exc).replace("\n", " ").strip()[:120]
+                    error_samples.append(f"{ticker}: {type(exc).__name__}: {msg}")
                 continue
+
+    print(
+        f"[INFO] スキャン集計: 対象={len(tickers)}件 / 有効={scanned_count}件 / "
+        f"売買代金条件通過={eligible_count}件 / 未取得={missing_count}件 / "
+        f"期間不足={short_history_count}件 / 例外エラー={error_count}件",
+        flush=True,
+    )
+    if error_samples:
+        print(
+            f"[WARN] 例外エラーサンプル（最大5件）: {' | '.join(error_samples)}",
+            flush=True,
+        )
 
     exit_inst_hits.sort(key=lambda x: x["vol_ratio"] or 0.0, reverse=True)
     trend_inst_hits.sort(key=lambda x: x["vol_ratio"] or 0.0, reverse=True)
