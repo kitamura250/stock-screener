@@ -1,6 +1,6 @@
 {
   "schema_version": "1.0",
-  "generated_at": "2026-12-30T00:20:35+09:00",
+  "generated_at": "2026-12-30T00:28:55+09:00",
   "latest_date": "2026-12-28",
   "params": {
     "red_zone_threshold": 5,
@@ -10,7 +10,7 @@
     "pre_break_max_pct": 3.0
   },
   "summary": {
-    "total_scanned_tickers": 3669,
+    "total_scanned_tickers": 3668,
     "eligible_turnover_count": 540,
     "active_red_zone_count": 268,
     "exit_inst_count": 13,
