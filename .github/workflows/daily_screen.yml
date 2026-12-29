@@ -15,7 +15,6 @@ concurrency:
 
 env:
   TZ: Asia/Tokyo
-  SEND_EMAIL: 'false'
 
 jobs:
   sync:
@@ -57,7 +56,7 @@ jobs:
 
       - name: Install packages for screener
         if: github.event_name != 'schedule' || steps.check.outputs.skip_signals != 'true'
-        run: pip install --disable-pip-version-check yfinance pandas numpy requests openpyxl xlrd
+        run: pip install --disable-pip-version-check -r requirements.txt
 
       - name: Run TSE screening
         if: github.event_name != 'schedule' || steps.check.outputs.skip_signals != 'true'
