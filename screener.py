@@ -22,6 +22,7 @@ PRE_BREAK_MAX_PCT = 3.0     # 予備軍: 現在値から何%以内の上昇で�
 DATA_DIR = Path("data")
 SIGNALS_JSON = DATA_DIR / "signals.json"
 SECTOR_THEME_MAP_PATHS = [DATA_DIR / "sector_theme_map.json", Path("sector_theme_map.json")]
+FUND_2083_JSON_PATHS = [DATA_DIR / "fund_2083.json", Path("fund_2083.json")]
 
 # JSONサイズ肥大化防止用のチャート履歴付与上限（全銘柄のサマリー行は保持）
 CHART_TAIL_DAYS = 45
@@ -57,6 +58,38 @@ def load_sector_theme_map():
             except Exception as exc:
                 print(f"[WARN] 補助辞書の読み込みをスキップ ({path}): {exc}")
     return {}
+
+
+def load_2083_holdings_codes():
+    """data/fund_2083.json から2083保有銘柄コードの集合を返す"""
+    codes = set()
+    for path in FUND_2083_JSON_PATHS:
+        if not path.is_file():
+            continue
+        try:
+            data = json.loads(path.read_text(encoding="utf-8"))
+            if isinstance(data, dict):
+                holdings = data.get("holdings") or data.get("items") or data.get("codes")
+                if isinstance(holdings, list):
+                    for item in holdings:
+                        if isinstance(item, dict) and item.get("code"):
+                            codes.add(str(item["code"]).strip())
+                        elif isinstance(item, str):
+                            codes.add(item.strip())
+                elif isinstance(data.get("codes"), dict):
+                    codes.update(str(k).strip() for k in data["codes"].keys())
+            elif isinstance(data, list):
+                for item in data:
+                    if isinstance(item, dict) and item.get("code"):
+                        codes.add(str(item["code"]).strip())
+                    elif isinstance(item, str):
+                        codes.add(item.strip())
+            if codes:
+                print(f"[INFO] 2083保有銘柄を読み込みました: {path} ({len(codes)}件)", flush=True)
+                return codes
+        except Exception as exc:
+            print(f"[WARN] 2083保有銘柄の読み込みをスキップ ({path}): {exc}", flush=True)
+    return codes
 
 
 def calc_days_in_red(sig_series):
@@ -221,6 +254,7 @@ def export_signals_json(
     trend_inst_hits,
     pre_break_hits,
     new_red_hits,
+    holdings_2083_records=None,
 ):
     DATA_DIR.mkdir(parents=True, exist_ok=True)
     jst = timezone(timedelta(hours=9))
@@ -317,6 +351,15 @@ def export_signals_json(
         rec["inst_buying"] = True
         if idx < MAX_CHART_TREND:
             attach_chart(rec, s)
+
+    # 2083保有銘柄は4リスト非該当でもチャート付きで保持
+    for s in (holdings_2083_records or []):
+        code = s["code"]
+        if code not in records_by_code:
+            rec = ensure_record(s, "holding_2083")
+            attach_chart(rec, s)
+        else:
+            attach_chart(records_by_code[code], s)
 
     items = sorted(
         records_by_code.values(),
@@ -454,6 +497,7 @@ def run_screening():
     print("Fetching TSE tickers...", flush=True)
     ticker_map = get_all_tse_tickers()
     sector_theme_map = load_sector_theme_map()
+    holdings_2083_codes = load_2083_holdings_codes()
     tickers = list(ticker_map.keys())
     print("Total tickers:", len(tickers), flush=True)
 
@@ -463,6 +507,7 @@ def run_screening():
     trend_inst_hits = []
     pre_break_hits = []
     new_red_hits = []
+    holdings_2083_records = []
 
     scanned_count = 0
     eligible_count = 0
@@ -514,9 +559,14 @@ def run_screening():
                 pct_change = ((close_price - prev_close) / prev_close * 100.0) if prev_close > 0 else 0.0
 
                 turnover_oku = (close_price * volume) / 1e8
-                if turnover_oku < MIN_TURNOVER_OKU:
+                info = ticker_map[ticker]
+                is_2083_holding = info["code"] in holdings_2083_codes
+
+                passed_turnover = turnover_oku >= MIN_TURNOVER_OKU
+                if passed_turnover:
+                    eligible_count += 1
+                elif not is_2083_holding:
                     continue
-                eligible_count += 1
 
                 sig_series = calc_signal_series(df)
                 current_sig = int(sig_series.iloc[-1])
@@ -525,7 +575,6 @@ def run_screening():
                 avg_vol_20 = df["Volume"].iloc[-21:-1].mean()
                 vol_ratio = (volume / avg_vol_20) if avg_vol_20 > 0 else 0.0
 
-                info = ticker_map[ticker]
                 mapped = sector_theme_map.get(info["code"])
                 if info["sector"] == "その他" and isinstance(mapped, dict) and mapped.get("sector"):
                     sector = str(mapped["sector"])
@@ -539,19 +588,19 @@ def run_screening():
 
                 # --- 現在レッドゾーン（シグナル5以上）にいる銘柄 ---
                 if current_sig >= RED_ZONE_THRESHOLD:
-                    active_red_total += 1
-                    active_red_sector_counts[sector] += 1
-                    for th in themes:
-                        active_red_theme_counts[th] += 1
+                    if passed_turnover:
+                        active_red_total += 1
+                        active_red_sector_counts[sector] += 1
+                        for th in themes:
+                            active_red_theme_counts[th] += 1
 
-                    is_new_red = prev_sig < RED_ZONE_THRESHOLD
-                    trigger = calc_next_day_trigger(df, close_price, PRE_BREAK_MAX_PCT)
+                    is_new_red = passed_turnover and (prev_sig < RED_ZONE_THRESHOLD)
+                    trigger = calc_next_day_trigger(df, close_price, PRE_BREAK_MAX_PCT) if passed_turnover else None
+
+                    days_in_red = calc_days_in_red(sig_series)
+                    hist_fields = build_history_fields(df, sig_series)
 
                     if is_new_red or trigger is not None:
-                        days_in_red = calc_days_in_red(sig_series)
-                        hist_fields = build_history_fields(df, sig_series)
-
-                        # 1) 新規レッドゾーン入り（前日4以下 → 本日5以上）
                         if is_new_red:
                             new_red_hits.append({
                                 "code": info["code"],
@@ -569,7 +618,6 @@ def run_screening():
                                 **hist_fields,
                             })
 
-                        # 2) 明日抜ける可能性がある予備軍
                         if trigger is not None:
                             pre_break_hits.append({
                                 "code": info["code"],
@@ -589,6 +637,22 @@ def run_screening():
                                 "vol_ratio": safe_round(vol_ratio, 2),
                                 **hist_fields,
                             })
+                    elif is_2083_holding:
+                        holdings_2083_records.append({
+                            "code": info["code"],
+                            "name": info["name"],
+                            "market": info["market"],
+                            "sector": sector,
+                            "themes": themes,
+                            "close": int(round(close_price)),
+                            "pct_change": safe_round(pct_change, 1),
+                            "prev_sig": prev_sig,
+                            "sig": current_sig,
+                            "days_in_red": days_in_red,
+                            "turnover": safe_round(turnover_oku, 1),
+                            "vol_ratio": safe_round(vol_ratio, 2),
+                            **hist_fields,
+                        })
                     continue
 
                 # --- すでにレッドゾーン離脱済みの銘柄 ---
@@ -608,9 +672,9 @@ def run_screening():
                     is_bullish_close
                 )
 
-                is_recent_exit = days_since_exit is not None and days_since_exit <= MAX_EXIT_DAYS
-                is_trend_inst = (not is_recent_exit) and has_inst_buying and current_sig <= 2
-                if not (is_recent_exit or is_trend_inst):
+                is_recent_exit = passed_turnover and (days_since_exit is not None and days_since_exit <= MAX_EXIT_DAYS)
+                is_trend_inst = passed_turnover and (not is_recent_exit) and has_inst_buying and current_sig <= 2
+                if not (is_recent_exit or is_trend_inst or is_2083_holding):
                     continue
 
                 hist_fields = build_history_fields(df, sig_series)
@@ -636,8 +700,10 @@ def run_screening():
                     exit_only_hits.append(record)
                     if has_inst_buying:
                         exit_inst_hits.append(record)
-                else:
+                elif is_trend_inst:
                     trend_inst_hits.append(record)
+                elif is_2083_holding:
+                    holdings_2083_records.append(record)
 
             except Exception as exc:
                 error_count += 1
@@ -680,6 +746,7 @@ def run_screening():
         trend_inst_hits=trend_inst_hits,
         pre_break_hits=pre_break_hits,
         new_red_hits=new_red_hits,
+        holdings_2083_records=holdings_2083_records,
     )
 
 
