@@ -78,5 +78,5 @@ jobs:
             exit 0
           fi
           git commit -m "chore: sync signals and 2083 data ($(TZ=Asia/Tokyo date '+%Y-%m-%d %H:%M JST'))"
-          git pull --rebase origin "$GITHUB_REF_NAME"
+          git pull --rebase --autostash origin "$GITHUB_REF_NAME"
           git push
