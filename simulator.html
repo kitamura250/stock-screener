@@ -442,10 +442,12 @@
       genScenario(); draw();
     });
     document.getElementById("mode-draw").addEventListener("click", () => {
-      mode = "draw";
-      document.getElementById("mode-draw").classList.add("active");
-      document.getElementById("mode-scenario").classList.remove("active");
-    });
+ 　　 mode = "draw";
+ 　　 activePreset = null;
+ 　　 document.getElementById("mode-draw").classList.add("active");
+  　　document.getElementById("mode-scenario").classList.remove("active");
+  　　document.querySelectorAll("[data-preset]").forEach(btn => btn.classList.remove("active"));
+});
     document.querySelectorAll("[data-preset]").forEach(b => b.addEventListener("click", () => {
       mode = "scenario";
       document.getElementById("mode-scenario").classList.add("active");
