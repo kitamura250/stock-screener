@@ -21,8 +21,13 @@ PRE_BREAK_MAX_PCT = 3.0     # 予備軍: 現在値から何%以内の上昇で�
 
 DATA_DIR = Path("data")
 SIGNALS_JSON = DATA_DIR / "signals.json"
+OHLCV_DIR = DATA_DIR / "ohlcv"
 SECTOR_THEME_MAP_PATHS = [DATA_DIR / "sector_theme_map.json", Path("sector_theme_map.json")]
 FUND_2083_JSON_PATHS = [DATA_DIR / "fund_2083.json", Path("fund_2083.json")]
+
+# シミュレーター用OHLCV出力設定
+SIM_HISTORY_DAYS = 180          # 75MA + 一目均衡表（先行26/遅行26）+ 将来描画に十分な日数
+SIM_TEST_CODES = set()          # 1銘柄だけテストしたい場合は {"5101"} に変更
 
 # JSONサイズ肥大化防止用のチャート履歴付与上限（全銘柄のサマリー行は保持）
 CHART_TAIL_DAYS = 45
@@ -118,6 +123,40 @@ def build_history_fields(df, sig_series, tail_n=CHART_TAIL_DAYS):
         "hist_ma60": [safe_round(v, 1) for v in sub_ma60.values],
         "hist_sig": [int(v) if pd.notna(v) else 0 for v in sub_sig.values],
     }
+
+
+def export_simulator_ohlcv(ohlcv_cache, target_codes):
+    """2083保有・シグナル該当銘柄のOHLCVを data/ohlcv/<code>.json に分割出力"""
+    OHLCV_DIR.mkdir(parents=True, exist_ok=True)
+    codes = set(SIM_TEST_CODES) if SIM_TEST_CODES else set(target_codes)
+    written = 0
+
+    for code in sorted(codes):
+        df = ohlcv_cache.get(code)
+        if df is None or df.empty:
+            continue
+        sub = df.iloc[-SIM_HISTORY_DAYS:]
+        payload = {
+            "code": code,
+            "bars": [
+                {
+                    "date": idx.strftime("%Y-%m-%d"),
+                    "o": safe_round(row["Open"], 2),
+                    "h": safe_round(row["High"], 2),
+                    "l": safe_round(row["Low"], 2),
+                    "c": safe_round(row["Close"], 2),
+                    "v": int(row["Volume"]) if pd.notna(row["Volume"]) else 0,
+                }
+                for idx, row in sub.iterrows()
+            ],
+        }
+        (OHLCV_DIR / f"{code}.json").write_text(
+            json.dumps(payload, ensure_ascii=False, separators=(",", ":"), allow_nan=False),
+            encoding="utf-8",
+        )
+        written += 1
+
+    print(f"[INFO] シミュレーター用OHLCV出力完了: {written}銘柄 -> {OHLCV_DIR}", flush=True)
 
 
 # ==========================================
@@ -488,6 +527,7 @@ def export_signals_json(
         f"滞在合計={active_red_total})",
         flush=True,
     )
+    return [item["code"] for item in items]
 
 
 # ==========================================
@@ -508,6 +548,7 @@ def run_screening():
     pre_break_hits = []
     new_red_hits = []
     holdings_2083_records = []
+    ohlcv_cache = {}
 
     scanned_count = 0
     eligible_count = 0
@@ -526,7 +567,7 @@ def run_screening():
 
         data = yf.download(
             chunk,
-            period="8mo",
+            period="14mo",
             interval="1d",
             group_by="ticker",
             threads=True,
@@ -561,6 +602,8 @@ def run_screening():
                 turnover_oku = (close_price * volume) / 1e8
                 info = ticker_map[ticker]
                 is_2083_holding = info["code"] in holdings_2083_codes
+                if is_2083_holding or (SIM_TEST_CODES and info["code"] in SIM_TEST_CODES):
+                    ohlcv_cache[info["code"]] = df.copy()
 
                 passed_turnover = turnover_oku >= MIN_TURNOVER_OKU
                 if passed_turnover:
@@ -601,6 +644,7 @@ def run_screening():
                     hist_fields = build_history_fields(df, sig_series)
 
                     if is_new_red or trigger is not None:
+                        ohlcv_cache[info["code"]] = df.copy()
                         if is_new_red:
                             new_red_hits.append({
                                 "code": info["code"],
@@ -677,6 +721,9 @@ def run_screening():
                 if not (is_recent_exit or is_trend_inst or is_2083_holding):
                     continue
 
+                if is_recent_exit or is_trend_inst:
+                    ohlcv_cache[info["code"]] = df.copy()
+
                 hist_fields = build_history_fields(df, sig_series)
 
                 record = {
@@ -734,7 +781,7 @@ def run_screening():
     today_now = datetime.now(jst)
     latest_date_str = latest_market_date.isoformat() if latest_market_date else today_now.strftime("%Y-%m-%d")
 
-    export_signals_json(
+    exported_codes = export_signals_json(
         latest_date_str=latest_date_str,
         scanned_count=scanned_count,
         eligible_count=eligible_count,
@@ -748,6 +795,9 @@ def run_screening():
         new_red_hits=new_red_hits,
         holdings_2083_records=holdings_2083_records,
     )
+
+    sim_target_codes = set(holdings_2083_codes) | set(exported_codes)
+    export_simulator_ohlcv(ohlcv_cache, sim_target_codes)
 
 
 if __name__ == "__main__":
