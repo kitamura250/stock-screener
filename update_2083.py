@@ -31,6 +31,7 @@ DATA_DIR = Path("data")
 HISTORY_CSV = DATA_DIR / "2083_daily_history.csv"
 RAW_DIR = DATA_DIR / "raw_2083"
 FUND_JSON = DATA_DIR / "fund_2083.json"
+RAW_RETENTION_DAYS = 90
 
 NAME_MAP_PATHS = [DATA_DIR / "name_map.json", Path("name_map.json")]
 SECTOR_THEME_MAP_PATHS = [DATA_DIR / "sector_theme_map.json", Path("sector_theme_map.json")]
@@ -207,6 +208,32 @@ def is_total_row(row: list[str]) -> bool:
     )
 
 
+def prune_old_raw_csvs(
+    raw_dir: Path,
+    retention_days: int = RAW_RETENTION_DAYS,
+    dry_run: bool = False,
+) -> list[Path]:
+    """retention_days より古い data/raw_2083/*.csv を削除する"""
+    if retention_days <= 0 or not raw_dir.is_dir():
+        return []
+    cutoff = datetime.now(JST).date() - timedelta(days=retention_days)
+    targets: list[Path] = []
+    for p in sorted(raw_dir.glob("*.csv")):
+        d_str = parse_date(re.sub(r"^2083[-_\s]+", "", p.stem))
+        if not d_str:
+            continue
+        if date.fromisoformat(d_str) < cutoff:
+            targets.append(p)
+
+    for p in targets:
+        if dry_run:
+            print(f"[INFO] [dry-run] 削除予定 raw CSV: {p.name}", flush=True)
+        else:
+            p.unlink(missing_ok=True)
+            print(f"[INFO] 古い raw CSV を削除: {p.name}", flush=True)
+    return targets
+
+
 # ==========================================
 # ICE PCF CSV ダウンロード
 # ==========================================
@@ -312,7 +339,6 @@ def finalize_snapshot(
     equity_sum = sum(float(h["market_value"]) for h in holdings_raw.values())
     total_equity_value = equity_sum if equity_sum > 0 else float(reported_equity or 0.0)
 
-    # NAV が有効なら優先、なければ株式評価額 + 現金残高で算出
     valid_nav = (
         reported_total_nav is not None
         and reported_total_nav > 0
@@ -489,10 +515,6 @@ def is_meta_header_cell(h: str) -> bool:
 
 
 def extract_ice_metadata(meta_rows: list[list[str]]) -> dict:
-    """
-    横並び形式（例: ETF Code,...,Fund Cash Component,Shares Outstanding,Fund Date / 次行に値）
-    および縦並び形式（1列目に項目名、2〜3列目に値）の両方からメタ情報を抽出
-    """
     as_of_date: str | None = None
     has_explicit_date = False
     cash_jpy: float | None = None
@@ -505,7 +527,6 @@ def extract_ice_metadata(meta_rows: list[list[str]]) -> dict:
         nonlocal as_of_date, has_explicit_date, cash_jpy, cash_priority
         nonlocal reported_total_nav, nav_priority, shares_outstanding
 
-        # 日付
         if any(x in key_l for x in ("fund date", "nav date", "trade date", "as of", "基準日", "データ日付")) or (
             key_l in ("date", "日付", "作成日")
         ):
@@ -514,7 +535,6 @@ def extract_ice_metadata(meta_rows: list[list[str]]) -> dict:
                 as_of_date = d
                 has_explicit_date = True
 
-        # 現金残高（比率・1口あたり行は除外）
         if ("cash" in key_l or "現金" in key_l) and not any(
             x in key_l for x in ("ratio", "%", "weight", "pct", "比率", "per share", "per unit", "1口")
         ):
@@ -532,7 +552,6 @@ def extract_ice_metadata(meta_rows: list[list[str]]) -> dict:
                     cash_jpy = val
                     cash_priority = prio
 
-        # 純資産総額（1口あたりNAV・IOPVは除外）
         if any(x in key_l for x in ("total net asset", "net asset value", "total nav", "純資産総額")) and not any(
             x in key_l for x in ("per share", "iopv", "unit", "1口")
         ):
@@ -543,7 +562,6 @@ def extract_ice_metadata(meta_rows: list[list[str]]) -> dict:
                     reported_total_nav = val
                     nav_priority = prio
 
-        # 発行済口数
         if any(x in key_l for x in ("shares outstanding", "total shares", "発行済", "口数")) and "per " not in key_l:
             val = parse_float(raw_val)
             if val is not None and val > 0 and shares_outstanding is None:
@@ -551,7 +569,6 @@ def extract_ice_metadata(meta_rows: list[list[str]]) -> dict:
 
     consumed_rows: set[int] = set()
 
-    # Pass 1: 横並びメタデータ表
     for r_idx in range(len(meta_rows) - 1):
         hdr_row = meta_rows[r_idx]
         val_row = meta_rows[r_idx + 1]
@@ -566,7 +583,6 @@ def extract_ice_metadata(meta_rows: list[list[str]]) -> dict:
                 if key_l and ci < len(val_row):
                     apply_kv(key_l, val_row[ci])
 
-    # Pass 2: 縦並びキー・バリュー形式（フォールバック）
     for r_idx, r in enumerate(meta_rows):
         if r_idx in consumed_rows:
             continue
@@ -747,7 +763,6 @@ def load_raw_csvs(raw_dir: Path) -> dict[str, dict]:
 # スナップショット統合 & fund_2083.json 生成
 # ==========================================
 def merge_same_day(base: dict, incoming: dict) -> dict:
-    """同一日の2データを統合（明細は incoming 優先、現金・NAV・口数は有効値で補完）"""
     cash_jpy = incoming["cash_jpy"] if incoming["cash_jpy"] is not None else base["cash_jpy"]
     nav = incoming["reported_total_nav"] if incoming["reported_total_nav"] is not None else base["reported_total_nav"]
     so = incoming["shares_outstanding"] if incoming["shares_outstanding"] is not None else base["shares_outstanding"]
@@ -897,9 +912,11 @@ def main() -> None:
     DATA_DIR.mkdir(parents=True, exist_ok=True)
     RAW_DIR.mkdir(parents=True, exist_ok=True)
 
+    # まずは dry_run=True で削除予定を確認し、問題なければ False に変更してください
+    prune_old_raw_csvs(RAW_DIR, retention_days=RAW_RETENTION_DAYS, dry_run=True)
+
     today_jst = datetime.now(JST).date().isoformat()
 
-    # 1. 最新 PCF CSV を取得して data/raw_2083/ に保存（失敗時・--offline 時は保存済みCSVで続行）
     if not offline:
         print(f"[INFO] 取得開始: {SOURCE_URL}", flush=True)
         try:
@@ -942,7 +959,6 @@ def main() -> None:
     else:
         print("[INFO] オフラインモード: 保存済みCSVからJSONを再生成します。", flush=True)
 
-    # 2. 辞書と全履歴を読み込み、日次 raw CSV とマージ
     name_map = load_name_map()
     st_map = load_sector_theme_map()
 
@@ -974,7 +990,6 @@ def main() -> None:
         row["rank"] = idx
         top15.append(row)
 
-    # 3. 期間別集計
     periods = {}
     max_idx = len(sorted_dates) - 1
     for key, label, offset in PERIOD_DEFS:
@@ -990,7 +1005,6 @@ def main() -> None:
             st_map=st_map,
         )
 
-    # 4. 全期間履歴配列
     all_codes = sorted({code for s in snapshots.values() for code in s["holdings"].keys()})
     history_stocks = {}
     for code in all_codes:
