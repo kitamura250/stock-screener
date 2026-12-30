@@ -912,8 +912,8 @@ def main() -> None:
     DATA_DIR.mkdir(parents=True, exist_ok=True)
     RAW_DIR.mkdir(parents=True, exist_ok=True)
 
-    # まずは dry_run=True で削除予定を確認し、問題なければ False に変更してください
-    prune_old_raw_csvs(RAW_DIR, retention_days=RAW_RETENTION_DAYS, dry_run=True)
+    # 90日を超えた raw_2083/*.csv を自動削除する（本稼働）
+    prune_old_raw_csvs(RAW_DIR, retention_days=RAW_RETENTION_DAYS, dry_run=False)
 
     today_jst = datetime.now(JST).date().isoformat()
 
