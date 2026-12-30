@@ -334,11 +334,17 @@
         ctx.font = "11px system-ui, sans-serif";
         ctx.textAlign = "left";
         ctx.textBaseline = "middle";
+        const lastPrice = m.allCloses[m.allCloses.length - 1];
+        const badgeY = Number.isFinite(lastPrice)
+          ? Math.min(H - pad.b - 9, Math.max(pad.t + 9, yOf(lastPrice)))
+          : null;
+
         for (let k = 0; k <= 4; k++) {
           const v = minV + ((maxV - minV) * k) / 4;
           const y = yOf(v);
           ctx.strokeStyle = "rgba(148,163,184,0.16)";
           ctx.beginPath(); ctx.moveTo(pad.l, y); ctx.lineTo(W - pad.r, y); ctx.stroke();
+          if (badgeY != null && Math.abs(y - badgeY) < 14) continue;
           ctx.fillStyle = "#94a3b8";
           ctx.fillText(`${Math.round(v).toLocaleString()}`, W - pad.r + 6, y);
         }
