@@ -130,6 +130,21 @@
     color: #fff;
   }
   button.primary:hover { background: #155ec0; }
+  .sim-link-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    padding: 8px 14px;
+    border-radius: 8px;
+    background: var(--primary);
+    border: 1px solid var(--primary);
+    color: #fff;
+    font-size: 12.5px;
+    font-weight: 700;
+    text-decoration: none;
+    transition: background 0.15s, border-color 0.15s;
+  }
+  .sim-link-btn:hover { background: #155ec0; border-color: #155ec0; }
   .btn-ghost {
     background: transparent;
     border-color: #d7dee8;
@@ -2428,6 +2443,9 @@
     bodyEl.innerHTML = `
       <div class="modal-metrics">
         ${metrics.map((m) => `<div class="metric-box"><div class="ml">${esc(m.l)}</div><div class="mv ${m.c || ''}">${esc(m.v)}</div></div>`).join('')}
+      </div>
+      <div style="margin-bottom:12px;display:flex;justify-content:flex-end;">
+        <a id="open-simulator-btn" class="sim-link-btn" href="./simulator.html?code=${encodeURIComponent(code)}" target="_self">将来シミュレーションを開く</a>
       </div>
       ${s && s.has_chart ? renderSignalChartSVG(s) : '<div class="notice info">この銘柄の45日チャート履歴は現在の signals.json に含まれていません（対象外またはチャート上限超過）。</div>'}
       ${h ? renderFundHistoryBlock(h.code) : ''}
