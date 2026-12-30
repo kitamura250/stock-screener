@@ -90,6 +90,7 @@
     let futureCloses = [];
     let mode = "scenario";
     let activeTab = "price";
+    let activePreset = "gradual";
     let drawing = false;
     let lastPlot = null;
 
@@ -163,7 +164,11 @@
       return labels;
     }
 
-    function genScenario(preset = "gradual") {
+    function genScenario(preset = activePreset) {
+      activePreset = preset;
+      document.querySelectorAll("[data-preset]").forEach(btn => {
+        btn.classList.toggle("active", btn.dataset.preset === preset);
+      });
       if (!histBars.length) return;
       const base = histBars[histBars.length - 1].c;
       const days = Number(document.getElementById("inp-days").value);
