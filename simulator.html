@@ -388,11 +388,18 @@
             <span class="legend-item"><span class="lg-line" style="background:#f8fafc;"></span>終値</span>
             <span class="legend-item"><span class="lg-line" style="background:#22c55e;"></span>予測</span>
           `;
-          for (let i = 0; i < total; i++) {
+          const spanTotal = Math.max(total, m.spanA.length, m.spanB.length);
+          const spanXOf = i => pad.l + (i / Math.max(1, spanTotal - 1)) * plotW;
+          for (let i = 0; i < spanTotal; i++) {
             const a = m.spanA[i], b = m.spanB[i];
             if (a == null || b == null) continue;
             ctx.fillStyle = a >= b ? "rgba(34,197,94,0.16)" : "rgba(249,115,22,0.16)";
-            ctx.fillRect(xOf(i), Math.min(yOf(a), yOf(b)), Math.max(2, plotW / total), Math.abs(yOf(a) - yOf(b)));
+            ctx.fillRect(
+              spanXOf(i),
+              Math.min(yOf(a), yOf(b)),
+              Math.max(2, plotW / spanTotal),
+              Math.abs(yOf(a) - yOf(b))
+            );
           }
           line(m.tenkan, "#f43f5e", 1.2);
           line(m.kijun, "#38bdf8", 1.4);
@@ -442,12 +449,12 @@
       genScenario(); draw();
     });
     document.getElementById("mode-draw").addEventListener("click", () => {
- 　　 mode = "draw";
- 　　 activePreset = null;
- 　　 document.getElementById("mode-draw").classList.add("active");
-  　　document.getElementById("mode-scenario").classList.remove("active");
-  　　document.querySelectorAll("[data-preset]").forEach(btn => btn.classList.remove("active"));
-});
+      mode = "draw";
+      activePreset = null;
+      document.getElementById("mode-draw").classList.add("active");
+      document.getElementById("mode-scenario").classList.remove("active");
+      document.querySelectorAll("[data-preset]").forEach(btn => btn.classList.remove("active"));
+    });
     document.querySelectorAll("[data-preset]").forEach(b => b.addEventListener("click", () => {
       mode = "scenario";
       document.getElementById("mode-scenario").classList.add("active");
