@@ -462,7 +462,8 @@
       genScenario(b.dataset.preset); draw();
     }));
     ["inp-target", "inp-days", "inp-vol"].forEach(id => document.getElementById(id).addEventListener("input", () => {
-      document.getElementById("lbl-target").textContent = `${document.getElementById("inp-target").value}%`;
+      const targetVal = Number(document.getElementById("inp-target").value);
+      document.getElementById("lbl-target").textContent = `${targetVal > 0 ? "+" : ""}${targetVal}%`;
       document.getElementById("lbl-days").textContent = `${document.getElementById("inp-days").value}日`;
       document.getElementById("lbl-vol").textContent = `${document.getElementById("inp-vol").value}%`;
       if (mode === "scenario") { genScenario(); draw(); }
