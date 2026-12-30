@@ -262,7 +262,6 @@
       ctx.beginPath(); ctx.moveTo(nowX, pad.t); ctx.lineTo(nowX, H - pad.b); ctx.stroke();
       ctx.setLineDash([]);
 
-      // 下部：過去＋将来予測の日付目盛
       const axisLabels = buildAxisLabels(histBars, m.fLen);
       const tickCount = 5;
       const tickIndices = new Set([0, m.baseLen - 1, total - 1]);
@@ -331,14 +330,14 @@
         const plotRight = W - pad.r;
         lastPlot = { nowX, plotLeft, plotRight, xOf, yOf, priceToY, baseLen: m.baseLen, total };
 
-        ctx.font = "11px system-ui, sans-serif";
-        ctx.textAlign = "left";
-        ctx.textBaseline = "middle";
         const lastPrice = m.allCloses[m.allCloses.length - 1];
         const badgeY = Number.isFinite(lastPrice)
           ? Math.min(H - pad.b - 9, Math.max(pad.t + 9, yOf(lastPrice)))
           : null;
 
+        ctx.font = "11px system-ui, sans-serif";
+        ctx.textAlign = "left";
+        ctx.textBaseline = "middle";
         for (let k = 0; k <= 4; k++) {
           const v = minV + ((maxV - minV) * k) / 4;
           const y = yOf(v);
@@ -398,14 +397,12 @@
         line(m.allCloses.slice(0, m.baseLen), "#f8fafc", 2);
         line(m.allCloses.slice(m.baseLen - 1).map((v, i) => i === 0 ? m.allCloses[m.baseLen - 1] : v), "#22c55e", 2.2);
 
-        const lastPrice = m.allCloses[m.allCloses.length - 1];
-        if (Number.isFinite(lastPrice)) {
-          const ly = Math.min(H - pad.b - 9, Math.max(pad.t + 9, yOf(lastPrice)));
+        if (badgeY != null) {
           ctx.fillStyle = "#22c55e";
-          ctx.fillRect(W - pad.r + 2, ly - 9, pad.r - 4, 18);
+          ctx.fillRect(W - pad.r + 2, badgeY - 9, pad.r - 4, 18);
           ctx.fillStyle = "#0f172a";
           ctx.font = "bold 10.5px system-ui, sans-serif";
-          ctx.fillText(`${Math.round(lastPrice).toLocaleString()}`, W - pad.r + 6, ly);
+          ctx.fillText(`${Math.round(lastPrice).toLocaleString()}`, W - pad.r + 6, badgeY);
         }
       }
     }
@@ -459,12 +456,21 @@
     document.getElementById("reset-btn").addEventListener("click", () => { genScenario("gradual"); draw(); });
 
     (async () => {
-      const res = await fetch(`./data/ohlcv/${encodeURIComponent(code)}.json`, { cache: "no-store" });
-      const data = await res.json();
-      histBars = data.bars || [];
-      document.getElementById("title").textContent = `[${code}] 将来シミュレーター`;
-      genScenario("gradual");
-      draw();
+      const titleEl = document.getElementById("title");
+      try {
+        const res = await fetch(`./data/ohlcv/${encodeURIComponent(code)}.json`, { cache: "no-store" });
+        if (!res.ok) throw new Error(`HTTP ${res.status}`);
+        const data = await res.json();
+        histBars = Array.isArray(data.bars) ? data.bars : [];
+        if (!histBars.length) throw new Error("OHLCVデータが空です");
+        titleEl.textContent = `[${code}] 将来シミュレーター`;
+        genScenario("gradual");
+        draw();
+      } catch (err) {
+        titleEl.textContent = `[${code}] 読込エラー`;
+        document.getElementById("summary").innerHTML =
+          `<div class="kpi" style="grid-column:1/-1;"><div class="k">データ取得失敗</div><div class="v">${String(err.message || err)}</div></div>`;
+      }
     })();
   </script>
 </body>
