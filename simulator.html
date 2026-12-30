@@ -29,7 +29,8 @@
     .kpi .k { font-size: 11px; color: var(--muted); }
     .kpi .v { font-size: 14px; font-weight: 700; margin-top: 3px; }
     .legend { display: flex; gap: 10px 12px; flex-wrap: wrap; font-size: 11px; color: var(--muted); align-items: center; }
-    .legend-item { display: inline-flex; align-items: center; gap: 5px; }
+    .legend-item { display: inline-flex; align-items: center; gap: 5px; cursor: pointer; user-select: none; }
+    .legend-item.is-off { opacity: 0.35; text-decoration: line-through; }
     .lg-line { display: inline-block; width: 14px; height: 2.5px; border-radius: 2px; }
     .lg-dot { display: inline-block; width: 14px; border-top: 2px dotted; height: 0; }
     .lg-dash { display: inline-block; width: 14px; border-top: 2px dashed; height: 0; }
@@ -91,6 +92,8 @@
     let mode = "scenario";
     let activeTab = "price";
     let activePreset = "gradual";
+    const hiddenSeries = new Set();
+    const isVisible = key => !hiddenSeries.has(key);
     let drawing = false;
     let lastPlot = null;
 
@@ -367,47 +370,53 @@
 
         if (activeTab === "price") {
           legend.innerHTML = `
-            <span class="legend-item"><span class="lg-line" style="background:#f8fafc;"></span>終値</span>
-            <span class="legend-item"><span class="lg-line" style="background:#f472b6;"></span>MA5</span>
-            <span class="legend-item"><span class="lg-line" style="background:#38bdf8;"></span>MA25</span>
-            <span class="legend-item"><span class="lg-line" style="background:#eab308;"></span>MA75</span>
-            <span class="legend-item"><span class="lg-line" style="background:#22c55e;"></span>予測</span>
-            <span class="legend-item"><span class="lg-dot" style="border-color:#94a3b8;"></span>BB±2σ</span>
+            <span class="legend-item ${isVisible("close") ? "" : "is-off"}" data-series="close"><span class="lg-line" style="background:#f8fafc;"></span>終値</span>
+            <span class="legend-item ${isVisible("ma5") ? "" : "is-off"}" data-series="ma5"><span class="lg-line" style="background:#f472b6;"></span>MA5</span>
+            <span class="legend-item ${isVisible("ma25") ? "" : "is-off"}" data-series="ma25"><span class="lg-line" style="background:#38bdf8;"></span>MA25</span>
+            <span class="legend-item ${isVisible("ma75") ? "" : "is-off"}" data-series="ma75"><span class="lg-line" style="background:#eab308;"></span>MA75</span>
+            <span class="legend-item ${isVisible("forecast") ? "" : "is-off"}" data-series="forecast"><span class="lg-line" style="background:#22c55e;"></span>予測</span>
+            <span class="legend-item ${isVisible("bb") ? "" : "is-off"}" data-series="bb"><span class="lg-dot" style="border-color:#94a3b8;"></span>BB±2σ</span>
           `;
-          line(m.bb2.map(x => x?.upper), "rgba(148,163,184,0.55)", 1.1, [2, 3]);
-          line(m.bb2.map(x => x?.lower), "rgba(148,163,184,0.55)", 1.1, [2, 3]);
-          line(m.ma5, "#f472b6", 1.2);
-          line(m.ma25, "#38bdf8", 1.6);
-          line(m.ma75, "#eab308", 2);
+          if (isVisible("bb")) {
+            line(m.bb2.map(x => x?.upper), "rgba(148,163,184,0.55)", 1.1, [2, 3]);
+            line(m.bb2.map(x => x?.lower), "rgba(148,163,184,0.55)", 1.1, [2, 3]);
+          }
+          if (isVisible("ma5")) line(m.ma5, "#f472b6", 1.2);
+          if (isVisible("ma25")) line(m.ma25, "#38bdf8", 1.6);
+          if (isVisible("ma75")) line(m.ma75, "#eab308", 2);
         } else {
           legend.innerHTML = `
-            <span class="legend-item"><span class="lg-line" style="background:#f43f5e;"></span>転換線(9)</span>
-            <span class="legend-item"><span class="lg-line" style="background:#38bdf8;"></span>基準線(26)</span>
-            <span class="legend-item"><span class="lg-cloud"></span>雲(先行1・2)</span>
-            <span class="legend-item"><span class="lg-line" style="background:#a78bfa;"></span>遅行線(26)</span>
-            <span class="legend-item"><span class="lg-line" style="background:#f8fafc;"></span>終値</span>
-            <span class="legend-item"><span class="lg-line" style="background:#22c55e;"></span>予測</span>
+            <span class="legend-item ${isVisible("tenkan") ? "" : "is-off"}" data-series="tenkan"><span class="lg-line" style="background:#f43f5e;"></span>転換線(9)</span>
+            <span class="legend-item ${isVisible("kijun") ? "" : "is-off"}" data-series="kijun"><span class="lg-line" style="background:#38bdf8;"></span>基準線(26)</span>
+            <span class="legend-item ${isVisible("cloud") ? "" : "is-off"}" data-series="cloud"><span class="lg-cloud"></span>雲(先行1・2)</span>
+            <span class="legend-item ${isVisible("chikou") ? "" : "is-off"}" data-series="chikou"><span class="lg-line" style="background:#a78bfa;"></span>遅行線(26)</span>
+            <span class="legend-item ${isVisible("close") ? "" : "is-off"}" data-series="close"><span class="lg-line" style="background:#f8fafc;"></span>終値</span>
+            <span class="legend-item ${isVisible("forecast") ? "" : "is-off"}" data-series="forecast"><span class="lg-line" style="background:#22c55e;"></span>予測</span>
           `;
-          const spanTotal = Math.max(total, m.spanA.length, m.spanB.length);
-          const spanXOf = i => pad.l + (i / Math.max(1, spanTotal - 1)) * plotW;
-          for (let i = 0; i < spanTotal; i++) {
-            const a = m.spanA[i], b = m.spanB[i];
-            if (a == null || b == null) continue;
-            ctx.fillStyle = a >= b ? "rgba(34,197,94,0.16)" : "rgba(249,115,22,0.16)";
-            ctx.fillRect(
-              spanXOf(i),
-              Math.min(yOf(a), yOf(b)),
-              Math.max(2, plotW / spanTotal),
-              Math.abs(yOf(a) - yOf(b))
-            );
+          if (isVisible("cloud")) {
+            const spanTotal = Math.max(total, m.spanA.length, m.spanB.length);
+            const spanXOf = i => pad.l + (i / Math.max(1, spanTotal - 1)) * plotW;
+            for (let i = 0; i < spanTotal; i++) {
+              const a = m.spanA[i], b = m.spanB[i];
+              if (a == null || b == null) continue;
+              ctx.fillStyle = a >= b ? "rgba(34,197,94,0.16)" : "rgba(249,115,22,0.16)";
+              ctx.fillRect(
+                spanXOf(i),
+                Math.min(yOf(a), yOf(b)),
+                Math.max(2, plotW / spanTotal),
+                Math.abs(yOf(a) - yOf(b))
+              );
+            }
           }
-          line(m.tenkan, "#f43f5e", 1.2);
-          line(m.kijun, "#38bdf8", 1.4);
-          line(m.chikou, "#a78bfa", 1.2);
+          if (isVisible("tenkan")) line(m.tenkan, "#f43f5e", 1.2);
+          if (isVisible("kijun")) line(m.kijun, "#38bdf8", 1.4);
+          if (isVisible("chikou")) line(m.chikou, "#a78bfa", 1.2);
         }
 
-        line(m.allCloses.slice(0, m.baseLen), "#f8fafc", 2);
-        line(m.allCloses.slice(m.baseLen - 1).map((v, i) => i === 0 ? m.allCloses[m.baseLen - 1] : v), "#22c55e", 2.2);
+        if (isVisible("close")) line(m.allCloses.slice(0, m.baseLen), "#f8fafc", 2);
+        if (isVisible("forecast")) {
+          line(m.allCloses.slice(m.baseLen - 1).map((v, i) => i === 0 ? m.allCloses[m.baseLen - 1] : v), "#22c55e", 2.2);
+        }
 
         if (badgeY != null) {
           ctx.fillStyle = "#22c55e";
@@ -436,6 +445,15 @@
     canvas.addEventListener("pointerdown", e => { canvas.setPointerCapture(e.pointerId); drawing = true; applyDrawPoint(e); });
     canvas.addEventListener("pointermove", applyDrawPoint);
     canvas.addEventListener("pointerup", () => { drawing = false; });
+
+    document.getElementById("legend").addEventListener("click", e => {
+      const item = e.target.closest("[data-series]");
+      if (!item) return;
+      const key = item.dataset.series;
+      if (hiddenSeries.has(key)) hiddenSeries.delete(key);
+      else hiddenSeries.add(key);
+      draw();
+    });
 
     document.querySelectorAll(".seg button").forEach(b => b.addEventListener("click", () => {
       document.querySelectorAll(".seg button").forEach(x => x.classList.remove("active"));
@@ -468,7 +486,11 @@
       document.getElementById("lbl-vol").textContent = `${document.getElementById("inp-vol").value}%`;
       if (mode === "scenario") { genScenario(); draw(); }
     }));
-    document.getElementById("reset-btn").addEventListener("click", () => { genScenario("gradual"); draw(); });
+    document.getElementById("reset-btn").addEventListener("click", () => {
+      hiddenSeries.clear();
+      genScenario("gradual");
+      draw();
+    });
 
     (async () => {
       const titleEl = document.getElementById("title");
