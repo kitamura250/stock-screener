@@ -327,7 +327,9 @@
         const minV = Math.min(...vals) * 0.98, maxV = Math.max(...vals) * 1.02;
         const yOf = v => pad.t + (1 - (v - minV) / Math.max(1, maxV - minV)) * plotH;
         const priceToY = y => minV + (1 - (y - pad.t) / plotH) * (maxV - minV);
-        lastPlot = { nowX, xOf, yOf, priceToY, baseLen: m.baseLen, total, padR: pad.r };
+        const plotLeft = pad.l;
+        const plotRight = W - pad.r;
+        lastPlot = { nowX, plotLeft, plotRight, xOf, yOf, priceToY, baseLen: m.baseLen, total };
 
         ctx.font = "11px system-ui, sans-serif";
         ctx.textAlign = "left";
@@ -405,9 +407,12 @@
     function applyDrawPoint(e) {
       if (!drawing || mode !== "draw" || !lastPlot) return;
       const r = canvas.getBoundingClientRect();
-      const x = e.clientX - r.left, y = e.clientY - r.top;
+      const scaleX = r.width > 0 ? (canvas.width / (window.devicePixelRatio || 1)) / r.width : 1;
+      const x = (e.clientX - r.left) * scaleX;
+      const y = e.clientY - r.top;
       if (x < lastPlot.nowX) return;
-      const ratio = (x - lastPlot.nowX) / Math.max(1, r.width - (lastPlot.padR || 64) - lastPlot.nowX);
+      const futureSpan = Math.max(1, lastPlot.plotRight - lastPlot.nowX);
+      const ratio = Math.min(1, Math.max(0, (x - lastPlot.nowX) / futureSpan));
       const idx = Math.min(futureCloses.length - 1, Math.max(0, Math.round(ratio * (futureCloses.length - 1))));
       futureCloses[idx] = Math.max(1, lastPlot.priceToY(y));
       draw();
