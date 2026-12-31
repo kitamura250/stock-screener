@@ -24,6 +24,8 @@ jobs:
     steps:
       - name: Checkout repository
         uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
 
       - name: Check today's update status
         id: check
@@ -73,10 +75,43 @@ jobs:
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           mkdir -p data/raw_2083 data/ohlcv
           git add -f data/signals.json data/fund_2083.json data/raw_2083/ data/ohlcv/ 2>/dev/null || true
+
           if git diff --cached --quiet; then
             echo "変更がないためコミットをスキップします。"
             exit 0
           fi
+
           git commit -m "chore: sync signals and 2083 data ($(TZ=Asia/Tokyo date '+%Y-%m-%d %H:%M JST'))"
-          git pull --rebase --autostash origin "$GITHUB_REF_NAME"
-          git push
+
+          BRANCH="${GITHUB_REF_NAME:-main}"
+          git fetch origin "$BRANCH"
+
+          for attempt in 1 2 3; do
+            if git pull --rebase --autostash -X theirs origin "$BRANCH"; then
+              if git push origin "HEAD:$BRANCH"; then
+                echo "Push succeeded on attempt $attempt."
+                exit 0
+              fi
+            else
+              echo "Rebase conflict detected on attempt $attempt; resolving with local/new JSONs..."
+              CONFLICTS=$(git diff --name-only --diff-filter=U || true)
+              if [ -n "$CONFLICTS" ]; then
+                for f in $CONFLICTS; do
+                  git checkout --theirs -- "$f" 2>/dev/null || true
+                  git add -- "$f" 2>/dev/null || true
+                done
+                GIT_EDITOR=true git rebase --continue || {
+                  git rebase --abort || true
+                  git reset --soft HEAD~1 || true
+                  git checkout --theirs -- data/ 2>/dev/null || true
+                  git add -f data/signals.json data/fund_2083.json data/raw_2083/ data/ohlcv/ 2>/dev/null || true
+                  git commit --amend --no-edit || true
+                }
+              fi
+            fi
+            echo "Retrying push (attempt $attempt)..."
+            sleep $((attempt * 3))
+          done
+
+          echo "Failed to push after retries."
+          exit 1
